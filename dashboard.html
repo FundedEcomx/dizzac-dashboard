@@ -6,18 +6,38 @@
 <title>Dizzac Life Dashboard</title>
 <style>
 :root {
-  --bg: #0d1117;
-  --panel: #161b22;
-  --border: #30363d;
-  --fg: #e6edf3;
-  --muted: #8b949e;
-  --accent: #58a6ff;
-  --accent-hover: #79b8ff;
-  --success: #3fb950;
-  --warning: #d29922;
-  --danger: #f85149;
-  --purple: #a371f7;
-  --gold: #ffd700;
+  --grass: #5a8f3c;
+  --grass-dark: #4a7a30;
+  --grass-light: #6fae47;
+  --stone-dark: #3a3a3a;
+  --oak: #8b6b4a;
+  --oak-dark: #6b4f36;
+  --sand: #d4c49a;
+  --diamond: #4dd8e8;
+  --gold: #f0c040;
+  --gold-dark: #c09020;
+  --iron: #c8c8c8;
+  --redstone: #c03030;
+  --redstone-dark: #802020;
+  --emerald: #30c060;
+  --emerald-dark: #1a9040;
+  --lapis: #3060c0;
+  --dark-gray: #202020;
+  --gray: #404040;
+  --light-gray: #808080;
+
+  --bg: #1a1410;
+  --panel: #2a201a;
+  --panel-light: #3a2e24;
+  --border: #4a3a2a;
+  --fg: #e0d0b0;
+  --muted: #a09080;
+  --accent: #5a8f3c;
+  --accent-light: #6fae47;
+  --success: #30c060;
+  --warning: #f0c040;
+  --danger: #c03030;
+  --purple-ui: #6040a0;
   --font: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,14 +48,17 @@ body {
   min-height: 100vh;
   line-height: 1.5;
   font-size: 14px;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(90,143,60,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(240,192,64,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(74,58,42,0.15) 0%, transparent 100%);
 }
 #app { display: flex; flex-direction: column; min-height: 100vh; }
 
-/* Header */
 header {
-  background: var(--panel);
-  border-bottom: 1px solid var(--border);
-  padding: 12px 20px;
+  background: linear-gradient(180deg, var(--panel-light) 0%, var(--panel) 100%);
+  border-bottom: 3px solid var(--border);
+  padding: 14px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -44,230 +67,439 @@ header {
   position: sticky;
   top: 0;
   z-index: 100;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
 }
 header h1 {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--gold);
-  text-shadow: 0 0 10px rgba(255,215,0,0.3);
+  text-shadow: 2px 2px 0 var(--gold-dark), 4px 4px 0 rgba(0,0,0,0.4);
   letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header h1 .block-icon {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--grass-light) 0%, var(--grass-dark) 100%);
+  border: 2px solid var(--grass-dark);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: inset 0 0 8px rgba(255,255,255,0.3);
 }
 header .meta { display: flex; gap: 16px; align-items: center; font-size: 12px; color: var(--muted); }
 header .meta span { display: flex; align-items: center; gap: 6px; }
-header .meta .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 6px var(--success); animation: pulse 2s infinite; }
+header .meta .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--success); box-shadow: 0 0 6px var(--success); animation: pulse 2s infinite; }
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
 header .actions { display: flex; gap: 8px; }
+
 button {
   font-family: inherit;
   font-size: 12px;
-  padding: 8px 14px;
-  border: 1px solid var(--border);
-  background: var(--panel);
+  padding: 10px 16px;
+  border: 2px solid var(--border);
+  background: linear-gradient(180deg, var(--panel-light) 0%, var(--panel) 100%);
   color: var(--fg);
-  border-radius: 6px;
+  border-radius: 4px;
   cursor: pointer;
   transition: all 0.15s;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
 }
-button:hover { border-color: var(--accent); background: #1f2a3a; }
-button.primary { background: var(--accent); border-color: var(--accent); color: #0d1117; font-weight: 600; }
-button.primary:hover { background: var(--accent-hover); }
-button.danger { border-color: var(--danger); color: var(--danger); }
-button.success { border-color: var(--success); color: var(--success); }
+button:hover { border-color: var(--accent-light); background: linear-gradient(180deg, var(--panel-light) 0%, #2a3a24 100%); transform: translateY(-1px); }
+button:active { transform: translateY(1px); }
+button.primary { background: linear-gradient(180deg, var(--grass-light) 0%, var(--grass-dark) 100%); border-color: var(--grass-dark); color: var(--bg); font-weight: 700; }
+button.primary:hover { background: linear-gradient(180deg, #7fbe57 0%, var(--grass-dark) 100%); }
+button.success { border-color: var(--emerald-dark); color: var(--emerald); }
+button.danger { border-color: var(--redstone-dark); color: var(--redstone); }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-/* Tabs */
 .tabs {
   display: flex;
   background: var(--panel);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px solid var(--border);
   overflow-x: auto;
-  padding: 0 12px;
+  padding: 8px 12px;
   position: sticky;
-  top: 48px;
+  top: 60px;
   z-index: 90;
+  gap: 4px;
 }
 .tab-btn {
-  padding: 12px 16px;
-  border: none;
-  background: transparent;
+  padding: 10px 14px;
+  border: 2px solid transparent;
+  background: var(--panel-light);
   color: var(--muted);
-  border-radius: 0;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
+  border-radius: 4px;
+  margin-bottom: 0;
   white-space: nowrap;
-  font-size: 13px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
-.tab-btn:hover { color: var(--fg); background: #1f2a3a; }
-.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: #161b22; }
+.tab-btn:hover { color: var(--fg); border-color: var(--border); }
+.tab-btn.active { color: var(--bg); background: var(--grass-light); border-color: var(--grass-dark); font-weight: 600; }
+.tab-btn .count {
+  background: rgba(0,0,0,0.3);
+  color: var(--fg);
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  min-width: 18px;
+  text-align: center;
+}
+.tab-btn.active .count { background: rgba(0,0,0,0.2); color: var(--bg); }
 
-/* Content */
-main { flex: 1; padding: 20px; overflow-y: auto; }
+main { flex: 1; padding: 20px; }
 .tab-panel { display: none; animation: fadeIn 0.2s; }
 .tab-panel.active { display: block; }
 @keyframes fadeIn { from {opacity:0; transform:translateY(4px)} to {opacity:1; transform:none} }
 
-/* Cards */
 .card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  background: linear-gradient(180deg, var(--panel-light) 0%, var(--panel) 100%);
+  border: 2px solid var(--border);
+  border-radius: 6px;
   padding: 16px;
   margin-bottom: 16px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
 }
-.card h3 { font-size: 14px; font-weight: 600; margin-bottom: 12px; color: var(--gold); display: flex; align-items: center; gap: 8px; }
-.card h3::before { content: ''; width: 4px; height: 16px; background: var(--accent); border-radius: 2px; }
+.card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+}
+.card h3::before {
+  content: '';
+  width: 12px; height: 12px;
+  background: var(--accent);
+  border: 2px solid var(--grass-dark);
+  border-radius: 2px;
+  box-shadow: inset 0 0 4px rgba(255,255,255,0.3);
+}
 
-/* Grid */
 .grid { display: grid; gap: 12px; }
 .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 
-/* Model Cards */
-.model-card { padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: #0d1117; transition: all 0.15s; }
-.model-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-.model-card.free { border-left: 3px solid var(--success); }
-.model-card.paid { border-left: 3px solid var(--warning); }
+.model-card {
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  transition: all 0.15s;
+}
+.model-card:hover { border-color: var(--accent-light); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+.model-card.selected { border-color: var(--accent-light); background: rgba(90,143,60,0.15); box-shadow: 0 0 12px rgba(90,143,60,0.4); }
+.model-card.free { border-left: 4px solid var(--success); }
+.model-card.paid { border-left: 4px solid var(--warning); }
 .model-card .name { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
 .model-card .provider { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
 .model-card .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
-.tag { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #21262d; border: 1px solid var(--border); }
-.tag.free { background: rgba(63,185,80,0.15); border-color: var(--success); color: var(--success); }
-.tag.vision { background: rgba(163,113,247,0.15); border-color: var(--purple); color: var(--purple); }
-.tag.longctx { background: rgba(88,166,255,0.15); border-color: var(--accent); color: var(--accent); }
+.tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--dark-gray);
+  border: 1px solid var(--gray);
+  color: var(--light-gray);
+}
+.tag.free { background: rgba(48,192,96,0.2); border-color: var(--emerald-dark); color: var(--emerald); }
+.tag.vision { background: rgba(96,64,160,0.2); border-color: var(--purple-ui); color: var(--purple-ui); }
+.tag.longctx { background: rgba(90,143,60,0.2); border-color: var(--grass-dark); color: var(--grass-light); }
+.tag.local { background: rgba(240,192,64,0.2); border-color: var(--gold-dark); color: var(--gold); }
 
-/* Quest Log */
-.quest { padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: #0d1117; margin-bottom: 10px; }
+.quest {
+  padding: 14px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  margin-bottom: 10px;
+  border-left: 4px solid var(--accent);
+}
+.quest.overdue { border-left-color: var(--danger); }
 .quest-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .quest-title { font-weight: 600; font-size: 13px; }
 .quest-deadline { font-size: 11px; color: var(--muted); }
 .quest-deadline.urgent { color: var(--danger); }
 .quest-deadline.soon { color: var(--warning); }
-.quest-progress { height: 6px; background: #21262d; border-radius: 3px; overflow: hidden; }
-.quest-bar { height: 100%; border-radius: 3px; transition: width 0.3s; }
-.quest-bar.main { background: linear-gradient(90deg, var(--accent), var(--purple)); }
-.quest-bar.side { background: linear-gradient(90deg, var(--success), #5ee06b); }
+.quest-progress {
+  height: 12px;
+  background: var(--dark-gray);
+  border: 1px solid var(--gray);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+.quest-bar {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s;
+  position: relative;
+}
+.quest-bar.main {
+  background: linear-gradient(180deg, var(--grass-light) 0%, var(--grass-dark) 100%);
+  box-shadow: inset 0 0 4px rgba(255,255,255,0.3);
+}
+.quest-bar.side {
+  background: linear-gradient(180deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+  box-shadow: inset 0 0 4px rgba(255,255,255,0.3);
+}
+.quest-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 0; right: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(10% - 2px),
+    rgba(0,0,0,0.2) calc(10% - 2px),
+    rgba(0,0,0,0.2) 10%
+  );
+}
 .quest-meta { display: flex; gap: 12px; margin-top: 8px; font-size: 11px; color: var(--muted); }
 
-/* Opportunity Feed */
-.opportunity { padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: #0d1117; margin-bottom: 10px; border-left: 3px solid var(--accent); }
+.opportunity {
+  padding: 14px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  margin-bottom: 10px;
+  border-left: 4px solid var(--accent);
+}
 .opportunity.high { border-left-color: var(--warning); }
 .opportunity.urgent { border-left-color: var(--danger); animation: glow 2s infinite; }
-@keyframes glow { 0%,100%{box-shadow:0 0 0 0 rgba(248,81,73,0.4)} 50%{box-shadow:0 0 0 8px rgba(248,81,73,0)} }
+@keyframes glow { 0%,100%{box-shadow:0 0 0 0 rgba(192,48,48,0.4)} 50%{box-shadow:0 0 0 8px rgba(192,48,48,0)} }
 .opp-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; }
 .opp-title { font-weight: 600; color: var(--gold); }
 .opp-time { color: var(--muted); }
 .opp-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 10px; font-size: 11px; }
-.opp-detail { background: #161b22; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); }
+.opp-detail {
+  background: var(--dark-gray);
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid var(--gray);
+}
 .opp-detail-label { color: var(--muted); }
 .opp-detail-value { font-weight: 600; }
 .opp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.opp-actions button { font-size: 11px; padding: 6px 12px; }
+.opp-actions button { font-size: 11px; padding: 8px 12px; }
 
-/* Farm Tracker */
-.farm { padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: #0d1117; margin-bottom: 10px; }
+.farm {
+  padding: 14px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  margin-bottom: 10px;
+}
 .farm-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .farm-name { font-weight: 600; font-size: 13px; }
-.farm-status { font-size: 11px; padding: 3px 8px; border-radius: 10px; }
-.farm-status.running { background: rgba(63,185,80,0.2); color: var(--success); border: 1px solid var(--success); }
-.farm-status.paused { background: rgba(210,153,34,0.2); color: var(--warning); border: 1px solid var(--warning); }
-.farm-status.stopped { background: rgba(248,81,73,0.2); color: var(--danger); border: 1px solid var(--danger); }
+.farm-status { font-size: 11px; padding: 4px 10px; border-radius: 10px; }
+.farm-status.running { background: rgba(48,192,96,0.2); color: var(--emerald); border: 1px solid var(--emerald-dark); }
+.farm-status.paused { background: rgba(240,192,64,0.2); color: var(--gold); border: 1px solid var(--gold-dark); }
+.farm-status.stopped { background: rgba(192,48,48,0.2); color: var(--redstone); border: 1px solid var(--redstone-dark); }
 .farm-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 11px; }
-.farm-stat { background: #161b22; padding: 8px; border-radius: 6px; border: 1px solid var(--border); text-align: center; }
-.farm-stat-value { font-size: 16px; font-weight: 700; color: var(--gold); }
+.farm-stat {
+  background: var(--dark-gray);
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid var(--gray);
+  text-align: center;
+}
+.farm-stat-value { font-size: 18px; font-weight: 700; color: var(--gold); }
 .farm-stat-label { color: var(--muted); margin-top: 2px; }
 .farm-next-run { margin-top: 10px; font-size: 11px; color: var(--muted); }
 
-/* Daily Sync */
-.sync-item { padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: #0d1117; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-.sync-item.behind { border-left: 3px solid var(--danger); }
-.sync-item.ahead { border-left: 3px solid var(--success); }
-.sync-item.on-track { border-left: 3px solid var(--accent); }
+.sync-item {
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sync-item.behind { border-left: 4px solid var(--danger); }
+.sync-item.ahead { border-left: 4px solid var(--success); }
+.sync-item.on-track { border-left: 4px solid var(--accent); }
 .sync-label { font-weight: 500; }
 .sync-value { font-weight: 700; }
 .sync-value.neg { color: var(--danger); }
 .sync-value.pos { color: var(--success); }
 
-/* Credentials */
-.cred-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid var(--border); }
+.cred-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
 .cred-item:last-child { border-bottom: none; }
 .cred-name { font-weight: 500; }
-.cred-status { font-size: 11px; padding: 3px 8px; border-radius: 10px; }
-.cred-status.ok { background: rgba(63,185,80,0.2); color: var(--success); }
-.cred-status.missing { background: rgba(248,81,73,0.2); color: var(--danger); }
+.cred-status { font-size: 11px; padding: 4px 10px; border-radius: 10px; }
+.cred-status.ok { background: rgba(48,192,96,0.2); color: var(--emerald); }
+.cred-status.missing { background: rgba(192,48,48,0.2); color: var(--redstone); }
 
-/* Toast */
-.toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 8px; }
-.toast { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); animation: slideIn 0.3s; max-width: 320px; }
-.toast.success { border-left: 3px solid var(--success); }
-.toast.error { border-left: 3px solid var(--danger); }
-.toast.info { border-left: 3px solid var(--accent); }
+.dropdown-section {
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.dropdown-section.active { border-color: var(--accent); }
+.dropdown-toggle {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--panel-light);
+  border: none;
+  color: var(--fg);
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 0;
+}
+.dropdown-toggle:hover { background: #3a2e24; }
+.dropdown-section.active .dropdown-toggle { background: rgba(90,143,60,0.2); }
+.dropdown-arrow { transition: transform 0.2s; font-size: 12px; }
+.dropdown-section.active .dropdown-arrow { transform: rotate(90deg); }
+.dropdown-content {
+  padding: 0 16px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s, padding 0.3s;
+}
+.dropdown-section.active .dropdown-content {
+  padding: 12px 16px 16px;
+  max-height: 2000px;
+}
+
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.toast {
+  background: var(--panel-light);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 18px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  animation: slideIn 0.3s;
+  max-width: 340px;
+  font-size: 13px;
+}
+.toast.success { border-left: 4px solid var(--success); }
+.toast.error { border-left: 4px solid var(--danger); }
+.toast.info { border-left: 4px solid var(--accent); }
 @keyframes slideIn { from {opacity:0; transform:translateX(100%)} to {opacity:1; transform:none} }
 
-/* Modal */
-.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 200; }
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
 .modal-overlay.active { display: flex; }
-.modal { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 24px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; }
+.modal {
+  background: var(--panel-light);
+  border: 3px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.6);
+}
 .modal h2 { color: var(--gold); margin-bottom: 16px; font-size: 18px; }
 .modal .form-group { margin-bottom: 16px; }
 .modal label { display: block; margin-bottom: 6px; font-size: 12px; color: var(--muted); }
-.modal input, .modal select, .modal textarea { width: 100%; padding: 10px; background: #0d1117; border: 1px solid var(--border); border-radius: 6px; color: var(--fg); font-family: inherit; font-size: 13px; }
-.modal input:focus, .modal select:focus, .modal textarea:focus { outline: none; border-color: var(--accent); }
+.modal input, .modal select, .modal textarea {
+  width: 100%;
+  padding: 10px;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 13px;
+}
+.modal input:focus, .modal select:focus, .modal textarea:focus {
+  outline: none;
+  border-color: var(--accent-light);
+}
 .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
 
-/* Scrollbar */
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--dark-gray); }
+::-webkit-scrollbar-thumb { background: var(--gray); border-radius: 5px; border: 2px solid var(--dark-gray); }
+::-webkit-scrollbar-thumb:hover { background: var(--light-gray); }
 
-/* Mobile */
+.hover-feedback { animation: hoverPulse 0.3s; }
+@keyframes hoverPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.ticker {
+  background: var(--dark-gray);
+  border: 1px solid var(--gray);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  animation: slideInLeft 0.3s;
+}
+@keyframes slideInLeft { from {opacity:0; transform:translateX(-20px)} to {opacity:1; transform:none} }
+.ticker .time { color: var(--light-gray); margin-right: 8px; }
+.ticker .type { font-weight: 600; margin-right: 6px; }
+.ticker.type-quest { color: var(--grass-light); }
+.ticker.type-opp { color: var(--gold); }
+.ticker.type-farm { color: var(--emerald); }
+.ticker.type-alert { color: var(--redstone); }
+
 @media (max-width: 640px) {
   header { padding: 10px 12px; }
   header h1 { font-size: 16px; }
+  header h1 .block-icon { width: 24px; height: 24px; font-size: 14px; }
   main { padding: 12px; }
-  .tabs { padding: 0 8px; }
-  .tab-btn { padding: 10px 12px; font-size: 12px; }
+  .tabs { padding: 6px 8px; top: 52px; }
+  .tab-btn { padding: 8px 10px; font-size: 11px; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .farm-stats { grid-template-columns: 1fr; }
+  .toast-container { left: 12px; right: 12px; bottom: 12px; }
+  .toast { max-width: 100%; }
 }
-
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 10px rgba(88,166,255,0.2), inset 0 0 5px rgba(88,166,255,0.1); border-color: rgba(88,166,255,0.3); }
-  50% { box-shadow: 0 0 25px rgba(88,166,255,0.6), inset 0 0 12px rgba(88,166,255,0.4); border-color: rgba(88,166,255,0.9); }
-}
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-5px); }
-}
-@keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-.card {
-  animation: floatSlow 6s ease-in-out infinite;
-}
-.card:nth-child(even) {
-  animation-delay: 3s;
-}
-header h1 {
-  background: linear-gradient(270deg, #ffd700, #ff8c00, #58a6ff, #a371f7);
-  background-size: 300% 300%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: gradientShift 8s ease infinite;
-}
-.opportunity.urgent {
-  animation: pulseGlow 2s infinite;
-}
-
 </style>
 </head>
 <body>
 <div id="app">
 <header>
-  <h1>⛏ DIZZAC DASHBOARD</h1>
+  <h1><span class="block-icon">⛏</span> DIZZAC DASHBOARD</h1>
   <div class="meta">
     <span><span class="dot"></span>Online</span>
     <span id="dateDisplay"></span>
@@ -281,141 +513,171 @@ header h1 {
 </header>
 
 <div class="tabs" role="tablist">
-  <button class="tab-btn active" role="tab" data-tab="models">📦 Models</button>
-  <button class="tab-btn" role="tab" data-tab="tools">🔧 Tools/APIs</button>
-  <button class="tab-btn" role="tab" data-tab="creds">🔐 Credentials</button>
-  <button class="tab-btn" role="tab" data-tab="projects">📁 Projects</button>
-  <button class="tab-btn" role="tab" data-tab="skills">🧠 Skills</button>
-  <button class="tab-btn" role="tab" data-tab="quests">📜 Quest Log</button>
-  <button class="tab-btn" role="tab" data-tab="opportunities">🎯 Opportunities</button>
-  <button class="tab-btn" role="tab" data-tab="farms">🌾 Farms</button>
-  <button class="tab-btn" role="tab" data-tab="sync">📊 Daily Sync</button>
+  <button class="tab-btn active" role="tab" data-tab="home">🏠 Home</button>
+  <button class="tab-btn" role="tab" data-tab="quests">📜 Quests <span class="count" id="questCount">0</span></button>
+  <button class="tab-btn" role="tab" data-tab="opportunities">🎯 Opportunities <span class="count" id="oppCount">0</span></button>
+  <button class="tab-btn" role="tab" data-tab="farms">🌾 Farms <span class="count" id="farmCount">0</span></button>
+  <button class="tab-btn" role="tab" data-tab="models">📦 Models</button>
+  <button class="tab-btn" role="tab" data-tab="more">🔧 More</button>
 </div>
 
 <main>
-  <!-- MODELS TAB -->
-  <section class="tab-panel active" id="tab-models" role="tabpanel">
+  <section class="tab-panel active" id="tab-home" role="tabpanel">
     <div class="card">
-      <h3>Free Tier Models (Live)</h3>
-      <div class="grid grid-3" id="modelsGrid"></div>
+      <h3>📡 Live Feed</h3>
+      <div id="liveFeed" style="max-height:300px;overflow-y:auto"></div>
     </div>
-    <div class="card">
-      <h3>Model Router Config</h3>
-      <div class="grid grid-2" id="routerGrid"></div>
-    </div>
-  </section>
 
-  <!-- TOOLS/APIs TAB -->
-  <section class="tab-panel" id="tab-tools" role="tabpanel">
     <div class="card">
-      <h3>APIs & Services</h3>
-      <div class="grid grid-3" id="toolsGrid"></div>
+      <h3>📊 Daily Sync</h3>
+      <div id="syncStatus"></div>
+      <div id="syncItems" style="margin-top:8px"></div>
     </div>
-  </section>
 
-  <!-- CREDENTIALS TAB -->
-  <section class="tab-panel" id="tab-creds" role="tabpanel">
     <div class="card">
-      <h3>API Keys & Secrets</h3>
-      <div id="credsList"></div>
-    </div>
-    <div class="card">
-      <h3>Add Credential</h3>
-      <button class="primary" data-hermes-send="Add a new credential to the dashboard credentials vault">➕ Add Credential</button>
-    </div>
-  </section>
-
-  <!-- PROJECTS TAB -->
-  <section class="tab-panel" id="tab-projects" role="tabpanel">
-    <div class="card">
-      <h3>Active Projects</h3>
-      <div class="grid grid-2" id="projectsGrid"></div>
-    </div>
-  </section>
-
-  <!-- SKILLS TAB -->
-  <section class="tab-panel" id="tab-skills" role="tabpanel">
-    <div class="card">
-      <h3>Hermes Skills (19 categories)</h3>
-      <div class="grid grid-3" id="skillsGrid"></div>
-    </div>
-  </section>
-
-  <!-- QUEST LOG TAB -->
-  <section class="tab-panel" id="tab-quests" role="tabpanel">
-    <div class="card">
-      <h3>Main Quests</h3>
+      <h3>📜 Quest Log</h3>
       <div id="mainQuests"></div>
-    </div>
-    <div class="card">
-      <h3>Side Quests</h3>
+      <h3 style="margin-top:16px;font-size:13px">Side Quests</h3>
       <div id="sideQuests"></div>
     </div>
-    <div class="card">
-      <h3>Add Quest</h3>
-      <button class="primary" data-hermes-send="Create a new quest in the dashboard quest log with title, type (main/side), deadline, and target progress">➕ Add Quest</button>
-    </div>
-  </section>
 
-  <!-- OPPORTUNITIES TAB -->
-  <section class="tab-panel" id="tab-opportunities" role="tabpanel">
     <div class="card">
-      <h3>Opportunity Feed</h3>
+      <h3>🎯 Opportunities</h3>
       <div id="opportunitiesList"></div>
     </div>
-    <div class="card">
-      <h3>Add Opportunity</h3>
-      <button class="primary" data-hermes-send="Add a new opportunity to the feed with title, time estimate, requirements, expected outcome value, and priority">➕ Add Opportunity</button>
-    </div>
-  </section>
 
-  <!-- FARMS TAB -->
-  <section class="tab-panel" id="tab-farms" role="tabpanel">
     <div class="card">
-      <h3>AFK Farms (Passive Income)</h3>
+      <h3>🌾 AFK Farms</h3>
       <div id="farmsList"></div>
     </div>
-    <div class="card">
-      <h3>Deploy New Farm</h3>
-      <button class="primary" data-hermes-send="Deploy a new AFK farm - specify type (lead gen, crypto scanner, content pipeline), expected yield, and setup steps">🚜 Deploy Farm</button>
-    </div>
-  </section>
 
-  <!-- DAILY SYNC TAB -->
-  <section class="tab-panel" id="tab-sync" role="tabpanel">
     <div class="card">
-      <h3>Status Overview</h3>
-      <div id="syncStatus"></div>
-    </div>
-    <div class="card">
-      <h3>Backlog / Ahead Items</h3>
-      <div id="syncItems"></div>
-    </div>
-    
-    <div class="card">
-      <h3>Daily Intelligence Report</h3>
-      <div id="dailyIntelContent" style="font-size:12px;line-height:1.6;max-height:400px;overflow-y:auto"></div>
+      <h3>🧠 Daily Intelligence Report</h3>
+      <div id="dailyIntelContent" style="font-size:12px;line-height:1.6;max-height:300px;overflow-y:auto"></div>
       <div style="margin-top:8px;font-size:11px;color:var(--muted)">
         Last updated: <span id="intelUpdated">Never</span>
       </div>
     </div>
+  </section>
+
+  <section class="tab-panel" id="tab-quests" role="tabpanel">
     <div class="card">
-      <h3>Quick Actions</h3>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="primary" data-hermes-send="Run daily research scan for free LLM APIs, OpenRouter free models, Seedance API, BytePlus ModelArk and save to docs/daily-intel.md">🔬 Run Daily Intel Scan</button>
-        <button data-hermes-send="Wire FounderOS voice module (modules/voice.py) to Telegram bot handlers and load LaunchAgent plist">🎤 Wire FounderOS Voice</button>
-        <button data-hermes-send="Generate 20 Bristol trades leads with 3-message outreach sequence for FounderOS">📋 Generate Bristol Leads</button>
-        <button class="success" data-hermes-send="Save current dashboard state to localStorage and export backup JSON">💾 Full Backup</button>
+      <h3>📜 Main Quests</h3>
+      <div id="mainQuestsTab"></div>
+    </div>
+    <div class="card">
+      <h3>📜 Side Quests</h3>
+      <div id="sideQuestsTab"></div>
+    </div>
+    <div class="card">
+      <h3>➕ Add Quest</h3>
+      <button class="primary" data-hermes-send="Create a new quest in the dashboard quest log with title, type (main/side), deadline, and target progress">➕ Add Quest</button>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-opportunities" role="tabpanel">
+    <div class="card">
+      <h3>🎯 Opportunity Feed</h3>
+      <div id="opportunitiesListTab"></div>
+    </div>
+    <div class="card">
+      <h3>➕ Add Opportunity</h3>
+      <button class="primary" data-hermes-send="Add a new opportunity to the feed with title, time estimate, requirements, expected outcome value, and priority">➕ Add Opportunity</button>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-farms" role="tabpanel">
+    <div class="card">
+      <h3>🌾 AFK Farms (Passive Income)</h3>
+      <div id="farmsListTab"></div>
+    </div>
+    <div class="card">
+      <h3>🚜 Deploy New Farm</h3>
+      <button class="primary" data-hermes-send="Deploy a new AFK farm - specify type (lead gen, crypto scanner, content pipeline), expected yield, and setup steps">🚜 Deploy Farm</button>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-models" role="tabpanel">
+    <div class="card">
+      <h3>📦 Free Tier Models (Live)</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Click a model to select it. Use Refresh to pull latest from OpenRouter.</p>
+      <div class="grid grid-3" id="modelsGrid"></div>
+    </div>
+    <div class="card">
+      <h3>🔀 Model Router Config</h3>
+      <div class="grid grid-2" id="routerGrid"></div>
+    </div>
+    <div class="card">
+      <h3>🔧 APIs & Services</h3>
+      <div class="grid grid-3" id="toolsGrid"></div>
+    </div>
+    <div class="card">
+      <h3>🔐 API Keys & Secrets</h3>
+      <div id="credsList"></div>
+    </div>
+    <div class="card">
+      <h3>📁 Active Projects</h3>
+      <div class="grid grid-2" id="projectsGrid"></div>
+    </div>
+    <div class="card">
+      <h3>🧠 Hermes Skills (71)</h3>
+      <div class="grid grid-3" id="skillsGrid"></div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-more" role="tabpanel">
+    <div class="card">
+      <h3>🗂️ More Details (Dropdown Sections)</h3>
+
+      <div class="dropdown-section">
+        <button class="dropdown-toggle">🔐 Credentials & Secrets <span class="dropdown-arrow">▶</span></button>
+        <div class="dropdown-content">
+          <div id="credsListMore"></div>
+        </div>
+      </div>
+
+      <div class="dropdown-section">
+        <button class="dropdown-toggle">📁 Projects <span class="dropdown-arrow">▶</span></button>
+        <div class="dropdown-content">
+          <div id="projectsGridMore"></div>
+        </div>
+      </div>
+
+      <div class="dropdown-section">
+        <button class="dropdown-toggle">🧠 Skills (71) <span class="dropdown-arrow">▶</span></button>
+        <div class="dropdown-content">
+          <div id="skillsGridMore"></div>
+        </div>
+      </div>
+
+      <div class="dropdown-section">
+        <button class="dropdown-toggle">📊 Sync Status & Daily Intel <span class="dropdown-arrow">▶</span></button>
+        <div class="dropdown-content">
+          <div id="syncStatusMore"></div>
+          <div id="syncItemsMore" style="margin-top:8px"></div>
+          <div id="dailyIntelContentMore" style="font-size:12px;line-height:1.6;margin-top:12px;max-height:300px;overflow-y:auto"></div>
+          <div style="margin-top:8px;font-size:11px;color:var(--muted)">Last updated: <span id="intelUpdatedMore">Never</span></div>
+        </div>
+      </div>
+
+      <div class="dropdown-section">
+        <button class="dropdown-toggle">⚡ Quick Actions <span class="dropdown-arrow">▶</span></button>
+        <div class="dropdown-content">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="primary" data-hermes-send="Run daily research scan for free LLM APIs, OpenRouter free models, Seedance API, BytePlus ModelArk and save to docs/daily-intel.md">🔬 Run Daily Intel Scan</button>
+            <button data-hermes-send="Wire FounderOS voice module (modules/voice.py) to Telegram bot handlers and load LaunchAgent plist">🎤 Wire FounderOS Voice</button>
+            <button data-hermes-send="Generate 20 Bristol trades leads with 3-message outreach sequence for FounderOS">📋 Generate Bristol Leads</button>
+            <button class="success" data-hermes-send="Save current dashboard state to localStorage and export backup JSON">💾 Full Backup</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 </main>
 </div>
 
-<!-- Toast Container -->
 <div class="toast-container" id="toastContainer"></div>
 
-<!-- Modal -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal">
     <h2 id="modalTitle"></h2>
@@ -428,8 +690,7 @@ header h1 {
 </div>
 
 <script>
-// ============ STATE ============
-const STORAGE_KEY = 'dizzac-dashboard-v1';
+const STORAGE_KEY = 'dizzac-dashboard-v2';
 let state = {
   models: [],
   router: [],
@@ -440,10 +701,11 @@ let state = {
   quests: { main: [], side: [] },
   opportunities: [],
   farms: [],
-  sync: {}
+  sync: {},
+  selectedModel: null,
+  liveFeed: []
 };
 
-// ============ DATA ============
 const DEFAULT_MODELS = [
   {name:"Nemotron 3 Ultra",provider:"OpenRouter",ctx:"1M",tags:["free","longctx"],free:true},
   {name:"Gemma 4 31B",provider:"OpenRouter",ctx:"32K",tags:["free"],free:true},
@@ -502,77 +764,45 @@ const DEFAULT_PROJECTS = [
 ];
 
 const DEFAULT_SKILLS = [
-  "hermes-agent",
-  "claude-code",
-  "codex",
-  "opencode",
-  "computer-use",
-  "local-model-routing",
-  "github",
-  "systematic-debugging",
-  "test-driven-development",
-  "spike",
-  "simplify-code",
-  "requesting-code-review",
-  "node-inspect-debugger",
-  "python-debugpy",
-  "codebase-inspection",
-  "inspecting-hermes-desktop-dom",
-  "hermes-agent-skill-authoring",
-  "dogfood",
-  "blocked-page-recovery",
-  "claude-design",
-  "baoyu-infographic",
-  "p5js",
-  "humanizer",
-  "single-file-html-apps",
-  "architecture-diagram",
-  "ascii-video",
-  "design-md",
-  "manim-video",
-  "popular-web-designs",
-  "songwriting-and-ai-music",
-  "excalidraw",
-  "arxiv",
-  "competitor-news-monitor",
-  "grounded-citations",
-  "llm-wiki",
-  "product-price-monitor",
-  "weekly-review-planning",
-  "document-to-action-items",
-  "meeting-action-items",
-  "xlsx",
-  "pdf",
-  "powerpoint",
-  "notion",
-  "obsidian",
-  "airtable",
-  "box",
-  "google-workspace",
-  "maps",
-  "teams-meeting-pipeline",
-  "youtube-content",
-  "gif-search",
-  "songsee",
-  "xurl",
-  "himalaya",
-  "email-inbox-triage",
-  "project-agent",
-  "llm-council",
-  "autonomous-ai-agents",
-  "creative",
-  "devops",
-  "mlops",
-  "data-science",
-  "smart-home",
-  "blockchain",
-  "finance",
-  "security",
-  "mcp",
-  "migration",
-  "health",
-  "gaming",
-  "yuanbao"
+  "hermes-agent","claude-code","codex","opencode","computer-use",
+  "local-model-routing","github","systematic-debugging","test-driven-development",
+  "spike","simplify-code","requesting-code-review","node-inspect-debugger",
+  "python-debugpy","codebase-inspection","inspecting-hermes-desktop-dom",
+  "hermes-agent-skill-authoring","dogfood","blocked-page-recovery",
+  "claude-design","baoyu-infographic","p5js","humanizer","single-file-html-apps",
+  "architecture-diagram","ascii-video","design-md","manim-video","popular-web-designs",
+  "songwriting-and-ai-music","excalidraw","arxiv","competitor-news-monitor",
+  "grounded-citations","llm-wiki","product-price-monitor","weekly-review-planning",
+  "document-to-action-items","meeting-action-items","xlsx","pdf","powerpoint",
+  "notion","obsidian","airtable","box","google-workspace","maps",
+  "teams-meeting-pipeline","youtube-content","gif-search","songsee",
+  "xurl","himalaya","email-inbox-triage","project-agent","llm-council",
+  "autonomous-ai-agents","creative","devops","mlops","data-science",
+  "smart-home","blockchain","finance","security","mcp","migration",
+  "health","gaming","yuanbao"
+];
+
+const DEFAULT_QUESTS = {
+  main: [
+    {id:1,title:"PT Course Unit 1 (9 modules)",progress:3,target:9,deadline:"2027-01-31",type:"main",unit:"modules"},
+    {id:2,title:"£5k/mo from AI systems",progress:40,target:100,deadline:"2027-03-31",type:"main",unit:"%",progressVal:40},
+    {id:3,title:"FounderOS Voice → Telegram wiring",progress:0,target:1,deadline:"2026-12-15",type:"main",unit:"done"},
+    {id:4,title:"Bristol trades outreach (20 leads)",progress:0,target:20,deadline:"2026-12-20",type:"main",unit:"leads"},
+  ],
+  side: [
+    {id:5,title:"Hermes daily research cron",progress:1,target:1,deadline:"2026-12-10",type:"side",unit:"done"},
+    {id:6,title:"Dashboard Minecraft-style v1",progress:1,target:1,deadline:"2026-12-09",type:"side",unit:"done"},
+    {id:7,title:"Crypto monitor 30min 24/7",progress:0,target:1,deadline:"ongoing",type:"side",unit:"running"},
+    {id:8,title:"Asia 6mo / Europe 6mo planning",progress:5,target:100,deadline:"2027-06-01",type:"side",unit:"%"},
+  ]
+};
+
+const DEFAULT_OPPORTUNITIES = [
+  {id:1,title:"FounderOS voice wiring",time:"12 min",need:"Wire modules/voice.py to PTB handlers",outcome:1500,priority:"high",desc:"Single highest-value hour - differentiator vs £39/mo competitors"},
+  {id:2,title:"Bristol trades cold outreach",time:"2 hr",need:"20 Ltd/LLP leads + 3-msg sequence",outcome:3000,priority:"high",desc:"£100-150/mo each, 62% missed-call rate"},
+  {id:3,title:"Daily research cron setup",time:"30 min",need:"Hermes cron job for free LLM APIs",outcome:0,priority:"medium",desc:"Keeps model roster fresh automatically"},
+  {id:4,title:"Seedance API access",time:"45 min",need:"Apply + test video generation API",outcome:500,priority:"medium",desc:"ByteDance video model, potential content farm"},
+  {id:5,title:"BytePlus ModelArk",time:"45 min",need:"Explore free tier + integrate",outcome:500,priority:"low",desc:"ByteDance model hosting platform"},
 ];
 
 const DEFAULT_FARMS = [
@@ -581,7 +811,6 @@ const DEFAULT_FARMS = [
   {id:3,name:"Content Pipeline",type:"content",status:"stopped",yield:"articles/week",nextRun:"—",stats:{posts:0,views:0,leads:0},desc:"YouTube → blog → LinkedIn → leads"},
 ];
 
-// ============ UTILS ============
 function $(sel) { return document.querySelector(sel); }
 function $$(sel) { return document.querySelectorAll(sel); }
 function formatDate(d) { return d.toLocaleDateString('en-GB', {weekday:'short',day:'numeric',month:'short'}); }
@@ -606,9 +835,37 @@ function openModal(title, body, onConfirm) {
   $('#modalConfirm').onclick = () => { onConfirm(); cleanup(); };
   $('#modalCancel').onclick = cleanup;
 }
+function addFeedItem(type, message) {
+  state.liveFeed.unshift({time: new Date().toISOString(), type, message});
+  if (state.liveFeed.length > 50) state.liveFeed.pop();
+  renderLiveFeed();
+}
 
-// ============ STORAGE (Supabase-backed) ============
-// Project: dizzac-life (separate from FounderOS). One row, id='main', jsonb payload.
+$$('.dropdown-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const section = btn.closest('.dropdown-section');
+    section.classList.toggle('active');
+    btn.classList.add('hover-feedback');
+    setTimeout(() => btn.classList.remove('hover-feedback'), 300);
+  });
+});
+
+$$('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.tab-btn').forEach(b => b.classList.remove('active'));
+    $$('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    $('#tab-'+btn.dataset.tab).classList.add('active');
+    updateCounts();
+  });
+});
+
+function updateCounts() {
+  $('#questCount').textContent = state.quests.main.length + state.quests.side.length;
+  $('#oppCount').textContent = state.opportunities.length;
+  $('#farmCount').textContent = state.farms.filter(f => f.status === 'running').length;
+}
+
 const SUPABASE_URL = 'https://zyvunguuskhygeopuaog.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dnVuZ3V1c2toeWdlb3B1YW9nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NTcwODUsImV4cCI6MjExMjQzMzA4NX0.pyR_tLOSvV5KssGjSxSixjOXv3B7zcZWRcto3HOWIck';
 const SAVE_DEBOUNCE_MS = 400;
@@ -624,16 +881,13 @@ async function apiFetch(path, options = {}) {
   return fetch(SUPABASE_URL + '/rest/v1/' + path, { ...options, headers });
 }
 
-async 
-// ============ DAILY INTEL ============
-function renderDailyIntel() {
-  const content = state.dailyIntel?.content;
-  const updated = state.dailyIntel?.lastUpdated;
-  if (content) {
-    $('#dailyIntelContent').innerHTML = content.replace(/\n/g, '<br>');
-    if (updated) $('#intelUpdated').textContent = new Date(updated).toLocaleString();
-  } else {
-    $('#dailyIntelContent').innerHTML = '<span style="color:var(--muted)">No intelligence report yet. Run the Daily Research Scan to generate one.</span>';
+function normalizeState(remote) {
+  state = { ...state, ...remote };
+  ['models','router','tools','creds','projects','skills','quests','opportunities','farms','sync','liveFeed'].forEach(k => {
+    if (remote[k] !== undefined) state[k] = remote[k];
+  });
+  if (Array.isArray(state.models)) {
+    state.models = state.models.map(m => ({...m, free: m.free === true || m.free === 'true'}));
   }
 }
 
@@ -644,39 +898,33 @@ async function loadState() {
     if (res.ok) {
       const rows = await res.json();
       if (rows && rows.length && rows[0].data) {
-        const remote = rows[0].data;
-        // Merge over defaults so any key added later still renders
-        state = { ...state, ...remote };
-        ['models','router','tools','creds','projects','skills','quests','opportunities','farms','sync'].forEach(k => {
-          if (remote[k] !== undefined) state[k] = remote[k];
-        });
+        normalizeState(rows[0].data);
         loaded = true;
+        addFeedItem('alert', 'Synced from cloud');
       }
     }
   } catch(e) {
     console.warn('Remote load failed, falling back to local/defaults:', e);
   }
   if (!loaded) {
-    // Offline or empty: use last local cache if present, else defaults
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        state = { ...state, ...parsed };
-        ['models','router','tools','creds','projects','skills','quests','opportunities','farms','sync'].forEach(k => {
-          if (parsed[k]) state[k] = parsed[k];
-        });
+        normalizeState(parsed);
         loaded = true;
+        addFeedItem('alert', 'Loaded from local cache');
       }
     } catch(e) {}
   }
-  if (!loaded) resetToDefaults();
+  if (!loaded) {
+    resetToDefaults();
+    addFeedItem('alert', 'Fresh start (defaults loaded)');
+  }
   renderAll();
-  renderDailyIntel();
 }
 
 async function saveState() {
-  // Always mirror to localStorage as an offline cache
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
 
   if (saveTimer) clearTimeout(saveTimer);
@@ -695,6 +943,7 @@ async function saveState() {
       });
       if (res.ok) {
         showToast('Saved to cloud', 'success');
+        addFeedItem('alert', 'State saved to cloud');
       } else {
         showToast('Cloud save failed: ' + res.status + ' — saved locally', 'error');
       }
@@ -717,19 +966,21 @@ function resetToDefaults() {
   state.sync = { lastSync: new Date().toISOString() };
 }
 
-// ============ RENDER ============
 function renderAll() {
+  renderLiveFeed();
+  renderSync();
+  renderQuests();
+  renderOpportunities();
+  renderFarms();
   renderModels();
   renderRouter();
   renderTools();
   renderCreds();
   renderProjects();
   renderSkills();
-  renderQuests();
-  renderOpportunities();
-  renderFarms();
-  renderSync();
+  renderDailyIntel();
   updateHeader();
+  updateCounts();
 }
 
 function updateHeader() {
@@ -740,197 +991,36 @@ function updateHeader() {
   $('#daysSinceOct4').textContent = `${days} days since Oct 4`;
 }
 
-function renderModels() {
-  const grid = $('#modelsGrid');
-  grid.innerHTML = state.models.map(m => `
-    <div class="model-card ${m.free?'free':'paid'}">
-      <div class="name">${m.name}</div>
-      <div class="provider">${m.provider}${m.limit?' • '+m.limit:''}</div>
-      <div class="tags">
-        ${m.tags.map(t=>`<span class="tag ${t}">${t}</span>`).join('')}
-      </div>
-      <div style="font-size:11px;color:var(--muted)">Ctx: ${m.ctx}</div>
-    </div>
-  `).join('');
-}
-
-function renderRouter() {
-  const grid = $('#routerGrid');
-  grid.innerHTML = state.router.map((r,i) => `
-    <div class="model-card" style="border-left-color:var(--purple)">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-        <span style="background:var(--purple);color:#0d1117;padding:2px 8px;border-radius:4px;font-weight:700;font-size:12px">#${r.step}</span>
-        <span class="name">${r.name}</span>
-      </div>
-      <div class="provider">${r.provider}</div>
-      <div style="font-size:11px;color:var(--muted);margin-top:6px">${r.note}</div>
-    </div>
-  `).join('');
-}
-
-function renderTools() {
-  const grid = $('#toolsGrid');
-  const statusColors = {working:'var(--success)',off:'var(--danger)',manual:'var(--warning)',paused:'var(--warning)'};
-  grid.innerHTML = state.tools.map(t => `
-    <div class="model-card" style="border-left-color:${statusColors[t.status]||'var(--border)'}">
-      <div class="name">${t.name}</div>
-      <div class="provider">${t.type}</div>
-      <div style="display:flex;align-items:center;gap:6px;margin-top:6px">
-        <span class="tag" style="background:${statusColors[t.status]||'var(--border)'}22;border-color:${statusColors[t.status]||'var(--border)'};color:${statusColors[t.status]||'var(--muted)'}">${t.status}</span>
-      </div>
-      <div style="font-size:11px;color:var(--muted);margin-top:6px">${t.note}</div>
-    </div>
-  `).join('');
-}
-
-function renderCreds() {
-  const list = $('#credsList');
-  list.innerHTML = state.creds.map(c => `
-    <div class="cred-item">
-      <span class="cred-name">${c.name}</span>
-      <span class="cred-status ${c.status}">${c.status==='ok'?'✓ Configured':'✗ Missing'}</span>
-    </div>
-  `).join('');
-}
-
-function renderProjects() {
-  const grid = $('#projectsGrid');
-  grid.innerHTML = state.projects.map(p => `
-    <div class="model-card">
-      <div class="name">${p.name}</div>
-      <div class="provider">${p.path}</div>
-      <div style="font-size:11px;color:var(--muted);margin-top:4px">${p.desc}</div>
-      <div style="font-size:11px;color:var(--accent);margin-top:4px">${p.status}</div>
-    </div>
-  `).join('');
-}
-
-function renderSkills() {
-  const grid = $('#skillsGrid');
-  grid.innerHTML = state.skills.map(s => `
-    <div class="model-card" style="text-align:center;padding:16px 12px">
-      <div class="name">${s}</div>
-      <div class="provider">Hermes skill</div>
-      <button class="primary" style="margin-top:8px;font-size:11px;padding:6px 12px" data-hermes-send="Load and review the Hermes skill: ${s}">View</button>
-    </div>
-  `).join('');
-}
-
-function renderQuests() {
-  const mainContainer = $('#mainQuests');
-  const sideContainer = $('#sideQuests');
-  
-  const renderQuest = (q, isMain) => {
-    const pct = q.target ? Math.min(100, Math.round((q.progress/q.target)*100)) : 0;
-    const deadline = q.deadline === 'ongoing' ? 'Ongoing' : q.deadline;
-    const daysLeft = q.deadline !== 'ongoing' ? daysBetween(new Date(), new Date(q.deadline)) : null;
-    let deadlineClass = '';
-    if (daysLeft !== null) {
-      if (daysLeft < 0) deadlineClass = 'urgent';
-      else if (daysLeft <= 7) deadlineClass = 'soon';
-    }
-    return `
-      <div class="quest">
-        <div class="quest-header">
-          <span class="quest-title">${q.title}</span>
-          <span class="quest-deadline ${deadlineClass}">${deadline}${daysLeft!==null&&daysLeft>=0?' ('+daysLeft+'d)' : daysLeft!==null?' (OVERDUE)':''}</span>
-        </div>
-        <div class="quest-progress"><div class="quest-bar ${isMain?'main':'side'}" style="width:${pct}%"></div></div>
-        <div class="quest-meta">
-          <span>${q.progress}/${q.target} ${q.unit}</span>
-          <span>${pct}%</span>
-        </div>
-        <div style="display:flex;gap:6px;margin-top:8px">
-          <button class="success" style="font-size:11px;padding:4px 10px" data-hermes-send="Increment progress for quest: ${q.title}">+1</button>
-          <button data-hermes-send="Edit quest: ${q.title}" style="font-size:11px;padding:4px 10px">Edit</button>
-        </div>
-      </div>
-    `;
-  };
-  
-  mainContainer.innerHTML = state.quests.main.map(q => renderQuest(q,true)).join('');
-  sideContainer.innerHTML = state.quests.side.map(q => renderQuest(q,false)).join('');
-}
-
-function renderOpportunities() {
-  const list = $('#opportunitiesList');
-  list.innerHTML = state.opportunities.map(o => `
-    <div class="opportunity ${o.priority}">
-      <div class="opp-header">
-        <span class="opp-title">${o.title}</span>
-        <span class="opp-time">${o.time}</span>
-      </div>
-      <div class="opp-details">
-        <div class="opp-detail"><span class="opp-detail-label">Need</span><br><span class="opp-detail-value">${o.need}</span></div>
-        <div class="opp-detail"><span class="opp-detail-label">Outcome</span><br><span class="opp-detail-value">£${o.outcome}/mo</span></div>
-        <div class="opp-detail"><span class="opp-detail-label">Priority</span><br><span class="opp-detail-value">${o.priority}</span></div>
-      </div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:8px">${o.desc}</div>
-      <div class="opp-actions">
-        <button class="primary" data-hermes-send="Execute opportunity: ${o.title} - ${o.need}">🤖 AI does it</button>
-        <button class="success" data-hermes-send="Mark opportunity as started by me: ${o.title}">✋ I'll do it</button>
-        <button class="danger" onclick="dismissOpportunity(${o.id})">✕ Dismiss</button>
-      </div>
-    </div>
-  `).join('');
-}
-
-function dismissOpportunity(id) {
-  state.opportunities = state.opportunities.filter(o => o.id !== id);
-  saveState();
-  renderOpportunities();
-}
-
-function renderFarms() {
-  const list = $('#farmsList');
-  list.innerHTML = state.farms.map(f => `
-    <div class="farm">
-      <div class="farm-header">
-        <span class="farm-name">${f.name}</span>
-        <span class="farm-status ${f.status}">${f.status}</span>
-      </div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:8px">${f.desc}</div>
-      <div class="farm-stats">
-        <div class="farm-stat"><div class="farm-stat-value">${f.stats.leads||f.stats.scans||f.stats.posts||0}</div><div class="farm-stat-label">Leads/Scans/Posts</div></div>
-        <div class="farm-stat"><div class="farm-stat-value">${f.stats.conversions||f.stats.alerts||f.stats.views||0}</div><div class="farm-stat-label">Conversions/Alerts/Views</div></div>
-        <div class="farm-stat"><div class="farm-stat-value">${f.stats.revenue||f.stats.alpha||f.stats.leads||0}</div><div class="farm-stat-label">Revenue/Alpha/Leads</div></div>
-      </div>
-      <div class="farm-next-run">Next run: ${f.nextRun} | Yield: ${f.yield}</div>
-      <div style="display:flex;gap:6px;margin-top:10px">
-        <button class="success" style="font-size:11px;padding:4px 10px" data-hermes-send="Start farm: ${f.name}">▶ Start</button>
-        <button style="font-size:11px;padding:4px 10px" data-hermes-send="Configure farm: ${f.name}">⚙ Config</button>
-        <button class="danger" style="font-size:11px;padding:4px 10px" onclick="toggleFarm(${f.id})">${f.status==='running'?'⏸ Pause':'▶ Resume'}</button>
-      </div>
-    </div>
-  `).join('');
-}
-
-function toggleFarm(id) {
-  const farm = state.farms.find(f => f.id === id);
-  if (farm) {
-    farm.status = farm.status === 'running' ? 'paused' : 'running';
-    saveState();
-    renderFarms();
+function renderLiveFeed() {
+  const feed = $('#liveFeed');
+  if (!feed) return;
+  if (!state.liveFeed || state.liveFeed.length === 0) {
+    feed.innerHTML = '<div style="color:var(--muted);font-size:12px">No events yet. Actions and sync will appear here.</div>';
+    return;
   }
+  feed.innerHTML = state.liveFeed.slice(0, 30).map(item => {
+    const time = new Date(item.time).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+    return `<div class="ticker type-${item.type}"><span class="time">${time}</span><span class="type">${item.type.toUpperCase()}</span>${item.message}</div>`;
+  }).join('');
 }
 
 function renderSync() {
   const status = $('#syncStatus');
   const items = $('#syncItems');
+  if (!status) return;
   const today = new Date();
   const lastSync = state.sync.lastSync ? new Date(state.sync.lastSync) : today;
   const daysSinceSync = daysBetween(lastSync, today);
   
   status.innerHTML = `
-    <div class="grid grid-4" style="margin-bottom:16px">
+    <div class="grid grid-4" style="margin-bottom:12px">
       <div class="sync-item on-track"><span class="sync-label">Last Sync</span><span class="sync-value">${formatDate(lastSync)}</span></div>
       <div class="sync-item ${daysSinceSync>1?'behind':'on-track'}"><span class="sync-label">Days Since Sync</span><span class="sync-value ${daysSinceSync>1?'neg':'pos'}">${daysSinceSync} day${daysSinceSync!==1?'s':''}</span></div>
-      <div class="sync-item on-track"><span class="sync-label">Model Data</span><span class="sync-value">${state.models.length} models</span></div>
+      <div class="sync-item on-track"><span class="sync-label">Models Loaded</span><span class="sync-value">${state.models.length}</span></div>
       <div class="sync-item on-track"><span class="sync-label">Active Quests</span><span class="sync-value">${state.quests.main.length+state.quests.side.length}</span></div>
     </div>
   `;
   
-  // Backlog items
   const overdueQuests = [...state.quests.main, ...state.quests.side].filter(q => 
     q.deadline !== 'ongoing' && daysBetween(new Date(), new Date(q.deadline)) < 0
   );
@@ -952,24 +1042,327 @@ function renderSync() {
   if (!html) {
     html = '<div class="sync-item on-track"><span class="sync-label">All clear</span><span class="sync-value pos">No backlog</span></div>';
   }
-  items.innerHTML = html;
+  if (items) items.innerHTML = html;
+  
+  const statusMore = $('#syncStatusMore');
+  const itemsMore = $('#syncItemsMore');
+  if (statusMore) statusMore.innerHTML = status.innerHTML;
+  if (itemsMore) itemsMore.innerHTML = html;
 }
 
-// ============ TABS ============
-$$('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    $$('.tab-btn').forEach(b => b.classList.remove('active'));
-    $$('.tab-panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    $('#tab-'+btn.dataset.tab).classList.add('active');
-  });
-});
+function renderQuests() {
+  const renderQuest = (q, isMain) => {
+    let pct = 0;
+    if (q.unit === '%') {
+      pct = q.progress || 0;
+    } else if (q.target) {
+      pct = Math.min(100, Math.round((q.progress/q.target)*100));
+    }
+    const deadline = q.deadline === 'ongoing' ? 'Ongoing' : q.deadline;
+    const daysLeft = q.deadline !== 'ongoing' ? daysBetween(new Date(), new Date(q.deadline)) : null;
+    let deadlineClass = '';
+    let questClass = '';
+    if (daysLeft !== null) {
+      if (daysLeft < 0) { deadlineClass = 'urgent'; questClass = 'overdue'; }
+      else if (daysLeft <= 7) deadlineClass = 'soon';
+    }
+    return `
+      <div class="quest ${questClass}">
+        <div class="quest-header">
+          <span class="quest-title">${q.title}</span>
+          <span class="quest-deadline ${deadlineClass}">${deadline}${daysLeft!==null&&daysLeft>=0?' ('+daysLeft+'d)' : daysLeft!==null?' (OVERDUE)':''}</span>
+        </div>
+        <div class="quest-progress"><div class="quest-bar ${isMain?'main':'side'}" style="width:${pct}%"></div></div>
+        <div class="quest-meta">
+          <span>${q.unit === '%' ? (q.progress||0)+'%' : (q.progress||0)+'/'+q.target+' '+q.unit}</span>
+          <span>${pct}%</span>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="success" style="font-size:11px;padding:4px 10px" onclick="incrementQuest(${q.id})">+1</button>
+          <button onclick="editQuest(${q.id})" style="font-size:11px;padding:4px 10px">Edit</button>
+        </div>
+      </div>
+    `;
+  };
+  
+  const mainHtml = state.quests.main.map(q => renderQuest(q,true)).join('');
+  const sideHtml = state.quests.side.map(q => renderQuest(q,false)).join('');
+  
+  if ($('#mainQuests')) $('#mainQuests').innerHTML = mainHtml;
+  if ($('#sideQuests')) $('#sideQuests').innerHTML = sideHtml;
+  if ($('#mainQuestsTab')) $('#mainQuestsTab').innerHTML = mainHtml;
+  if ($('#sideQuestsTab')) $('#sideQuestsTab').innerHTML = sideHtml;
+}
 
-// ============ BUTTON HANDLERS ============
+function incrementQuest(id) {
+  const quest = [...state.quests.main, ...state.quests.side].find(q => q.id === id);
+  if (quest) {
+    quest.progress = Math.min(quest.target, (quest.progress || 0) + 1);
+    saveState();
+    renderQuests();
+    addFeedItem('quest', `Quest updated: ${quest.title}`);
+    showToast('Progress updated', 'success');
+  }
+}
+
+function editQuest(id) {
+  const quest = [...state.quests.main, ...state.quests.side].find(q => q.id === id);
+  if (!quest) return;
+  openModal(
+    'Edit Quest',
+    `<div class="form-group"><label>Title</label><input id="editTitle" value="${quest.title}"></div>
+     <div class="form-group"><label>Progress (current)</label><input id="editProgress" type="number" value="${quest.progress || 0}"></div>
+     <div class="form-group"><label>Target</label><input id="editTarget" type="number" value="${quest.target}"></div>`,
+    () => {
+      const title = $('#editTitle').value.trim();
+      const progress = parseInt($('#editProgress').value) || 0;
+      const target = parseInt($('#editTarget').value) || 1;
+      if (title) quest.title = title;
+      quest.progress = progress;
+      quest.target = target;
+      saveState();
+      renderQuests();
+      addFeedItem('quest', `Quest edited: ${quest.title}`);
+      showToast('Quest updated', 'success');
+    }
+  );
+}
+
+function renderOpportunities() {
+  const renderOpp = (o) => `
+    <div class="opportunity ${o.priority}">
+      <div class="opp-header">
+        <span class="opp-title">${o.title}</span>
+        <span class="opp-time">${o.time}</span>
+      </div>
+      <div class="opp-details">
+        <div class="opp-detail"><span class="opp-detail-label">Need</span><br><span class="opp-detail-value">${o.need}</span></div>
+        <div class="opp-detail"><span class="opp-detail-label">Outcome</span><br><span class="opp-detail-value">£${o.outcome}/mo</span></div>
+        <div class="opp-detail"><span class="opp-detail-label">Priority</span><br><span class="opp-detail-value">${o.priority}</span></div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px">${o.desc}</div>
+      <div class="opp-actions">
+        <button class="primary" onclick="executeOpportunity(${o.id})">🤖 AI does it</button>
+        <button class="success" onclick="startOpportunity(${o.id})">✋ I'll do it</button>
+        <button class="danger" onclick="dismissOpportunity(${o.id})">✕ Dismiss</button>
+      </div>
+    </div>
+  `;
+  
+  const html = state.opportunities.map(o => renderOpp(o)).join('');
+  if ($('#opportunitiesList')) $('#opportunitiesList').innerHTML = html || '<div style="color:var(--muted)">No opportunities. Add one!</div>';
+  if ($('#opportunitiesListTab')) $('#opportunitiesListTab').innerHTML = html || '<div style="color:var(--muted)">No opportunities. Add one!</div>';
+}
+
+function executeOpportunity(id) {
+  const opp = state.opportunities.find(o => o.id === id);
+  if (!opp) return;
+  addFeedItem('opp', `Executing: ${opp.title}`);
+  showToast('AI executing: ' + opp.title, 'info');
+  if (window.hermes && window.hermes.send) {
+    window.hermes.send(`Execute opportunity: ${opp.title} - ${opp.need}`);
+  } else {
+    navigator.clipboard.writeText(`Execute opportunity: ${opp.title} - ${opp.need}`);
+    showToast('Prompt copied. Paste in Hermes.', 'info');
+  }
+}
+
+function startOpportunity(id) {
+  const opp = state.opportunities.find(o => o.id === id);
+  if (!opp) return;
+  addFeedItem('opp', `Started by user: ${opp.title}`);
+  showToast("You're on it: " + opp.title, 'success');
+}
+
+function dismissOpportunity(id) {
+  state.opportunities = state.opportunities.filter(o => o.id !== id);
+  saveState();
+  renderOpportunities();
+  addFeedItem('opp', `Dismissed opportunity #${id}`);
+  showToast('Opportunity dismissed', 'info');
+}
+
+function renderFarms() {
+  const renderFarm = (f) => `
+    <div class="farm">
+      <div class="farm-header">
+        <span class="farm-name">${f.name}</span>
+        <span class="farm-status ${f.status}">${f.status}</span>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px">${f.desc}</div>
+      <div class="farm-stats">
+        <div class="farm-stat"><div class="farm-stat-value">${f.stats.leads||f.stats.scans||f.stats.posts||0}</div><div class="farm-stat-label">Leads/Scans/Posts</div></div>
+        <div class="farm-stat"><div class="farm-stat-value">${f.stats.conversions||f.stats.alerts||f.stats.views||0}</div><div class="farm-stat-label">Conversions/Alerts/Views</div></div>
+        <div class="farm-stat"><div class="farm-stat-value">${f.stats.revenue||f.stats.alpha||f.stats.leads||0}</div><div class="farm-stat-label">Revenue/Alpha/Leads</div></div>
+      </div>
+      <div class="farm-next-run">Next run: ${f.nextRun} | Yield: ${f.yield}</div>
+      <div style="display:flex;gap:6px;margin-top:10px">
+        <button class="success" style="font-size:11px;padding:4px 10px" onclick="toggleFarm(${f.id})">${f.status==='running'?'⏸ Pause':'▶ Start'}</button>
+        <button style="font-size:11px;padding:4px 10px" onclick="configureFarm(${f.id})">⚙ Config</button>
+      </div>
+    </div>
+  `;
+  
+  const html = state.farms.map(f => renderFarm(f)).join('');
+  if ($('#farmsList')) $('#farmsList').innerHTML = html || '<div style="color:var(--muted)">No farms. Deploy one!</div>';
+  if ($('#farmsListTab')) $('#farmsListTab').innerHTML = html || '<div style="color:var(--muted)">No farms. Deploy one!</div>';
+}
+
+function toggleFarm(id) {
+  const farm = state.farms.find(f => f.id === id);
+  if (farm) {
+    farm.status = farm.status === 'running' ? 'paused' : 'running';
+    saveState();
+    renderFarms();
+    addFeedItem('farm', `${farm.status === 'running' ? 'Started' : 'Paused'}: ${farm.name}`);
+    showToast(`Farm ${farm.status}`, farm.status === 'running' ? 'success' : 'info');
+  }
+}
+
+function configureFarm(id) {
+  const farm = state.farms.find(f => f.id === id);
+  if (!farm) return;
+  openModal(
+    'Configure Farm',
+    `<div class="form-group"><label>Farm Name</label><input id="farmName" value="${farm.name}"></div>
+     <div class="form-group"><label>Yield</label><input id="farmYield" value="${farm.yield}"></div>
+     <div class="form-group"><label>Next Run</label><input id="farmNext" value="${farm.nextRun}"></div>`,
+    () => {
+      if ($('#farmName').value.trim()) farm.name = $('#farmName').value.trim();
+      if ($('#farmYield').value.trim()) farm.yield = $('#farmYield').value.trim();
+      if ($('#farmNext').value.trim()) farm.nextRun = $('#farmNext').value.trim();
+      saveState();
+      renderFarms();
+      addFeedItem('farm', `Farm configured: ${farm.name}`);
+      showToast('Farm updated', 'success');
+    }
+  );
+}
+
+function renderModels() {
+  const grid = $('#modelsGrid');
+  if (!grid) return;
+  grid.innerHTML = state.models.map(m => `
+    <div class="model-card ${m.free?'free':'paid'} ${state.selectedModel === m.name ? 'selected' : ''}" onclick="selectModel('${m.name.replace(/'/g,"\\'")}')">
+      <div class="name">${m.name}</div>
+      <div class="provider">${m.provider}${m.limit?' • '+m.limit:''}</div>
+      <div class="tags">
+        ${m.tags.map(t=>`<span class="tag ${t}">${t}</span>`).join('')}
+      </div>
+      <div style="font-size:11px;color:var(--muted)">Ctx: ${m.ctx}</div>
+      ${state.selectedModel === m.name ? '<div style="margin-top:6px;font-size:11px;color:var(--grass-light)">✓ Selected</div>' : ''}
+    </div>
+  `).join('');
+}
+
+function selectModel(name) {
+  state.selectedModel = name;
+  addFeedItem('alert', `Model selected: ${name}`);
+  renderModels();
+  showToast('Selected: ' + name, 'success');
+}
+
+function renderRouter() {
+  const grid = $('#routerGrid');
+  if (!grid) return;
+  grid.innerHTML = state.router.map((r,i) => `
+    <div class="model-card" style="border-left-color:var(--purple-ui)">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+        <span style="background:var(--purple-ui);color:#fff;padding:2px 8px;border-radius:4px;font-weight:700;font-size:12px">#${r.step}</span>
+        <span class="name">${r.name}</span>
+      </div>
+      <div class="provider">${r.provider}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">${r.note}</div>
+    </div>
+  `).join('');
+}
+
+function renderTools() {
+  const grid = $('#toolsGrid');
+  if (!grid) return;
+  const statusColors = {working:'var(--success)',off:'var(--danger)',manual:'var(--warning)',paused:'var(--warning)'};
+  grid.innerHTML = state.tools.map(t => `
+    <div class="model-card" style="border-left-color:${statusColors[t.status]||'var(--border)'}">
+      <div class="name">${t.name}</div>
+      <div class="provider">${t.type}</div>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:6px">
+        <span class="tag" style="background:${statusColors[t.status]||'var(--border)'}22;border-color:${statusColors[t.status]||'var(--border)'};color:${statusColors[t.status]||'var(--muted)'}">${t.status}</span>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">${t.note}</div>
+    </div>
+  `).join('');
+}
+
+function renderCreds() {
+  const list = $('#credsList');
+  const listMore = $('#credsListMore');
+  if (!list) return;
+  const html = state.creds.map(c => `
+    <div class="cred-item">
+      <span class="cred-name">${c.name}</span>
+      <span class="cred-status ${c.status}">${c.status==='ok'?'✓ Configured':'✗ Missing'}</span>
+    </div>
+  `).join('');
+  list.innerHTML = html;
+  if (listMore) listMore.innerHTML = html;
+}
+
+function renderProjects() {
+  const grid = $('#projectsGrid');
+  const gridMore = $('#projectsGridMore');
+  if (!grid) return;
+  const html = state.projects.map(p => `
+    <div class="model-card">
+      <div class="name">${p.name}</div>
+      <div class="provider">${p.path}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">${p.desc}</div>
+      <div style="font-size:11px;color:var(--grass-light);margin-top:4px">${p.status}</div>
+    </div>
+  `).join('');
+  grid.innerHTML = html;
+  if (gridMore) gridMore.innerHTML = html;
+}
+
+function renderSkills() {
+  const grid = $('#skillsGrid');
+  const gridMore = $('#skillsGridMore');
+  if (!grid) return;
+  const html = state.skills.map(s => `
+    <div class="model-card" style="text-align:center;padding:16px 12px">
+      <div class="name">${s}</div>
+      <div class="provider">Hermes skill</div>
+      <button class="primary" style="margin-top:8px;font-size:11px;padding:6px 12px" onclick="viewSkill('${s.replace(/'/g,"\\'")}')">View</button>
+    </div>
+  `).join('');
+  grid.innerHTML = html;
+  if (gridMore) gridMore.innerHTML = html;
+}
+
+function viewSkill(skill) {
+  addFeedItem('alert', `Viewing skill: ${skill}`);
+  showToast('Skill: ' + skill, 'info');
+  if (window.hermes && window.hermes.send) {
+    window.hermes.send(`Load and review the Hermes skill: ${skill}`);
+  } else {
+    navigator.clipboard.writeText(`Load and review the Hermes skill: ${skill}`);
+    showToast('Prompt copied. Paste in Hermes.', 'info');
+  }
+}
+
+function renderDailyIntel() {
+  const content = state.dailyIntel?.content;
+  const updated = state.dailyIntel?.lastUpdated;
+  const html = content ? content.replace(/\n/g, '<br>') : '<span style="color:var(--muted)">No intelligence report yet. Run the Daily Research Scan to generate one.</span>';
+  if ($('#dailyIntelContent')) $('#dailyIntelContent').innerHTML = html;
+  if ($('#dailyIntelContentMore')) $('#dailyIntelContentMore').innerHTML = html;
+  if ($('#intelUpdated')) $('#intelUpdated').textContent = updated ? new Date(updated).toLocaleString() : 'Never';
+  if ($('#intelUpdatedMore')) $('#intelUpdatedMore').textContent = updated ? new Date(updated).toLocaleString() : 'Never';
+}
+
 $('#refreshModelsBtn').addEventListener('click', async () => {
   showToast('Fetching live model data...','info');
+  addFeedItem('alert', 'Refreshing models...');
   try {
-    // Try to fetch from OpenRouter models endpoint
     const res = await fetch('https://openrouter.ai/api/v1/models');
     if (res.ok) {
       const data = await res.json();
@@ -987,6 +1380,7 @@ $('#refreshModelsBtn').addEventListener('click', async () => {
         saveState();
         renderModels();
         showToast(`Updated: ${freeModels.length} free models from OpenRouter`,'success');
+        addFeedItem('alert', `Updated models: ${freeModels.length} new free models`);
       } else {
         showToast('No free models found in response','error');
       }
@@ -995,26 +1389,24 @@ $('#refreshModelsBtn').addEventListener('click', async () => {
     }
   } catch(e) {
     showToast('Fetch failed: '+e.message,'error');
-    // Fallback: try freemodelboard or similar
-    try {
-      const res2 = await fetch('https://raw.githubusercontent.com/openrouter/models/main/free.json');
-      if (res2.ok) showToast('Fallback loaded','info');
-    } catch {}
+    addFeedItem('alert', 'Model refresh failed: ' + e.message);
   }
 });
 
 $('#saveBtn').addEventListener('click', async () => {
   await saveState();
   showToast('Saved (cloud + local)','success');
+  addFeedItem('alert', 'Manual save');
 });
+
 $('#syncBtn').addEventListener('click', () => {
   state.sync.lastSync = new Date().toISOString();
   saveState();
   renderSync();
   showToast('Synced','success');
+  addFeedItem('alert', 'Manual sync');
 });
 
-// ============ HERMES INTEGRATION ============
 document.addEventListener('click', e => {
   const btn = e.target.closest('[data-hermes-send]');
   if (btn) {
@@ -1024,18 +1416,16 @@ document.addEventListener('click', e => {
     } else if (window.parent && window.parent.hermes && window.parent.hermes.send) {
       window.parent.hermes.send(prompt);
     } else {
-      // Fallback: copy to clipboard and notify
       navigator.clipboard.writeText(prompt);
       showToast('Prompt copied to clipboard. Paste in Hermes chat.','info');
+      addFeedItem('alert', 'Prompt copied to clipboard');
     }
   }
 });
 
-// ============ INIT ============
 loadState().catch(e => console.error("Load failed:", e));
 
-// Service Worker for offline
-if ('serviceWorker' in navigator) {
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
