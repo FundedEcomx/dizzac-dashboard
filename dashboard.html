@@ -956,7 +956,11 @@ main { flex: 1; padding: 18px; max-width: 1400px; margin: 0 auto; width: 100%; }
   <section class="tab-panel" id="tab-chat" role="tabpanel">
     <div class="card">
       <div class="card-title">💬 Local Chat — your own model</div>
-      <p class="hint" style="margin-top:-6px;margin-bottom:10px">This runs on your computer via Ollama using <b>huihui_ai/qwen2.5-abliterate:14b</b> (an abliterated model already on your machine). Works on your phone too, because it's the same hosted page. Conversations and projects save to this dashboard.</p>
+      <p class="hint" style="margin-top:-6px;margin-bottom:10px">This runs on <b>your Mac</b> via Ollama (model: <b>huihui_ai/qwen2.5-abliterate:14b</b>). Two things to know:<br>
+<b>1) The laptop must be on and awake</b> with Ollama + the proxy running (run <code>./start_all.sh</code>) — the phone talks to your Mac, not the cloud.<br>
+<b>2) Same Wi-Fi:</b> open the dashboard from your Mac's local address (e.g. <code>http://192.168.1.38:8931/dashboard.html</code>) on the phone.<br>
+
+Conversations and projects save to this dashboard.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:11px">
         <label class="hint" style="margin:0">Model:</label>
         <select id="chatModel" class="chat-sel">
@@ -1037,6 +1041,20 @@ main { flex: 1; padding: 18px; max-width: 1400px; margin: 0 auto; width: 100%; }
           <div style="margin-top:8px;font-size:11px;color:var(--muted)">Last updated: <span id="intelUpdatedMore">Never</span></div>
         </div>
       </div>
+      <div class="dropdown-section">
+        <button class="dropdown-toggle">📱 Phone / Local Access <span class="dropdown-arrow">▶</span></button>
+        <div class="dropdown-content">
+          <div style="font-size:12px;line-height:1.7">
+            <p><b>To use the dashboard + chat on your phone:</b></p>
+            <p>• Keep this Mac awake and on the same Wi-Fi.<br>
+            • Run <code>./start_all.sh</code> on the Mac (starts Ollama + chat proxy).<br>
+            • On the phone, open: <b>http://192.168.1.38:8931/dashboard.html</b><br>
+            • The dashboard data is saved to the cloud (Supabase), so it stays in sync — but the <b>chat</b> needs the Mac on because the model runs there.</p>
+            <p><b>Do you need the laptop running for the dashboard?</b> No — the dashboard itself is hosted on GitHub Pages and works anywhere. Only the local <b>chat</b> needs your Mac.</p>
+          </div>
+        </div>
+      </div>
+
       <div class="dropdown-section">
         <button class="dropdown-toggle">⚡ Quick Actions <span class="dropdown-arrow">▶</span></button>
         <div class="dropdown-content">
@@ -2255,7 +2273,7 @@ async function chatSend() {
         ]);
       }
     }
-    status.textContent = 'Done. (Local model on 127.0.0.1:11434)';
+    status.textContent = 'Done. (Local model via chat proxy)';
     status.className = 'chat-status ok';
     saveState();
   } catch (e) {
