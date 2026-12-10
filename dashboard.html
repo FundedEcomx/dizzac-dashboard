@@ -968,6 +968,7 @@ main { flex: 1; padding: 18px; max-width: 1400px; margin: 0 auto; width: 100%; }
         <button class="success" id="chatNewProject">＋ New project</button>
         <button id="chatClear">🗑 Clear chat</button>
       </div>
+      <div id="chatModelStatus" class="chat-status" style="margin-bottom:8px">Checking local model…</div>
       <div class="chat-wrap">
         <div class="chat-messages" id="chatMessages"></div>
         <div class="chat-input-row">
@@ -1322,6 +1323,26 @@ function showToast(msg, type='info') {
   setTimeout(() => t.remove(), 4200);
 }
 
+let lastUndo = null;  // {redo: fn, label: string}
+
+function showToastWithUndo(msg, undoFn, undoLabel='Undo') {
+  const c = $('#toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast info';
+  t.style.display = 'flex';
+  t.style.alignItems = 'center';
+  t.style.gap = '12px';
+  t.innerHTML = `<span>${esc(msg)}</span><button style="margin:0;padding:3px 9px;font-size:10.5px" id="undoBtn">${undoLabel}</button>`;
+  c.appendChild(t);
+  const btn = t.querySelector('#undoBtn');
+  btn.addEventListener('click', () => {
+    try { undoFn(); } catch(e) { showToast('Undo failed: ' + e.message, 'error'); }
+    t.remove();
+    showToast('Undid: ' + undoLabel, 'success');
+  });
+  setTimeout(() => t.remove(), 8000);
+}
+
 function openModal(title, body, onConfirm) {
   $('#modalTitle').textContent = title;
   $('#modalBody').innerHTML = body;
@@ -1626,10 +1647,15 @@ function addWidget(type) {
 }
 
 function removeWidget(id) {
-  state.widgets = state.widgets.filter(w => w.id !== id);
+  const w = state.widgets.find(x => x.id === id);
+  if (!w) return;
+  state.widgets = state.widgets.filter(x => x.id !== id);
   saveState();
   renderWidgets();
-  showToast('Widget deleted', 'info');
+  showToastWithUndo('Widget deleted', () => {
+    state.widgets.push(w);
+    saveState(); renderWidgets();
+  }, 'Undo');
 }
 
 function toggleWidget(id) {
@@ -1845,12 +1871,21 @@ function editQuest(id) {
 }
 
 function deleteQuest(id) {
-  if (!confirm('Delete this quest?')) return;
-  state.quests.main = state.quests.main.filter(x => x.id !== id);
-  state.quests.ongoing = state.quests.ongoing.filter(x => x.id !== id);
+  const all = [...state.quests.main, ...state.quests.ongoing];
+  const q = all.find(x => x.id === id);
+  if (!q) return;
+  // remember where it was so undo can restore it exactly
+  const list = state.quests.main.includes(q) ? 'main' : 'ongoing';
+  const idx = state.quests[list].findIndex(x => x.id === id);
+  state.quests[list] = state.quests[list].filter(x => x.id !== id);
   saveState(); renderQuests();
-  addFeedItem('alert', 'Quest deleted');
-  showToast('Quest deleted', 'info');
+  addFeedItem('alert', `Quest deleted: ${q.title}`);
+  showToastWithUndo(`Quest deleted: ${q.title}`, () => {
+    // restore at same position
+    if (idx >= 0) state.quests[list].splice(idx, 0, q);
+    else state.quests[list].push(q);
+    saveState(); renderQuests();
+  }, 'Undo');
 }
 
 // ---------- opportunities ----------
@@ -1921,10 +1956,16 @@ function startOpportunity(id) {
 
 function dismissOpportunity(id) {
   const o = state.opportunities.find(x => x.id === id);
+  if (!o) return;
+  const idx = state.opportunities.findIndex(x => x.id === id);
   state.opportunities = state.opportunities.filter(x => x.id !== id);
   saveState(); renderOpportunities();
-  addFeedItem('opp', `Dismissed: ${o ? o.title : id}`);
-  showToast('Opportunity dismissed', 'info');
+  addFeedItem('opp', `Dismissed: ${o.title}`);
+  showToastWithUndo(`Opportunity dismissed: ${o.title}`, () => {
+    if (idx >= 0) state.opportunities.splice(idx, 0, o);
+    else state.opportunities.push(o);
+    saveState(); renderOpportunities();
+  }, 'Undo');
 }
 
 // ---------- farms ----------
@@ -2050,11 +2091,14 @@ function toggleFarm(id) {
 function stopFarm(id) {
   const f = state.farms.find(x => x.id === id);
   if (!f) return;
+  const prev = f.status;
   f.status = 'constructing';
   logFarm(id, 'Stopped / returned to construction');
   addFeedItem('farm', `Stopped: ${f.name}`);
-  showToast(`Stopped: ${f.name} (back to construction)`, 'info');
-  saveState(); renderFarms();
+  showToastWithUndo(`Stopped: ${f.name} (back to construction)`, () => {
+    f.status = prev;
+    saveState(); renderFarms();
+  }, 'Undo');
 }
 
 // ---------- models ----------
@@ -2170,7 +2214,11 @@ async function chatSend() {
     const proj = (state.chat.projects || []).find(p => p.id === projectId);
     if (proj && proj.messages) history = proj.messages.slice(-12).map(m => ({ role: m.role, content: m.content }));
   }
-  history.push({ role: 'user', content: msg });
+  // Ask the abliterated model to reply in English (it otherwise often defaults to another language)
+    if (!history.some(m => m.role === 'system')) {
+      history.unshift({ role: 'system', content: 'You are a helpful assistant. Always reply in English. Keep answers concise unless the user asks for detail.' });
+    }
+    history.push({ role: 'user', content: msg });
 
   state.chat.messages = history;
   input.value = '';
@@ -2182,7 +2230,7 @@ async function chatSend() {
   bubble.textContent = '';
 
   try {
-    const res = await fetch('http://127.0.0.1:11434/v1/chat/completions', {
+    const res = await fetch('http://127.0.0.1:11435/v1/chat/completions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ model, messages: history, stream: false, max_tokens: 600 })
@@ -2359,6 +2407,26 @@ document.addEventListener('click', e => {
   else if (window.parent?.hermes?.send) window.parent.hermes.send(prompt);
   else navigator.clipboard.writeText(prompt) && showToast('Prompt copied. Paste in Hermes chat.', 'info');
 });
+
+// local model status (proxy -> ollama)
+async function checkModelStatus() {
+  const el = $('#chatModelStatus');
+  if (!el) return;
+  try {
+    const res = await fetch('http://127.0.0.1:11435/v1/models', { signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const models = (data.data || []).map(m => m.id);
+    const has = models.some(m => m.includes('qwen2.5-abliterate'));
+    el.className = 'chat-status ok';
+    el.textContent = has ? '● Proxy online — qwen2.5-abliterate ready' : '● Proxy online (model not found)';
+  } catch (e) {
+    el.className = 'chat-status err';
+    el.textContent = '● Proxy offline — start it: python3 chat_proxy.py (and ollama serve)';
+  }
+}
+checkModelStatus();
+setInterval(checkModelStatus, 60000);
 
 // tick: update countdowns + today every 30s
 setInterval(() => { renderOpportunities(); renderToday(); }, 30000);
