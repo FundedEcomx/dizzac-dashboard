@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dizzac Life Dashboard</title>
+<style>
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --border: #30363d;
+  --fg: #e6edf3;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+  --accent-hover: #79b8ff;
+  --success: #3fb950;
+  --warning: #d29922;
+  --danger: #f85149;
+  --purple: #a371f7;
+  --gold: #ffd700;
+  --font: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100vh;
+  line-height: 1.5;
+  font-size: 14px;
+}
+#app { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* Header */
+header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+header h1 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(255,215,0,0.3);
+  letter-spacing: 1px;
+}
+header .meta { display: flex; gap: 16px; align-items: center; font-size: 12px; color: var(--muted); }
+header .meta span { display: flex; align-items: center; gap: 6px; }
+header .meta .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 6px var(--success); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+header .actions { display: flex; gap: 8px; }
+button {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--fg);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+button:hover { border-color: var(--accent); background: #1f2a3a; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #0d1117; font-weight: 600; }
+button.primary:hover { background: var(--accent-hover); }
+button.danger { border-color: var(--danger); color: var(--danger); }
+button.success { border-color: var(--success); color: var(--success); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  padding: 0 12px;
+  position: sticky;
+  top: 48px;
+  z-index: 90;
+}
+.tab-btn {
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.tab-btn:hover { color: var(--fg); background: #1f2a3a; }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: #161b22; }
+
+/* Content */
+main { flex: 1; padding: 20px; overflow-y: auto; }
+.tab-panel { display: none; animation: fadeIn 0.2s; }
+.tab-panel.active { display: block; }
+@keyframes fadeIn { from {opacity:0; transform:translateY(4px)} to {opacity:1; transform:none} }
+
+/* Cards */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.card h3 { font-size: 14px; font-weight: 600; margin-bottom: 12px; color: var(--gold); display: flex; align-items: center; gap: 8px; }
+.card h3::before { content: ''; width: 4px; height: 16px; background: var(--accent); border-radius: 2px; }
+
+/* Grid */
+.grid { display: grid; gap: 12px; }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+/* Model Cards */
+.model-card { padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: #0d1117; transition: all 0.15s; }
+.model-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.model-card.free { border-left: 3px solid var(--success); }
+.model-card.paid { border-left: 3px solid var(--warning); }
+.model-card .name { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+.model-card .provider { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+.model-card .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.tag { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #21262d; border: 1px solid var(--border); }
+.tag.free { background: rgba(63,185,80,0.15); border-color: var(--success); color: var(--success); }
+.tag.vision { background: rgba(163,113,247,0.15); border-color: var(--purple); color: var(--purple); }
+.tag.longctx { background: rgba(88,166,255,0.15); border-color: var(--accent); color: var(--accent); }
+
+/* Quest Log */
+.quest { padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: #0d1117; margin-bottom: 10px; }
+.quest-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.quest-title { font-weight: 600; font-size: 13px; }
+.quest-deadline { font-size: 11px; color: var(--muted); }
+.quest-deadline.urgent { color: var(--danger); }
+.quest-deadline.soon { color: var(--warning); }
+.quest-progress { height: 6px; background: #21262d; border-radius: 3px; overflow: hidden; }
+.quest-bar { height: 100%; border-radius: 3px; transition: width 0.3s; }
+.quest-bar.main { background: linear-gradient(90deg, var(--accent), var(--purple)); }
+.quest-bar.side { background: linear-gradient(90deg, var(--success), #5ee06b); }
+.quest-meta { display: flex; gap: 12px; margin-top: 8px; font-size: 11px; color: var(--muted); }
+
+/* Opportunity Feed */
+.opportunity { padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: #0d1117; margin-bottom: 10px; border-left: 3px solid var(--accent); }
+.opportunity.high { border-left-color: var(--warning); }
+.opportunity.urgent { border-left-color: var(--danger); animation: glow 2s infinite; }
+@keyframes glow { 0%,100%{box-shadow:0 0 0 0 rgba(248,81,73,0.4)} 50%{box-shadow:0 0 0 8px rgba(248,81,73,0)} }
+.opp-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; }
+.opp-title { font-weight: 600; color: var(--gold); }
+.opp-time { color: var(--muted); }
+.opp-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 10px; font-size: 11px; }
+.opp-detail { background: #161b22; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); }
+.opp-detail-label { color: var(--muted); }
+.opp-detail-value { font-weight: 600; }
+.opp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.opp-actions button { font-size: 11px; padding: 6px 12px; }
+
+/* Farm Tracker */
+.farm { padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: #0d1117; margin-bottom: 10px; }
+.farm-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.farm-name { font-weight: 600; font-size: 13px; }
+.farm-status { font-size: 11px; padding: 3px 8px; border-radius: 10px; }
+.farm-status.running { background: rgba(63,185,80,0.2); color: var(--success); border: 1px solid var(--success); }
+.farm-status.paused { background: rgba(210,153,34,0.2); color: var(--warning); border: 1px solid var(--warning); }
+.farm-status.stopped { background: rgba(248,81,73,0.2); color: var(--danger); border: 1px solid var(--danger); }
+.farm-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 11px; }
+.farm-stat { background: #161b22; padding: 8px; border-radius: 6px; border: 1px solid var(--border); text-align: center; }
+.farm-stat-value { font-size: 16px; font-weight: 700; color: var(--gold); }
+.farm-stat-label { color: var(--muted); margin-top: 2px; }
+.farm-next-run { margin-top: 10px; font-size: 11px; color: var(--muted); }
+
+/* Daily Sync */
+.sync-item { padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: #0d1117; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.sync-item.behind { border-left: 3px solid var(--danger); }
+.sync-item.ahead { border-left: 3px solid var(--success); }
+.sync-item.on-track { border-left: 3px solid var(--accent); }
+.sync-label { font-weight: 500; }
+.sync-value { font-weight: 700; }
+.sync-value.neg { color: var(--danger); }
+.sync-value.pos { color: var(--success); }
+
+/* Credentials */
+.cred-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid var(--border); }
+.cred-item:last-child { border-bottom: none; }
+.cred-name { font-weight: 500; }
+.cred-status { font-size: 11px; padding: 3px 8px; border-radius: 10px; }
+.cred-status.ok { background: rgba(63,185,80,0.2); color: var(--success); }
+.cred-status.missing { background: rgba(248,81,73,0.2); color: var(--danger); }
+
+/* Toast */
+.toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 8px; }
+.toast { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); animation: slideIn 0.3s; max-width: 320px; }
+.toast.success { border-left: 3px solid var(--success); }
+.toast.error { border-left: 3px solid var(--danger); }
+.toast.info { border-left: 3px solid var(--accent); }
+@keyframes slideIn { from {opacity:0; transform:translateX(100%)} to {opacity:1; transform:none} }
+
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 200; }
+.modal-overlay.active { display: flex; }
+.modal { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 24px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; }
+.modal h2 { color: var(--gold); margin-bottom: 16px; font-size: 18px; }
+.modal .form-group { margin-bottom: 16px; }
+.modal label { display: block; margin-bottom: 6px; font-size: 12px; color: var(--muted); }
+.modal input, .modal select, .modal textarea { width: 100%; padding: 10px; background: #0d1117; border: 1px solid var(--border); border-radius: 6px; color: var(--fg); font-family: inherit; font-size: 13px; }
+.modal input:focus, .modal select:focus, .modal textarea:focus { outline: none; border-color: var(--accent); }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* Mobile */
+@media (max-width: 640px) {
+  header { padding: 10px 12px; }
+  header h1 { font-size: 16px; }
+  main { padding: 12px; }
+  .tabs { padding: 0 8px; }
+  .tab-btn { padding: 10px 12px; font-size: 12px; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .farm-stats { grid-template-columns: 1fr; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(88,166,255,0.2), inset 0 0 5px rgba(88,166,255,0.1); border-color: rgba(88,166,255,0.3); }
+  50% { box-shadow: 0 0 25px rgba(88,166,255,0.6), inset 0 0 12px rgba(88,166,255,0.4); border-color: rgba(88,166,255,0.9); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.card {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+.card:nth-child(even) {
+  animation-delay: 3s;
+}
+header h1 {
+  background: linear-gradient(270deg, #ffd700, #ff8c00, #58a6ff, #a371f7);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 8s ease infinite;
+}
+.opportunity.urgent {
+  animation: pulseGlow 2s infinite;
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <h1>⛏ DIZZAC DASHBOARD</h1>
+  <div class="meta">
+    <span><span class="dot"></span>Online</span>
+    <span id="dateDisplay"></span>
+    <span id="daysSinceOct4"></span>
+  </div>
+  <div class="actions">
+    <button id="refreshModelsBtn" class="primary">🔄 Refresh Models</button>
+    <button id="saveBtn">💾 Save</button>
+    <button id="syncBtn">☁ Sync</button>
+  </div>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab-btn active" role="tab" data-tab="models">📦 Models</button>
+  <button class="tab-btn" role="tab" data-tab="tools">🔧 Tools/APIs</button>
+  <button class="tab-btn" role="tab" data-tab="creds">🔐 Credentials</button>
+  <button class="tab-btn" role="tab" data-tab="projects">📁 Projects</button>
+  <button class="tab-btn" role="tab" data-tab="skills">🧠 Skills</button>
+  <button class="tab-btn" role="tab" data-tab="quests">📜 Quest Log</button>
+  <button class="tab-btn" role="tab" data-tab="opportunities">🎯 Opportunities</button>
+  <button class="tab-btn" role="tab" data-tab="farms">🌾 Farms</button>
+  <button class="tab-btn" role="tab" data-tab="sync">📊 Daily Sync</button>
+</div>
+
+<main>
+  <!-- MODELS TAB -->
+  <section class="tab-panel active" id="tab-models" role="tabpanel">
+    <div class="card">
+      <h3>Free Tier Models (Live)</h3>
+      <div class="grid grid-3" id="modelsGrid"></div>
+    </div>
+    <div class="card">
+      <h3>Model Router Config</h3>
+      <div class="grid grid-2" id="routerGrid"></div>
+    </div>
+  </section>
+
+  <!-- TOOLS/APIs TAB -->
+  <section class="tab-panel" id="tab-tools" role="tabpanel">
+    <div class="card">
+      <h3>APIs & Services</h3>
+      <div class="grid grid-3" id="toolsGrid"></div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS TAB -->
+  <section class="tab-panel" id="tab-creds" role="tabpanel">
+    <div class="card">
+      <h3>API Keys & Secrets</h3>
+      <div id="credsList"></div>
+    </div>
+    <div class="card">
+      <h3>Add Credential</h3>
+      <button class="primary" data-hermes-send="Add a new credential to the dashboard credentials vault">➕ Add Credential</button>
+    </div>
+  </section>
+
+  <!-- PROJECTS TAB -->
+  <section class="tab-panel" id="tab-projects" role="tabpanel">
+    <div class="card">
+      <h3>Active Projects</h3>
+      <div class="grid grid-2" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- SKILLS TAB -->
+  <section class="tab-panel" id="tab-skills" role="tabpanel">
+    <div class="card">
+      <h3>Hermes Skills (19 categories)</h3>
+      <div class="grid grid-3" id="skillsGrid"></div>
+    </div>
+  </section>
+
+  <!-- QUEST LOG TAB -->
+  <section class="tab-panel" id="tab-quests" role="tabpanel">
+    <div class="card">
+      <h3>Main Quests</h3>
+      <div id="mainQuests"></div>
+    </div>
+    <div class="card">
+      <h3>Side Quests</h3>
+      <div id="sideQuests"></div>
+    </div>
+    <div class="card">
+      <h3>Add Quest</h3>
+      <button class="primary" data-hermes-send="Create a new quest in the dashboard quest log with title, type (main/side), deadline, and target progress">➕ Add Quest</button>
+    </div>
+  </section>
+
+  <!-- OPPORTUNITIES TAB -->
+  <section class="tab-panel" id="tab-opportunities" role="tabpanel">
+    <div class="card">
+      <h3>Opportunity Feed</h3>
+      <div id="opportunitiesList"></div>
+    </div>
+    <div class="card">
+      <h3>Add Opportunity</h3>
+      <button class="primary" data-hermes-send="Add a new opportunity to the feed with title, time estimate, requirements, expected outcome value, and priority">➕ Add Opportunity</button>
+    </div>
+  </section>
+
+  <!-- FARMS TAB -->
+  <section class="tab-panel" id="tab-farms" role="tabpanel">
+    <div class="card">
+      <h3>AFK Farms (Passive Income)</h3>
+      <div id="farmsList"></div>
+    </div>
+    <div class="card">
+      <h3>Deploy New Farm</h3>
+      <button class="primary" data-hermes-send="Deploy a new AFK farm - specify type (lead gen, crypto scanner, content pipeline), expected yield, and setup steps">🚜 Deploy Farm</button>
+    </div>
+  </section>
+
+  <!-- DAILY SYNC TAB -->
+  <section class="tab-panel" id="tab-sync" role="tabpanel">
+    <div class="card">
+      <h3>Status Overview</h3>
+      <div id="syncStatus"></div>
+    </div>
+    <div class="card">
+      <h3>Backlog / Ahead Items</h3>
+      <div id="syncItems"></div>
+    </div>
+    <div class="card">
+      <h3>Quick Actions</h3>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="primary" data-hermes-send="Run daily research scan for free LLM APIs, OpenRouter free models, Seedance API, BytePlus ModelArk and save to docs/daily-intel.md">🔬 Run Daily Intel Scan</button>
+        <button data-hermes-send="Wire FounderOS voice module (modules/voice.py) to Telegram bot handlers and load LaunchAgent plist">🎤 Wire FounderOS Voice</button>
+        <button data-hermes-send="Generate 20 Bristol trades leads with 3-message outreach sequence for FounderOS">📋 Generate Bristol Leads</button>
+        <button class="success" data-hermes-send="Save current dashboard state to localStorage and export backup JSON">💾 Full Backup</button>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button id="modalCancel">Cancel</button>
+      <button id="modalConfirm" class="primary">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ STATE ============
+const STORAGE_KEY = 'dizzac-dashboard-v1';
+let state = {
+  models: [],
+  router: [],
+  tools: [],
+  creds: [],
+  projects: [],
+  skills: [],
+  quests: { main: [], side: [] },
+  opportunities: [],
+  farms: [],
+  sync: {}
+};
+
+// ============ DATA ============
+const DEFAULT_MODELS = [
+  {name:"Nemotron 3 Ultra",provider:"OpenRouter",ctx:"1M",tags:["free","longctx"],free:true},
+  {name:"Gemma 4 31B",provider:"OpenRouter",ctx:"32K",tags:["free"],free:true},
+  {name:"Gemma 4 26B",provider:"OpenRouter",ctx:"32K",tags:["free"],free:true},
+  {name:"Particle-1",provider:"OpenRouter",ctx:"1.05M",tags:["free","longctx"],free:true},
+  {name:"Tinsel Alpha",provider:"OpenRouter",ctx:"128K",tags:["free"],free:true},
+  {name:"Nemotron 3.5 Super VL",provider:"OpenRouter",ctx:"128K",tags:["free","vision","longctx"],free:true},
+  {name:"Qwen 3.8 27B",provider:"Groq",ctx:"32K",tags:["free"],free:true},
+  {name:"GPT-OSS 120B",provider:"Groq",ctx:"32K",tags:["free"],free:true,limit:"1k/day"},
+  {name:"DeepSeek V4.1 Flash",provider:"Cloudflare",ctx:"32K",tags:["free"],free:true},
+  {name:"Gemini 4 Hydrogen",provider:"Google AI Studio",ctx:"1M",tags:["free","longctx"],free:true},
+  {name:"Gemini 3.8 Flash",provider:"Google AI Studio",ctx:"1M",tags:["free","longctx"],free:true},
+  {name:"gemma4:12b",provider:"Ollama (local)",ctx:"8K",tags:["local"],free:true},
+  {name:"qwen14B",provider:"Ollama (local)",ctx:"32K",tags:["local"],free:true},
+  {name:"nous-stealth",provider:"Hermes chain",ctx:"128K",tags:["chain"],free:true},
+  {name:"space-bunny-alpha",provider:"Hermes chain",ctx:"128K",tags:["chain"],free:true},
+];
+
+const DEFAULT_ROUTER = [
+  {step:1,name:"nous-stealth / space-bunny-alpha",provider:"Hermes chain",note:"Primary reasoning"},
+  {step:2,name:"gemma4:12b",provider:"Ollama (custom, 127.0.0.1:11434/v1)",note:"Local fallback"},
+  {step:3,name:"gemini-2.5-flash",provider:"Google AI Studio",note:"Cloud fallback"},
+  {step:4,name:"openrouter free",provider:"OpenRouter",note:"Final fallback"},
+];
+
+const DEFAULT_TOOLS = [
+  {name:"Tavily",type:"Search",status:"working",note:"API key configured"},
+  {name:"Supabase",type:"Database",status:"working",note:"Connected"},
+  {name:"Groq",type:"Inference",status:"working",note:"qwen3.8-27b, gpt-oss-120b, whisper"},
+  {name:"Gemini",type:"Inference",status:"working",note:"2.5 Flash + 4 Hydrogen"},
+  {name:"OpenRouter",type:"Inference",status:"working",note:"Free tier models"},
+  {name:"Ollama",type:"Local LLM",status:"manual",note:"Manual start, no autostart"},
+  {name:"Docker",type:"Containers",status:"off",note:"Daemon disabled"},
+  {name:"StarNet",type:"Agent Station",status:"off",note:"UI is roster source of truth"},
+  {name:"Hermes Gateway",type:"Telegram",status:"off",note:"launchctl disabled"},
+  {name:"FounderOS",type:"Telegram Bot",status:"off",note:"Voice built, not wired"},
+];
+
+const DEFAULT_CREDS = [
+  {name:"OpenRouter API Key",status:"ok"},
+  {name:"Gemini API Key",status:"ok"},
+  {name:"Groq API Key",status:"ok"},
+  {name:"Tavily API Key",status:"ok"},
+  {name:"Supabase URL + Key",status:"ok"},
+  {name:"Telegram Bot Token (main)",status:"ok"},
+  {name:"Telegram Bot Token (crypto)",status:"ok"},
+  {name:"Telegram Chat ID (crypto)",status:"ok"},
+];
+
+const DEFAULT_PROJECTS = [
+  {name:"FounderOS",path:"~/Desktop/projects/FounderOS",desc:"18K-line Telegram bot for trades",status:"voice built, not wired"},
+  {name:"Hermes Agent",path:"~/.hermes",desc:"Dual profile, 19 skill categories",status:"running"},
+  {name:"StarNet",path:"~/Desktop/projects/StarNet",desc:"Agent starter kits, artifact generators",status:"deliverables ready"},
+  {name:"Odysseus",path:"~/Desktop/projects/Odysseus",desc:"Full AI platform (Docker, MCP, GPU)",status:"archived"},
+  {name:"Dizzac-Workspace",path:"~/Desktop/Dizzac-Workspace",desc:"Crypto monitors, lead gen, docs, plans",status:"active"},
+];
+
+const DEFAULT_SKILLS = [
+  "hermes-agent", "claude-code", "codex", "opencode", "computer-use",
+  "local-model-routing", "github", "systematic-debugging", "test-driven-development",
+  "spike", "simplify-code", "requesting-code-review", "node-inspect-debugger",
+  "python-debugpy", "codebase-inspection", "inspecting-hermes-desktop-dom",
+  "hermes-agent-skill-authoring", "dogfood", "blocked-page-recovery"
+];
+
+const DEFAULT_QUESTS = {
+  main: [
+    {id:1,title:"PT Course Unit 1 (9 modules)",progress:33,target:9,deadline:"2027-01-31",type:"main",unit:"modules"},
+    {id:2,title:"£5k/mo from AI systems",progress:40,target:5000,deadline:"2027-03-31",type:"main",unit:"£"},
+    {id:3,title:"FounderOS Voice → Telegram wiring",progress:0,target:1,deadline:"2026-12-15",type:"main",unit:"done"},
+    {id:4,title:"Bristol trades outreach (20 leads)",progress:0,target:20,deadline:"2026-12-20",type:"main",unit:"leads"},
+  ],
+  side: [
+    {id:5,title:"Hermes daily research cron",progress:0,target:1,deadline:"2026-12-10",type:"side",unit:"done"},
+    {id:6,title:"Dashboard Minecraft-style v1",progress:100,target:1,deadline:"2026-12-09",type:"side",unit:"done"},
+    {id:7,title:"Crypto monitor 30min 24/7",progress:0,target:1,deadline:"ongoing",type:"side",unit:"running"},
+    {id:8,title:"Asia 6mo / Europe 6mo planning",progress:5,target:100,deadline:"2027-06-01",type:"side",unit:"%"},
+  ]
+};
+
+const DEFAULT_OPPORTUNITIES = [
+  {id:1,title:"FounderOS voice wiring",time:"12 min",need:"Wire modules/voice.py to PTB handlers",outcome:1500,priority:"high",desc:"Single highest-value hour - differentiator vs £39/mo competitors"},
+  {id:2,title:"Bristol trades cold outreach",time:"2 hr",need:"20 Ltd/LLP leads + 3-msg sequence",outcome:3000,priority:"high",desc:"£100-150/mo each, 62% missed-call rate"},
+  {id:3,title:"Daily research cron setup",time:"30 min",need:"Hermes cron job for free LLM APIs",outcome:0,priority:"medium",desc:"Keeps model roster fresh automatically"},
+  {id:4,title:"Seedance API access",time:"45 min",need:"Apply + test video generation API",outcome:500,priority:"medium",desc:"ByteDance video model, potential content farm"},
+  {id:5,title:"BytePlus ModelArk",time:"45 min",need:"Explore free tier + integrate",outcome:500,priority:"low",desc:"ByteDance model hosting platform"},
+];
+
+const DEFAULT_FARMS = [
+  {id:1,name:"Lead Gen Bot",type:"outreach",status:"stopped",yield:"£2-5k/mo",nextRun:"—",stats:{leads:0,conversions:0,revenue:0},desc:"Automated trades outreach via FounderOS"},
+  {id:2,name:"Crypto Scanner",type:"monitor",status:"stopped",yield:"alpha signals",nextRun:"—",stats:{scans:0,alerts:0,alpha:0},desc:"30min interval, 6 narratives, watchlist"},
+  {id:3,name:"Content Pipeline",type:"content",status:"stopped",yield:"articles/week",nextRun:"—",stats:{posts:0,views:0,leads:0},desc:"YouTube → blog → LinkedIn → leads"},
+];
+
+// ============ UTILS ============
+function $(sel) { return document.querySelector(sel); }
+function $$(sel) { return document.querySelectorAll(sel); }
+function formatDate(d) { return d.toLocaleDateString('en-GB', {weekday:'short',day:'numeric',month:'short'}); }
+function daysBetween(d1,d2) { return Math.floor((d2-d1)/(1000*60*60*24)); }
+function showToast(msg,type='info') {
+  const container = $('#toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.textContent = msg;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 4000);
+}
+function openModal(title, body, onConfirm) {
+  $('#modalTitle').textContent = title;
+  $('#modalBody').innerHTML = body;
+  $('#modalOverlay').classList.add('active');
+  const cleanup = () => {
+    $('#modalOverlay').classList.remove('active');
+    $('#modalConfirm').onclick = null;
+    $('#modalCancel').onclick = null;
+  };
+  $('#modalConfirm').onclick = () => { onConfirm(); cleanup(); };
+  $('#modalCancel').onclick = cleanup;
+}
+
+// ============ STORAGE (Supabase-backed) ============
+// Project: dizzac-life (separate from FounderOS). One row, id='main', jsonb payload.
+const SUPABASE_URL = 'https://zyvunguuskhygeopuaog.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dnVuZ3V1c2toeWdlb3B1YW9nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NTcwODUsImV4cCI6MjExMjQzMzA4NX0.pyR_tLOSvV5KssGjSxSixjOXv3B7zcZWRcto3HOWIck';
+const SAVE_DEBOUNCE_MS = 400;
+let saveTimer = null;
+
+async function apiFetch(path, options = {}) {
+  const headers = {
+    'apikey': SUPABASE_ANON_KEY,
+    'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+    'Accept': 'application/json',
+    ...(options.headers || {})
+  };
+  return fetch(SUPABASE_URL + '/rest/v1/' + path, { ...options, headers });
+}
+
+async function loadState() {
+  let loaded = false;
+  try {
+    const res = await apiFetch('dashboard_state?select=data&id=eq.main');
+    if (res.ok) {
+      const rows = await res.json();
+      if (rows && rows.length && rows[0].data) {
+        const remote = rows[0].data;
+        // Merge over defaults so any key added later still renders
+        state = { ...state, ...remote };
+        ['models','router','tools','creds','projects','skills','quests','opportunities','farms','sync'].forEach(k => {
+          if (remote[k] !== undefined) state[k] = remote[k];
+        });
+        loaded = true;
+      }
+    }
+  } catch(e) {
+    console.warn('Remote load failed, falling back to local/defaults:', e);
+  }
+  if (!loaded) {
+    // Offline or empty: use last local cache if present, else defaults
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state = { ...state, ...parsed };
+        ['models','router','tools','creds','projects','skills','quests','opportunities','farms','sync'].forEach(k => {
+          if (parsed[k]) state[k] = parsed[k];
+        });
+        loaded = true;
+      }
+    } catch(e) {}
+  }
+  if (!loaded) resetToDefaults();
+  renderAll();
+}
+
+async function saveState() {
+  // Always mirror to localStorage as an offline cache
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/dashboard_state?id=eq.main', {
+        method: 'PUT',
+        headers: {
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Prefer': 'return=representation'
+        },
+        body: JSON.stringify({ id: 'main', data: state, updated_at: new Date().toISOString() })
+      });
+      if (res.ok) {
+        showToast('Saved to cloud', 'success');
+      } else {
+        showToast('Cloud save failed: ' + res.status + ' — saved locally', 'error');
+      }
+    } catch(e) {
+      showToast('Offline — saved locally only', 'info');
+    }
+  }, SAVE_DEBOUNCE_MS);
+}
+
+function resetToDefaults() {
+  state.models = DEFAULT_MODELS;
+  state.router = DEFAULT_ROUTER;
+  state.tools = DEFAULT_TOOLS;
+  state.creds = DEFAULT_CREDS;
+  state.projects = DEFAULT_PROJECTS;
+  state.skills = DEFAULT_SKILLS;
+  state.quests = JSON.parse(JSON.stringify(DEFAULT_QUESTS));
+  state.opportunities = DEFAULT_OPPORTUNITIES;
+  state.farms = DEFAULT_FARMS;
+  state.sync = { lastSync: new Date().toISOString() };
+}
+
+// ============ RENDER ============
+function renderAll() {
+  renderModels();
+  renderRouter();
+  renderTools();
+  renderCreds();
+  renderProjects();
+  renderSkills();
+  renderQuests();
+  renderOpportunities();
+  renderFarms();
+  renderSync();
+  updateHeader();
+}
+
+function updateHeader() {
+  const now = new Date();
+  $('#dateDisplay').textContent = formatDate(now);
+  const oct4 = new Date('2026-10-04');
+  const days = daysBetween(oct4, now);
+  $('#daysSinceOct4').textContent = `${days} days since Oct 4`;
+}
+
+function renderModels() {
+  const grid = $('#modelsGrid');
+  grid.innerHTML = state.models.map(m => `
+    <div class="model-card ${m.free?'free':'paid'}">
+      <div class="name">${m.name}</div>
+      <div class="provider">${m.provider}${m.limit?' • '+m.limit:''}</div>
+      <div class="tags">
+        ${m.tags.map(t=>`<span class="tag ${t}">${t}</span>`).join('')}
+      </div>
+      <div style="font-size:11px;color:var(--muted)">Ctx: ${m.ctx}</div>
+    </div>
+  `).join('');
+}
+
+function renderRouter() {
+  const grid = $('#routerGrid');
+  grid.innerHTML = state.router.map((r,i) => `
+    <div class="model-card" style="border-left-color:var(--purple)">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+        <span style="background:var(--purple);color:#0d1117;padding:2px 8px;border-radius:4px;font-weight:700;font-size:12px">#${r.step}</span>
+        <span class="name">${r.name}</span>
+      </div>
+      <div class="provider">${r.provider}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">${r.note}</div>
+    </div>
+  `).join('');
+}
+
+function renderTools() {
+  const grid = $('#toolsGrid');
+  const statusColors = {working:'var(--success)',off:'var(--danger)',manual:'var(--warning)',paused:'var(--warning)'};
+  grid.innerHTML = state.tools.map(t => `
+    <div class="model-card" style="border-left-color:${statusColors[t.status]||'var(--border)'}">
+      <div class="name">${t.name}</div>
+      <div class="provider">${t.type}</div>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:6px">
+        <span class="tag" style="background:${statusColors[t.status]||'var(--border)'}22;border-color:${statusColors[t.status]||'var(--border)'};color:${statusColors[t.status]||'var(--muted)'}">${t.status}</span>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">${t.note}</div>
+    </div>
+  `).join('');
+}
+
+function renderCreds() {
+  const list = $('#credsList');
+  list.innerHTML = state.creds.map(c => `
+    <div class="cred-item">
+      <span class="cred-name">${c.name}</span>
+      <span class="cred-status ${c.status}">${c.status==='ok'?'✓ Configured':'✗ Missing'}</span>
+    </div>
+  `).join('');
+}
+
+function renderProjects() {
+  const grid = $('#projectsGrid');
+  grid.innerHTML = state.projects.map(p => `
+    <div class="model-card">
+      <div class="name">${p.name}</div>
+      <div class="provider">${p.path}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">${p.desc}</div>
+      <div style="font-size:11px;color:var(--accent);margin-top:4px">${p.status}</div>
+    </div>
+  `).join('');
+}
+
+function renderSkills() {
+  const grid = $('#skillsGrid');
+  grid.innerHTML = state.skills.map(s => `
+    <div class="model-card" style="text-align:center;padding:16px 12px">
+      <div class="name">${s}</div>
+      <div class="provider">Hermes skill</div>
+      <button class="primary" style="margin-top:8px;font-size:11px;padding:6px 12px" data-hermes-send="Load and review the Hermes skill: ${s}">View</button>
+    </div>
+  `).join('');
+}
+
+function renderQuests() {
+  const mainContainer = $('#mainQuests');
+  const sideContainer = $('#sideQuests');
+  
+  const renderQuest = (q, isMain) => {
+    const pct = q.target ? Math.min(100, Math.round((q.progress/q.target)*100)) : 0;
+    const deadline = q.deadline === 'ongoing' ? 'Ongoing' : q.deadline;
+    const daysLeft = q.deadline !== 'ongoing' ? daysBetween(new Date(), new Date(q.deadline)) : null;
+    let deadlineClass = '';
+    if (daysLeft !== null) {
+      if (daysLeft < 0) deadlineClass = 'urgent';
+      else if (daysLeft <= 7) deadlineClass = 'soon';
+    }
+    return `
+      <div class="quest">
+        <div class="quest-header">
+          <span class="quest-title">${q.title}</span>
+          <span class="quest-deadline ${deadlineClass}">${deadline}${daysLeft!==null&&daysLeft>=0?' ('+daysLeft+'d)' : daysLeft!==null?' (OVERDUE)':''}</span>
+        </div>
+        <div class="quest-progress"><div class="quest-bar ${isMain?'main':'side'}" style="width:${pct}%"></div></div>
+        <div class="quest-meta">
+          <span>${q.progress}/${q.target} ${q.unit}</span>
+          <span>${pct}%</span>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="success" style="font-size:11px;padding:4px 10px" data-hermes-send="Increment progress for quest: ${q.title}">+1</button>
+          <button data-hermes-send="Edit quest: ${q.title}" style="font-size:11px;padding:4px 10px">Edit</button>
+        </div>
+      </div>
+    `;
+  };
+  
+  mainContainer.innerHTML = state.quests.main.map(q => renderQuest(q,true)).join('');
+  sideContainer.innerHTML = state.quests.side.map(q => renderQuest(q,false)).join('');
+}
+
+function renderOpportunities() {
+  const list = $('#opportunitiesList');
+  list.innerHTML = state.opportunities.map(o => `
+    <div class="opportunity ${o.priority}">
+      <div class="opp-header">
+        <span class="opp-title">${o.title}</span>
+        <span class="opp-time">${o.time}</span>
+      </div>
+      <div class="opp-details">
+        <div class="opp-detail"><span class="opp-detail-label">Need</span><br><span class="opp-detail-value">${o.need}</span></div>
+        <div class="opp-detail"><span class="opp-detail-label">Outcome</span><br><span class="opp-detail-value">£${o.outcome}/mo</span></div>
+        <div class="opp-detail"><span class="opp-detail-label">Priority</span><br><span class="opp-detail-value">${o.priority}</span></div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px">${o.desc}</div>
+      <div class="opp-actions">
+        <button class="primary" data-hermes-send="Execute opportunity: ${o.title} - ${o.need}">🤖 AI does it</button>
+        <button class="success" data-hermes-send="Mark opportunity as started by me: ${o.title}">✋ I'll do it</button>
+        <button class="danger" onclick="dismissOpportunity(${o.id})">✕ Dismiss</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function dismissOpportunity(id) {
+  state.opportunities = state.opportunities.filter(o => o.id !== id);
+  saveState();
+  renderOpportunities();
+}
+
+function renderFarms() {
+  const list = $('#farmsList');
+  list.innerHTML = state.farms.map(f => `
+    <div class="farm">
+      <div class="farm-header">
+        <span class="farm-name">${f.name}</span>
+        <span class="farm-status ${f.status}">${f.status}</span>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px">${f.desc}</div>
+      <div class="farm-stats">
+        <div class="farm-stat"><div class="farm-stat-value">${f.stats.leads||f.stats.scans||f.stats.posts||0}</div><div class="farm-stat-label">Leads/Scans/Posts</div></div>
+        <div class="farm-stat"><div class="farm-stat-value">${f.stats.conversions||f.stats.alerts||f.stats.views||0}</div><div class="farm-stat-label">Conversions/Alerts/Views</div></div>
+        <div class="farm-stat"><div class="farm-stat-value">${f.stats.revenue||f.stats.alpha||f.stats.leads||0}</div><div class="farm-stat-label">Revenue/Alpha/Leads</div></div>
+      </div>
+      <div class="farm-next-run">Next run: ${f.nextRun} | Yield: ${f.yield}</div>
+      <div style="display:flex;gap:6px;margin-top:10px">
+        <button class="success" style="font-size:11px;padding:4px 10px" data-hermes-send="Start farm: ${f.name}">▶ Start</button>
+        <button style="font-size:11px;padding:4px 10px" data-hermes-send="Configure farm: ${f.name}">⚙ Config</button>
+        <button class="danger" style="font-size:11px;padding:4px 10px" onclick="toggleFarm(${f.id})">${f.status==='running'?'⏸ Pause':'▶ Resume'}</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleFarm(id) {
+  const farm = state.farms.find(f => f.id === id);
+  if (farm) {
+    farm.status = farm.status === 'running' ? 'paused' : 'running';
+    saveState();
+    renderFarms();
+  }
+}
+
+function renderSync() {
+  const status = $('#syncStatus');
+  const items = $('#syncItems');
+  const today = new Date();
+  const lastSync = state.sync.lastSync ? new Date(state.sync.lastSync) : today;
+  const daysSinceSync = daysBetween(lastSync, today);
+  
+  status.innerHTML = `
+    <div class="grid grid-4" style="margin-bottom:16px">
+      <div class="sync-item on-track"><span class="sync-label">Last Sync</span><span class="sync-value">${formatDate(lastSync)}</span></div>
+      <div class="sync-item ${daysSinceSync>1?'behind':'on-track'}"><span class="sync-label">Days Since Sync</span><span class="sync-value ${daysSinceSync>1?'neg':'pos'}">${daysSinceSync} day${daysSinceSync!==1?'s':''}</span></div>
+      <div class="sync-item on-track"><span class="sync-label">Model Data</span><span class="sync-value">${state.models.length} models</span></div>
+      <div class="sync-item on-track"><span class="sync-label">Active Quests</span><span class="sync-value">${state.quests.main.length+state.quests.side.length}</span></div>
+    </div>
+  `;
+  
+  // Backlog items
+  const overdueQuests = [...state.quests.main, ...state.quests.side].filter(q => 
+    q.deadline !== 'ongoing' && daysBetween(new Date(), new Date(q.deadline)) < 0
+  );
+  const dueSoonQuests = [...state.quests.main, ...state.quests.side].filter(q => 
+    q.deadline !== 'ongoing' && daysBetween(new Date(), new Date(q.deadline)) <= 7 && daysBetween(new Date(), new Date(q.deadline)) >= 0
+  );
+  const stoppedFarms = state.farms.filter(f => f.status === 'stopped');
+  
+  let html = '';
+  if (overdueQuests.length) {
+    html += `<div class="sync-item behind"><span class="sync-label">⚠ ${overdueQuests.length} Overdue Quest${overdueQuests.length>1?'s':''}</span><span class="sync-value neg">${overdueQuests.map(q=>q.title).join(', ')}</span></div>`;
+  }
+  if (dueSoonQuests.length) {
+    html += `<div class="sync-item on-track"><span class="sync-label">⏰ ${dueSoonQuests.length} Due This Week</span><span class="sync-value">${dueSoonQuests.map(q=>q.title).join(', ')}</span></div>`;
+  }
+  if (stoppedFarms.length) {
+    html += `<div class="sync-item behind"><span class="sync-label">🌾 ${stoppedFarms.length} Farm${stoppedFarms.length>1?'s':''} Stopped</span><span class="sync-value neg">${stoppedFarms.map(f=>f.name).join(', ')}</span></div>`;
+  }
+  if (!html) {
+    html = '<div class="sync-item on-track"><span class="sync-label">All clear</span><span class="sync-value pos">No backlog</span></div>';
+  }
+  items.innerHTML = html;
+}
+
+// ============ TABS ============
+$$('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.tab-btn').forEach(b => b.classList.remove('active'));
+    $$('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    $('#tab-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ============ BUTTON HANDLERS ============
+$('#refreshModelsBtn').addEventListener('click', async () => {
+  showToast('Fetching live model data...','info');
+  try {
+    // Try to fetch from OpenRouter models endpoint
+    const res = await fetch('https://openrouter.ai/api/v1/models');
+    if (res.ok) {
+      const data = await res.json();
+      const freeModels = data.data.filter(m => 
+        m.pricing && m.pricing.prompt === '0' && m.pricing.completion === '0'
+      ).slice(0, 20).map(m => ({
+        name: m.name,
+        provider: 'OpenRouter',
+        ctx: Math.round(m.context_length/1000)+'K',
+        tags: ['free', m.context_length>100000?'longctx':'', m.architecture?.modality==='vision'?'vision':''].filter(Boolean),
+        free: true
+      }));
+      if (freeModels.length) {
+        state.models = [...DEFAULT_MODELS.filter(m=>m.provider!=='OpenRouter'), ...freeModels];
+        saveState();
+        renderModels();
+        showToast(`Updated: ${freeModels.length} free models from OpenRouter`,'success');
+      } else {
+        showToast('No free models found in response','error');
+      }
+    } else {
+      throw new Error('API error: '+res.status);
+    }
+  } catch(e) {
+    showToast('Fetch failed: '+e.message,'error');
+    // Fallback: try freemodelboard or similar
+    try {
+      const res2 = await fetch('https://raw.githubusercontent.com/openrouter/models/main/free.json');
+      if (res2.ok) showToast('Fallback loaded','info');
+    } catch {}
+  }
+});
+
+$('#saveBtn').addEventListener('click', async () => {
+  await saveState();
+  showToast('Saved (cloud + local)','success');
+});
+$('#syncBtn').addEventListener('click', () => {
+  state.sync.lastSync = new Date().toISOString();
+  saveState();
+  renderSync();
+  showToast('Synced','success');
+});
+
+// ============ HERMES INTEGRATION ============
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-hermes-send]');
+  if (btn) {
+    const prompt = btn.getAttribute('data-hermes-send');
+    if (window.hermes && window.hermes.send) {
+      window.hermes.send(prompt);
+    } else if (window.parent && window.parent.hermes && window.parent.hermes.send) {
+      window.parent.hermes.send(prompt);
+    } else {
+      // Fallback: copy to clipboard and notify
+      navigator.clipboard.writeText(prompt);
+      showToast('Prompt copied to clipboard. Paste in Hermes chat.','info');
+    }
+  }
+});
+
+// ============ INIT ============
+loadState();
+
+// Service Worker for offline
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
