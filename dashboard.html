@@ -4,134 +4,157 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dizzac Dashboard</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2212%22 fill=%22%235a8f3c%22/><rect x=%2220%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22%236fae47%22/><rect x=%2260%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22%238b6b4a%22/><rect x=%2220%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22%238b6b4a%22/><rect x=%2260%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22%23f0c040%22/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2212%22 fill=%22%233d5a2a%22/><rect x=%2222%22 y=%2222%22 width=%2218%22 height=%2218%22 fill=%22%235a8f3c%22/><rect x=%2260%22 y=%2222%22 width=%2218%22 height=%2218%22 fill=%22%236b4f36%22/><rect x=%2222%22 y=%2260%22 width=%2218%22 height=%2218%22 fill=%22%236b4f36%22/><rect x=%2260%22 y=%2260%22 width=%2218%22 height=%2218%22 fill=%22%238b6b4a%22/></svg>">
 <style>
 :root {
   --grass: #5a8f3c;
-  --grass-dark: #4a7a30;
+  --grass-dark: #3d5a2a;
   --grass-light: #6fae47;
-  --stone-dark: #3a3a3a;
+  --dirt: #6b4f36;
+  --dirt-light: #8b6b4a;
+  --stone: #4a4a4a;
+  --stone-light: #5c5c5c;
+  --stone-dark: #2e2e2e;
+  --sand: #c9b98a;
+  --sand-dark: #a8986e;
   --oak: #8b6b4a;
   --oak-dark: #6b4f36;
-  --sand: #d4c49a;
+  --oak-light: #a08060;
   --diamond: #4dd8e8;
-  --gold: #f0c040;
-  --gold-dark: #c09020;
   --iron: #c8c8c8;
-  --redstone: #c03030;
-  --redstone-dark: #802020;
-  --emerald: #30c060;
-  --emerald-dark: #1a9040;
-  --lapis: #3060c0;
-  --dark-gray: #202020;
-  --gray: #404040;
-  --light-gray: #808080;
-
-  --bg: #1a1410;
-  --panel: #2a201a;
-  --panel-light: #3a2e24;
-  --border: #4a3a2a;
-  --fg: #e0d0b0;
-  --muted: #a09080;
-  --accent: #5a8f3c;
-  --accent-light: #6fae47;
-  --success: #30c060;
-  --warning: #f0c040;
-  --danger: #c03030;
-  --purple-ui: #6040a0;
+  --emerald: #4caf50;
+  --emerald-dark: #2e7d32;
+  --redstone: #d32f2f;
+  --redstone-dark: #8b1a1a;
+  --lapis: #448aff;
+  --lapis-dark: #1a4fa0;
+  --purple: #9c6ade;
+  --gold: #c9b98a;
+  --dark: #161b12;
+  --panel: #1f2618;
+  --panel-2: #262e1d;
+  --panel-3: #2f3822;
+  --border: #3a452a;
+  --border-light: #4a5836;
+  --fg: #d8e0c8;
+  --muted: #9aa888;
+  --dim: #6b7858;
+  --accent: #6fae47;
+  --success: #57c46a;
+  --warning: #d9b24a;
+  --danger: #e05a5a;
   --font: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+  --display: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
   font-family: var(--font);
-  background: var(--bg);
+  background: var(--dark);
   color: var(--fg);
   min-height: 100vh;
   line-height: 1.5;
   font-size: 14px;
   background-image:
-    radial-gradient(circle at 10% 20%, rgba(90,143,60,0.08) 0%, transparent 50%),
-    radial-gradient(circle at 90% 80%, rgba(240,192,64,0.06) 0%, transparent 50%),
-    radial-gradient(circle at 50% 50%, rgba(74,58,42,0.15) 0%, transparent 100%);
+    linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+    radial-gradient(circle at 20% 0%, rgba(90,143,60,0.10) 0%, transparent 55%),
+    radial-gradient(circle at 90% 100%, rgba(156,106,222,0.07) 0%, transparent 50%);
+  background-size: 28px 28px, 28px 28px, 100% 100%, 100%;
 }
-#app { display: flex; flex-direction: column; min-height: 100vh; }
 
+/* ---------- header ---------- */
 header {
-  background: linear-gradient(180deg, var(--panel-light) 0%, var(--panel) 100%);
-  border-bottom: 3px solid var(--border);
-  padding: 14px 20px;
+  background: linear-gradient(180deg, var(--panel-3) 0%, var(--panel) 100%);
+  border-bottom: 3px solid var(--border-light);
+  padding: 12px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.55);
 }
 header h1 {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--gold);
-  text-shadow: 2px 2px 0 var(--gold-dark), 4px 4px 0 rgba(0,0,0,0.4);
-  letter-spacing: 1px;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--grass-light);
+  text-shadow: 2px 2px 0 var(--grass-dark);
+  letter-spacing: 1.5px;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 header h1 .block-icon {
-  width: 32px; height: 32px;
+  width: 30px; height: 30px;
   background: linear-gradient(135deg, var(--grass-light) 0%, var(--grass-dark) 100%);
   border: 2px solid var(--grass-dark);
   border-radius: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  box-shadow: inset 0 0 8px rgba(255,255,255,0.3);
+  font-size: 16px;
+  box-shadow: inset 0 0 8px rgba(255,255,255,0.25), 0 2px 0 rgba(0,0,0,0.4);
 }
 header .meta { display: flex; gap: 16px; align-items: center; font-size: 12px; color: var(--muted); }
-header .meta span { display: flex; align-items: center; gap: 6px; }
-header .meta .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--success); box-shadow: 0 0 6px var(--success); animation: pulse 2s infinite; }
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+header .meta span { display: flex; align-items: center; gap: 7px; }
+header .meta .dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+header .meta .today { color: var(--fg); font-weight: 600; }
+header .meta .today .d { color: var(--grass-light); }
 header .actions { display: flex; gap: 8px; }
 
+/* ---------- buttons ---------- */
 button {
   font-family: inherit;
   font-size: 12px;
-  padding: 10px 16px;
-  border: 2px solid var(--border);
-  background: linear-gradient(180deg, var(--panel-light) 0%, var(--panel) 100%);
+  padding: 9px 15px;
+  border: 2px solid var(--border-light);
+  background: linear-gradient(180deg, var(--panel-3) 0%, var(--panel-2) 100%);
   color: var(--fg);
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.15s;
-  text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.6);
 }
-button:hover { border-color: var(--accent-light); background: linear-gradient(180deg, var(--panel-light) 0%, #2a3a24 100%); transform: translateY(-1px); }
+button:hover { border-color: var(--accent); background: linear-gradient(180deg, var(--panel-3) 0%, #33401f 100%); transform: translateY(-1px); }
 button:active { transform: translateY(1px); }
-button.primary { background: linear-gradient(180deg, var(--grass-light) 0%, var(--grass-dark) 100%); border-color: var(--grass-dark); color: var(--bg); font-weight: 700; }
-button.primary:hover { background: linear-gradient(180deg, #7fbe57 0%, var(--grass-dark) 100%); }
-button.success { border-color: var(--emerald-dark); color: var(--emerald); }
-button.danger { border-color: var(--redstone-dark); color: var(--redstone); }
-button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.primary { background: linear-gradient(180deg, var(--grass-light) 0%, var(--grass-dark) 100%); border-color: var(--grass-dark); color: #14180e; font-weight: 700; }
+button.primary:hover { background: linear-gradient(180deg, #82bd5a 0%, var(--grass-dark) 100%); }
+button.success { border-color: var(--emerald-dark); color: var(--success); }
+button.success:hover { background: rgba(76,175,80,0.15); }
+button.danger { border-color: var(--redstone-dark); color: var(--danger); }
+button.danger:hover { background: rgba(211,47,47,0.12); }
+button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+button:active { animation: press 0.12s; }
+@keyframes press { 0%{transform:scale(1)} 50%{transform:scale(0.96)} 100%{transform:scale(1)} }
 
+/* ---------- tabs ---------- */
 .tabs {
   display: flex;
   background: var(--panel);
   border-bottom: 2px solid var(--border);
   overflow-x: auto;
-  padding: 8px 12px;
+  padding: 7px 12px;
   position: sticky;
-  top: 60px;
+  top: 57px;
   z-index: 90;
   gap: 4px;
+  scrollbar-width: thin;
 }
 .tab-btn {
-  padding: 10px 14px;
+  padding: 9px 13px;
   border: 2px solid transparent;
-  background: var(--panel-light);
+  background: var(--panel-2);
   color: var(--muted);
   border-radius: 4px;
   margin-bottom: 0;
@@ -141,101 +164,125 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   align-items: center;
   gap: 6px;
 }
-.tab-btn:hover { color: var(--fg); border-color: var(--border); }
-.tab-btn.active { color: var(--bg); background: var(--grass-light); border-color: var(--grass-dark); font-weight: 600; }
+.tab-btn:hover { color: var(--fg); border-color: var(--border-light); }
+.tab-btn.active { color: #10140a; background: var(--grass-light); border-color: var(--grass-dark); font-weight: 700; }
 .tab-btn .count {
-  background: rgba(0,0,0,0.3);
+  background: rgba(0,0,0,0.28);
   color: var(--fg);
-  padding: 1px 6px;
-  border-radius: 8px;
+  padding: 1px 7px;
+  border-radius: 9px;
   font-size: 10px;
-  min-width: 18px;
+  min-width: 19px;
   text-align: center;
+  font-weight: 700;
 }
-.tab-btn.active .count { background: rgba(0,0,0,0.2); color: var(--bg); }
+.tab-btn.active .count { background: rgba(0,0,0,0.22); color: #10140a; }
+.tab-btn .badge-expire {
+  background: var(--redstone);
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 9px;
+  font-size: 9px;
+  font-weight: 700;
+}
 
-main { flex: 1; padding: 20px; }
-.tab-panel { display: none; animation: fadeIn 0.2s; }
+/* ---------- layout ---------- */
+main { flex: 1; padding: 18px; max-width: 1400px; margin: 0 auto; width: 100%; }
+.tab-panel { display: none; animation: fadeIn 0.18s; }
 .tab-panel.active { display: block; }
 @keyframes fadeIn { from {opacity:0; transform:translateY(4px)} to {opacity:1; transform:none} }
 
 .card {
-  background: linear-gradient(180deg, var(--panel-light) 0%, var(--panel) 100%);
+  background: linear-gradient(180deg, var(--panel-2) 0%, var(--panel) 100%);
   border: 2px solid var(--border);
   border-radius: 6px;
-  padding: 16px;
-  margin-bottom: 16px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  padding: 15px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
 }
-.card h3 {
+.card > h3, .card > .card-title {
+  font-family: var(--display);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 12px;
-  color: var(--gold);
+  color: var(--grass-light);
   display: flex;
   align-items: center;
-  gap: 8px;
-  text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+  gap: 9px;
+  letter-spacing: 0.5px;
 }
-.card h3::before {
+.card > h3::before {
   content: '';
   width: 12px; height: 12px;
   background: var(--accent);
   border: 2px solid var(--grass-dark);
   border-radius: 2px;
-  box-shadow: inset 0 0 4px rgba(255,255,255,0.3);
+  box-shadow: inset 0 0 4px rgba(255,255,255,0.35);
+  flex: none;
 }
+.card.sub { padding: 12px 15px; }
+.card.sub h3 { font-size: 12px; margin-bottom: 8px; }
 
-.grid { display: grid; gap: 12px; }
-.grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-.grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.grid { display: grid; gap: 11px; }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 
+/* ---------- model cards ---------- */
 .model-card {
-  padding: 12px;
+  padding: 11px;
   border: 2px solid var(--border);
   border-radius: 6px;
-  background: var(--bg);
+  background: var(--dark);
   transition: all 0.15s;
 }
-.model-card:hover { border-color: var(--accent-light); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
-.model-card.selected { border-color: var(--accent-light); background: rgba(90,143,60,0.15); box-shadow: 0 0 12px rgba(90,143,60,0.4); }
+.model-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.45); }
+.model-card.selected { border-color: var(--accent); background: rgba(111,174,71,0.12); box-shadow: 0 0 14px rgba(111,174,71,0.25); }
 .model-card.free { border-left: 4px solid var(--success); }
 .model-card.paid { border-left: 4px solid var(--warning); }
-.model-card .name { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+.model-card .name { font-weight: 700; font-size: 13px; margin-bottom: 3px; color: var(--fg); }
 .model-card .provider { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
-.model-card .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.model-card .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 7px; }
 .tag {
-  font-size: 10px;
-  padding: 2px 8px;
+  font-size: 9.5px;
+  padding: 2px 7px;
   border-radius: 3px;
-  background: var(--dark-gray);
-  border: 1px solid var(--gray);
-  color: var(--light-gray);
+  background: var(--panel-3);
+  border: 1px solid var(--border-light);
+  color: var(--muted);
+  text-transform: capitalize;
 }
-.tag.free { background: rgba(48,192,96,0.2); border-color: var(--emerald-dark); color: var(--emerald); }
-.tag.vision { background: rgba(96,64,160,0.2); border-color: var(--purple-ui); color: var(--purple-ui); }
-.tag.longctx { background: rgba(90,143,60,0.2); border-color: var(--grass-dark); color: var(--grass-light); }
-.tag.local { background: rgba(240,192,64,0.2); border-color: var(--gold-dark); color: var(--gold); }
+.tag.free { background: rgba(87,196,106,0.15); border-color: var(--emerald-dark); color: var(--success); }
+.tag.vision { background: rgba(156,106,222,0.18); border-color: #6b4a9c; color: var(--purple); }
+.tag.longctx { background: rgba(90,143,60,0.18); border-color: var(--grass-dark); color: var(--grass-light); }
+.tag.local { background: rgba(217,178,74,0.12); border-color: #6b5f3c; color: #c9b98a; }
+.tag.chain { background: rgba(68,138,255,0.15); border-color: #1a4fa0; color: var(--lapis); }
 
+/* ---------- quests ---------- */
 .quest {
-  padding: 14px;
+  padding: 13px;
   border: 2px solid var(--border);
   border-radius: 6px;
-  background: var(--bg);
-  margin-bottom: 10px;
-  border-left: 4px solid var(--accent);
+  background: var(--dark);
+  margin-bottom: 9px;
+  border-left: 4px solid var(--grass);
+  transition: border-color 0.15s;
 }
+.quest:hover { border-color: var(--border-light); }
+.quest.main-quest { border-left-color: var(--grass-light); }
+.quest.ongoing { border-left-color: var(--lapis); }
+.quest.done { border-left-color: var(--success); opacity: 0.75; }
 .quest.overdue { border-left-color: var(--danger); }
-.quest-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.quest-title { font-weight: 600; font-size: 13px; }
-.quest-deadline { font-size: 11px; color: var(--muted); }
+.quest-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 7px; }
+.quest-title { font-weight: 700; font-size: 13px; }
+.quest-deadline { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
 .quest-deadline.urgent { color: var(--danger); }
 .quest-deadline.soon { color: var(--warning); }
+.quest-deadline.done-text { color: var(--success); }
 .quest-progress {
   height: 12px;
-  background: var(--dark-gray);
-  border: 1px solid var(--gray);
+  background: var(--panel-3);
+  border: 1px solid var(--border-light);
   border-radius: 3px;
   overflow: hidden;
   position: relative;
@@ -243,257 +290,300 @@ main { flex: 1; padding: 20px; }
 .quest-bar {
   height: 100%;
   border-radius: 2px;
-  transition: width 0.3s;
+  transition: width 0.35s;
   position: relative;
 }
-.quest-bar.main {
-  background: linear-gradient(180deg, var(--grass-light) 0%, var(--grass-dark) 100%);
-  box-shadow: inset 0 0 4px rgba(255,255,255,0.3);
-}
-.quest-bar.side {
-  background: linear-gradient(180deg, var(--emerald) 0%, var(--emerald-dark) 100%);
-  box-shadow: inset 0 0 4px rgba(255,255,255,0.3);
-}
+.quest-bar.main { background: linear-gradient(180deg, var(--grass-light) 0%, var(--grass-dark) 100%); box-shadow: inset 0 0 4px rgba(255,255,255,0.3); }
+.quest-bar.ongoing { background: linear-gradient(180deg, var(--lapis) 0%, #1a4fa0 100%); box-shadow: inset 0 0 4px rgba(255,255,255,0.3); }
+.quest-bar.done-bar { background: linear-gradient(180deg, var(--success) 0%, var(--emerald-dark) 100%); }
 .quest-bar::after {
   content: '';
   position: absolute;
-  top: 0; bottom: 0;
-  left: 0; right: 0;
-  background: repeating-linear-gradient(
-    90deg,
-    transparent 0,
-    transparent calc(10% - 2px),
-    rgba(0,0,0,0.2) calc(10% - 2px),
-    rgba(0,0,0,0.2) 10%
-  );
+  top: 0; bottom: 0; left: 0; right: 0;
+  background: repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 2px), rgba(0,0,0,0.22) calc(10% - 2px), rgba(0,0,0,0.22) 10%);
 }
-.quest-meta { display: flex; gap: 12px; margin-top: 8px; font-size: 11px; color: var(--muted); }
+.quest-meta { display: flex; gap: 12px; margin-top: 7px; font-size: 10.5px; color: var(--muted); }
+.quest-actions { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+.quest-actions button { font-size: 10.5px; padding: 5px 10px; }
 
+/* expandable steps */
+.quest-steps { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 10px; display: none; }
+.quest-steps.open { display: block; animation: fadeIn 0.2s; }
+.quest-steps .step {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  padding: 6px 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.quest-steps .step .tick {
+  width: 16px; height: 16px;
+  border: 2px solid var(--border-light);
+  border-radius: 3px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  margin-top: 1px;
+}
+.quest-steps .step.done .tick { background: var(--emerald-dark); border-color: var(--success); color: #0d140a; }
+.quest-steps .step.done { color: var(--dim); text-decoration: line-through; }
+.quest-steps .step b { color: var(--fg); font-weight: 600; }
+.step-count { font-size: 10.5px; color: var(--muted); margin-top: 6px; }
+
+/* ---------- opportunities ---------- */
 .opportunity {
-  padding: 14px;
+  padding: 13px;
   border: 2px solid var(--border);
   border-radius: 6px;
-  background: var(--bg);
-  margin-bottom: 10px;
-  border-left: 4px solid var(--accent);
+  background: var(--dark);
+  margin-bottom: 9px;
+  border-left: 4px solid var(--lapis);
+  position: relative;
 }
-.opportunity.high { border-left-color: var(--warning); }
-.opportunity.urgent { border-left-color: var(--danger); animation: glow 2s infinite; }
-@keyframes glow { 0%,100%{box-shadow:0 0 0 0 rgba(192,48,48,0.4)} 50%{box-shadow:0 0 0 8px rgba(192,48,48,0)} }
-.opp-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; }
-.opp-title { font-weight: 600; color: var(--gold); }
-.opp-time { color: var(--muted); }
-.opp-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 10px; font-size: 11px; }
-.opp-detail {
-  background: var(--dark-gray);
-  padding: 8px;
-  border-radius: 4px;
-  border: 1px solid var(--gray);
+.opportunity.priority-high { border-left-color: var(--warning); }
+.opportunity.priority-urgent { border-left-color: var(--danger); }
+.opportunity.expires { animation: pulseBorder 1.6s infinite; }
+@keyframes pulseBorder { 0%,100%{box-shadow:0 0 0 0 rgba(224,90,90,0)} 50%{box-shadow:0 0 0 6px rgba(224,90,90,0.18)} }
+.opp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+.opp-title { font-weight: 700; color: var(--fg); font-size: 13px; }
+.opp-time { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.opp-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 7px; margin-bottom: 9px; font-size: 10.5px; }
+.opp-detail { background: var(--panel-3); padding: 7px 9px; border-radius: 4px; border: 1px solid var(--border); }
+.opp-detail-label { color: var(--muted); font-size: 10px; }
+.opp-detail-value { font-weight: 700; color: var(--fg); }
+.opp-desc { font-size: 11px; color: var(--muted); margin-bottom: 9px; }
+.opp-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.opp-actions button { font-size: 10.5px; padding: 7px 11px; }
+.countdown {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: var(--panel-3);
+  border: 1px solid var(--border-light);
 }
-.opp-detail-label { color: var(--muted); }
-.opp-detail-value { font-weight: 600; }
-.opp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.opp-actions button { font-size: 11px; padding: 8px 12px; }
+.countdown.live { color: var(--success); border-color: var(--emerald-dark); }
+.countdown.warn { color: var(--warning); border-color: #8a7434; }
+.countdown.expired { color: var(--danger); border-color: var(--redstone-dark); text-decoration: line-through; }
 
+/* ---------- farms ---------- */
 .farm {
   padding: 14px;
   border: 2px solid var(--border);
   border-radius: 6px;
-  background: var(--bg);
+  background: var(--dark);
   margin-bottom: 10px;
+  transition: border-color 0.2s;
 }
-.farm-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.farm-name { font-weight: 600; font-size: 13px; }
-.farm-status { font-size: 11px; padding: 4px 10px; border-radius: 10px; }
-.farm-status.running { background: rgba(48,192,96,0.2); color: var(--emerald); border: 1px solid var(--emerald-dark); }
-.farm-status.paused { background: rgba(240,192,64,0.2); color: var(--gold); border: 1px solid var(--gold-dark); }
-.farm-status.stopped { background: rgba(192,48,48,0.2); color: var(--redstone); border: 1px solid var(--redstone-dark); }
-.farm-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 11px; }
-.farm-stat {
-  background: var(--dark-gray);
-  padding: 10px;
-  border-radius: 4px;
-  border: 1px solid var(--gray);
-  text-align: center;
+.farm.running { border-color: rgba(87,196,106,0.5); }
+.farm.paused { border-color: rgba(217,178,74,0.45); }
+.farm-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; gap: 10px; }
+.farm-name { font-weight: 700; font-size: 13px; }
+.farm-sub { font-size: 10.5px; color: var(--muted); margin-bottom: 10px; }
+.farm-status { font-size: 10px; padding: 4px 10px; border-radius: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.farm-status.running { background: rgba(87,196,106,0.18); color: var(--success); border: 1px solid var(--emerald-dark); }
+.farm-status.paused { background: rgba(217,178,74,0.15); color: var(--warning); border: 1px solid #8a7434; }
+.farm-status.stopped { background: rgba(224,90,90,0.14); color: var(--danger); border: 1px solid var(--redstone-dark); }
+.farm-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 10.5px; }
+.farm-stat { background: var(--panel-3); padding: 9px; border-radius: 4px; border: 1px solid var(--border); text-align: center; }
+.farm-stat-value { font-size: 17px; font-weight: 700; color: var(--grass-light); }
+.farm-stat-label { color: var(--muted); margin-top: 1px; }
+.farm-foot { margin-top: 10px; font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.farm-log {
+  margin-top: 9px;
+  font-size: 10px;
+  color: var(--dim);
+  max-height: 72px;
+  overflow-y: auto;
+  border-top: 1px dashed var(--border);
+  padding-top: 7px;
 }
-.farm-stat-value { font-size: 18px; font-weight: 700; color: var(--gold); }
-.farm-stat-label { color: var(--muted); margin-top: 2px; }
-.farm-next-run { margin-top: 10px; font-size: 11px; color: var(--muted); }
+.farm-log div { padding: 1px 0; }
+.farm-log .ts { color: var(--border-light); margin-right: 6px; }
 
+/* ---------- sync ---------- */
 .sync-item {
-  padding: 12px;
+  padding: 11px;
   border: 2px solid var(--border);
   border-radius: 6px;
-  background: var(--bg);
-  margin-bottom: 8px;
+  background: var(--dark);
+  margin-bottom: 7px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
 }
 .sync-item.behind { border-left: 4px solid var(--danger); }
 .sync-item.ahead { border-left: 4px solid var(--success); }
-.sync-item.on-track { border-left: 4px solid var(--accent); }
-.sync-label { font-weight: 500; }
-.sync-value { font-weight: 700; }
+.sync-item.on-track { border-left: 4px solid var(--grass); }
+.sync-label { font-weight: 600; font-size: 12px; }
+.sync-value { font-weight: 700; font-size: 12px; text-align: right; }
 .sync-value.neg { color: var(--danger); }
 .sync-value.pos { color: var(--success); }
+.sync-value.muted { color: var(--muted); }
+.sync-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 9px; margin-bottom: 11px; }
+.sync-tile { background: var(--dark); border: 2px solid var(--border); border-radius: 6px; padding: 10px; }
+.sync-tile .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.sync-tile .val { font-size: 18px; font-weight: 800; color: var(--fg); margin-top: 3px; }
+.sync-tile .val.ok { color: var(--success); }
+.sync-tile .val.warn { color: var(--warning); }
+.sync-tile .val.bad { color: var(--danger); }
 
+/* ---------- misc ---------- */
 .cred-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px;
-  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
 }
 .cred-item:last-child { border-bottom: none; }
-.cred-name { font-weight: 500; }
-.cred-status { font-size: 11px; padding: 4px 10px; border-radius: 10px; }
-.cred-status.ok { background: rgba(48,192,96,0.2); color: var(--emerald); }
-.cred-status.missing { background: rgba(192,48,48,0.2); color: var(--redstone); }
+.cred-name { font-weight: 500; font-size: 12.5px; }
+.cred-status { font-size: 10px; padding: 4px 9px; border-radius: 10px; font-weight: 700; }
+.cred-status.ok { background: rgba(87,196,106,0.15); color: var(--success); }
+.cred-status.missing { background: rgba(224,90,90,0.15); color: var(--danger); }
 
 .dropdown-section {
   border: 2px solid var(--border);
   border-radius: 6px;
-  background: var(--bg);
-  margin-bottom: 8px;
+  background: var(--dark);
+  margin-bottom: 7px;
   overflow: hidden;
 }
-.dropdown-section.active { border-color: var(--accent); }
+.dropdown-section.active { border-color: var(--grass); }
 .dropdown-toggle {
   width: 100%;
-  padding: 12px 16px;
-  background: var(--panel-light);
+  padding: 11px 15px;
+  background: var(--panel-2);
   border: none;
   color: var(--fg);
   text-align: left;
-  font-weight: 600;
-  font-size: 13px;
+  font-weight: 700;
+  font-size: 12.5px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
   border-radius: 0;
+  font-family: inherit;
 }
-.dropdown-toggle:hover { background: #3a2e24; }
-.dropdown-section.active .dropdown-toggle { background: rgba(90,143,60,0.2); }
-.dropdown-arrow { transition: transform 0.2s; font-size: 12px; }
-.dropdown-section.active .dropdown-arrow { transform: rotate(90deg); }
+.dropdown-toggle:hover { background: var(--panel-3); }
+.dropdown-section.active .dropdown-toggle { background: rgba(111,174,71,0.12); }
+.dropdown-arrow { transition: transform 0.2s; font-size: 11px; color: var(--muted); }
+.dropdown-section.active .dropdown-arrow { transform: rotate(90deg); color: var(--accent); }
 .dropdown-content {
-  padding: 0 16px;
+  padding: 0 15px;
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.3s, padding 0.3s;
 }
-.dropdown-section.active .dropdown-content {
-  padding: 12px 16px 16px;
-  max-height: 2000px;
-}
+.dropdown-section.active .dropdown-content { padding: 11px 15px 15px; max-height: 3000px; }
 
+/* ---------- toasts / modal ---------- */
 .toast-container {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
+  bottom: 18px;
+  right: 18px;
   z-index: 1000;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 .toast {
-  background: var(--panel-light);
-  border: 2px solid var(--border);
+  background: var(--panel-3);
+  border: 2px solid var(--border-light);
   border-radius: 6px;
-  padding: 14px 18px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-  animation: slideIn 0.3s;
+  padding: 12px 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+  animation: slideIn 0.25s;
   max-width: 340px;
-  font-size: 13px;
+  font-size: 12.5px;
 }
 .toast.success { border-left: 4px solid var(--success); }
 .toast.error { border-left: 4px solid var(--danger); }
-.toast.info { border-left: 4px solid var(--accent); }
+.toast.info { border-left: 4px solid var(--lapis); }
 @keyframes slideIn { from {opacity:0; transform:translateX(100%)} to {opacity:1; transform:none} }
 
 .modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.8);
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.82);
   display: none;
   align-items: center;
   justify-content: center;
   z-index: 200;
+  padding: 16px;
 }
 .modal-overlay.active { display: flex; }
 .modal {
-  background: var(--panel-light);
-  border: 3px solid var(--border);
+  background: var(--panel-2);
+  border: 3px solid var(--border-light);
   border-radius: 8px;
-  padding: 24px;
-  max-width: 500px;
-  width: 90%;
-  max-height: 80vh;
+  padding: 22px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 85vh;
   overflow-y: auto;
-  box-shadow: 0 12px 48px rgba(0,0,0,0.6);
+  box-shadow: 0 12px 48px rgba(0,0,0,0.7);
 }
-.modal h2 { color: var(--gold); margin-bottom: 16px; font-size: 18px; }
-.modal .form-group { margin-bottom: 16px; }
-.modal label { display: block; margin-bottom: 6px; font-size: 12px; color: var(--muted); }
+.modal h2 { color: var(--grass-light); margin-bottom: 15px; font-size: 17px; font-family: var(--display); }
+.modal .form-group { margin-bottom: 14px; }
+.modal label { display: block; margin-bottom: 6px; font-size: 11.5px; color: var(--muted); }
 .modal input, .modal select, .modal textarea {
   width: 100%;
   padding: 10px;
-  background: var(--bg);
-  border: 2px solid var(--border);
+  background: var(--dark);
+  border: 2px solid var(--border-light);
   border-radius: 4px;
   color: var(--fg);
   font-family: inherit;
   font-size: 13px;
 }
-.modal input:focus, .modal select:focus, .modal textarea:focus {
-  outline: none;
-  border-color: var(--accent-light);
-}
-.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+.modal input:focus, .modal select:focus, .modal textarea:focus { outline: none; border-color: var(--accent); }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: var(--dark-gray); }
-::-webkit-scrollbar-thumb { background: var(--gray); border-radius: 5px; border: 2px solid var(--dark-gray); }
-::-webkit-scrollbar-thumb:hover { background: var(--light-gray); }
-
-.hover-feedback { animation: hoverPulse 0.3s; }
-@keyframes hoverPulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-  100% { transform: scale(1); }
-}
+::-webkit-scrollbar-track { background: var(--panel-3); }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 5px; border: 2px solid var(--panel-3); }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 
 .ticker {
-  background: var(--dark-gray);
-  border: 1px solid var(--gray);
-  border-radius: 4px;
-  padding: 8px 12px;
+  background: var(--panel-3);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-light);
+  border-radius: 3px;
+  padding: 7px 11px;
   font-size: 11px;
   color: var(--muted);
-  margin-bottom: 8px;
-  animation: slideInLeft 0.3s;
+  margin-bottom: 6px;
+  animation: slideInLeft 0.25s;
 }
-@keyframes slideInLeft { from {opacity:0; transform:translateX(-20px)} to {opacity:1; transform:none} }
-.ticker .time { color: var(--light-gray); margin-right: 8px; }
-.ticker .type { font-weight: 600; margin-right: 6px; }
-.ticker.type-quest { color: var(--grass-light); }
-.ticker.type-opp { color: var(--gold); }
-.ticker.type-farm { color: var(--emerald); }
-.ticker.type-alert { color: var(--redstone); }
+@keyframes slideInLeft { from {opacity:0; transform:translateX(-18px)} to {opacity:1; transform:none} }
+.ticker .time { color: var(--dim); margin-right: 7px; }
+.ticker .type { font-weight: 700; margin-right: 6px; font-size: 9.5px; }
+.ticker.type-quest { border-left-color: var(--grass-light); color: var(--grass-light); }
+.ticker.type-opp { border-left-color: var(--warning); color: #e8d49a; }
+.ticker.type-farm { border-left-color: var(--success); color: #b8e0b8; }
+.ticker.type-alert { border-left-color: var(--danger); color: #f0b0b0; }
+.ticker.type-sync { border-left-color: var(--lapis); color: #b0c8f0; }
+
+.feed-empty { color: var(--dim); font-size: 12px; padding: 10px 0; }
+
+.hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+.hint code { background: var(--panel-3); padding: 1px 5px; border-radius: 3px; color: var(--grass-light); }
 
 @media (max-width: 640px) {
   header { padding: 10px 12px; }
   header h1 { font-size: 16px; }
-  header h1 .block-icon { width: 24px; height: 24px; font-size: 14px; }
+  header h1 .block-icon { width: 24px; height: 24px; font-size: 13px; }
   main { padding: 12px; }
-  .tabs { padding: 6px 8px; top: 52px; }
+  .tabs { padding: 6px 8px; top: 47px; }
   .tab-btn { padding: 8px 10px; font-size: 11px; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .farm-stats { grid-template-columns: 1fr; }
   .toast-container { left: 12px; right: 12px; bottom: 12px; }
   .toast { max-width: 100%; }
+  .opp-header { flex-direction: column; gap: 3px; }
 }
 </style>
 </head>
@@ -502,9 +592,9 @@ main { flex: 1; padding: 20px; }
 <header>
   <h1><span class="block-icon">⛏</span> DIZZAC DASHBOARD</h1>
   <div class="meta">
-    <span><span class="dot"></span>Online</span>
-    <span id="dateDisplay"></span>
-    <span id="daysSinceOct4"></span>
+    <span><span class="dot"></span>Live</span>
+    <span class="today" id="todayDisplay">—</span>
+    <span id="focusLine"></span>
   </div>
   <div class="actions">
     <button id="refreshModelsBtn" class="primary">🔄 Refresh Models</button>
@@ -516,143 +606,203 @@ main { flex: 1; padding: 20px; }
 <div class="tabs" role="tablist">
   <button class="tab-btn active" role="tab" data-tab="home">🏠 Home</button>
   <button class="tab-btn" role="tab" data-tab="quests">📜 Quests <span class="count" id="questCount">0</span></button>
-  <button class="tab-btn" role="tab" data-tab="opportunities">🎯 Opportunities <span class="count" id="oppCount">0</span></button>
+  <button class="tab-btn" role="tab" data-tab="opportunities">🎯 Opportunities <span class="count" id="oppCount">0</span><span class="badge-expire" id="expireBadge" style="display:none">!</span></button>
   <button class="tab-btn" role="tab" data-tab="farms">🌾 Farms <span class="count" id="farmCount">0</span></button>
   <button class="tab-btn" role="tab" data-tab="models">📦 Models</button>
   <button class="tab-btn" role="tab" data-tab="more">🔧 More</button>
 </div>
 
 <main>
+  <!-- ============ HOME ============ -->
   <section class="tab-panel active" id="tab-home" role="tabpanel">
+
     <div class="card">
-      <h3>📡 Live Feed</h3>
-      <div id="liveFeed" style="max-height:300px;overflow-y:auto"></div>
+      <div class="card-title">📡 Live Feed</div>
+      <div id="liveFeed" style="max-height:320px;overflow-y:auto"></div>
+      <div class="hint">Every action you take here shows up in real time. This is the log of what moved.</div>
     </div>
 
     <div class="card">
-      <h3>📊 Daily Sync</h3>
-      <div id="syncStatus"></div>
-      <div id="syncItems" style="margin-top:8px"></div>
+      <div class="card-title">📊 Today</div>
+      <div class="sync-grid" id="todayTiles"></div>
+      <div id="todayList"></div>
     </div>
 
     <div class="card">
-      <h3>📜 Quest Log</h3>
-      <div id="mainQuests"></div>
-      <h3 style="margin-top:16px;font-size:13px">Side Quests</h3>
-      <div id="sideQuests"></div>
+      <div class="card-title">📜 Quests — what needs doing</div>
+      <div id="homeQuests"></div>
     </div>
 
     <div class="card">
-      <h3>🎯 Opportunities</h3>
-      <div id="opportunitiesList"></div>
+      <div class="card-title">🎯 Opportunities — time-sensitive</div>
+      <div id="homeOpps"></div>
     </div>
 
     <div class="card">
-      <h3>🌾 AFK Farms</h3>
-      <div id="farmsList"></div>
+      <div class="card-title">🌾 Farms — what's running</div>
+      <div id="homeFarms"></div>
     </div>
+  </section>
 
+  <!-- ============ QUESTS ============ -->
+  <section class="tab-panel" id="tab-quests" role="tabpanel">
     <div class="card">
-      <h3>🧠 Daily Intelligence Report</h3>
-      <div id="dailyIntelContent" style="font-size:12px;line-height:1.6;max-height:300px;overflow-y:auto"></div>
-      <div style="margin-top:8px;font-size:11px;color:var(--muted)">
-        Last updated: <span id="intelUpdated">Never</span>
+      <div class="card-title">📜 Main Quests — things that matter</div>
+      <p class="hint" style="margin-top:-6px;margin-bottom:10px">Click <b>Details</b> to see the steps for each one. Tick steps off as you do them — the bar moves and you get a completion shout when a main quest finishes.</p>
+      <div id="mainQuestsTab"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔁 Ongoing Quests — track over time</div>
+      <p class="hint" style="margin-top:-6px;margin-bottom:10px">These aren't finish-one-day jobs. They run continuously and you track them (like the Bristol CRM leads). Progress is whatever your numbers say.</p>
+      <div id="ongoingQuestsTab"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">➕ Add Quest</div>
+      <div class="grid grid-2">
+        <div>
+          <label class="hint" style="display:block;margin-bottom:4px">Title</label>
+          <input id="newQuestTitle" placeholder="e.g. Level 3 PT Qualification — Unit 7" style="width:100%;padding:9px;background:var(--dark);border:2px solid var(--border-light);border-radius:4px;color:var(--fg);font-family:inherit;font-size:13px">
+        </div>
+        <div>
+          <label class="hint" style="display:block;margin-bottom:4px">Type</label>
+          <select id="newQuestType" style="width:100%;padding:9px;background:var(--dark);border:2px solid var(--border-light);border-radius:4px;color:var(--fg);font-family:inherit;font-size:13px">
+            <option value="main">Main</option>
+            <option value="ongoing">Ongoing</option>
+          </select>
+        </div>
+        <div>
+          <label class="hint" style="display:block;margin-bottom:4px">Target (number)</label>
+          <input id="newQuestTarget" type="number" min="1" value="12" style="width:100%;padding:9px;background:var(--dark);border:2px solid var(--border-light);border-radius:4px;color:var(--fg);font-family:inherit;font-size:13px">
+        </div>
+        <div>
+          <label class="hint" style="display:block;margin-bottom:4px">Done so far</label>
+          <input id="newQuestProgress" type="number" min="0" value="0" style="width:100%;padding:9px;background:var(--dark);border:2px solid var(--border-light);border-radius:4px;color:var(--fg);font-family:inherit;font-size:13px">
+        </div>
+      </div>
+      <div style="margin-top:11px">
+        <button class="primary" id="addQuestBtn">➕ Add Quest</button>
+      </div>
+      <div class="hint">Uses the default steps (none). To add steps after creating, open the quest and use the steps box.</div>
+    </div>
+  </section>
+
+  <!-- ============ OPPORTUNITIES ============ -->
+  <section class="tab-panel" id="tab-opportunities" role="tabpanel">
+    <div class="card">
+      <div class="card-title">🎯 Opportunity Feed</div>
+      <p class="hint" style="margin-top:-6px;margin-bottom:10px"><b>Always there</b> = standing work you pick up. <b>Expiring</b> = a window that closes (deadline, price, availability). The countdown tells you when. Use <b>AI does it</b> to hand the prompt to me, or <b>I'll do it</b> to mark yours.</p>
+      <div id="opportunitiesListTab"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">➕ Add Opportunity</div>
+      <div class="grid grid-2">
+        <div>
+          <label class="hint" style="display:block;margin-bottom:4px">Title</label>
+          <input id="newOppTitle" placeholder="e.g. Seedance API trial" style="width:100%;padding:9px;background:var(--dark);border:2px solid var(--border-light);border-radius:4px;color:var(--fg);font-family:inherit;font-size:13px">
+        </div>
+        <div>
+          <label class="hint" style="display:block;margin-bottom:4px">Type</label>
+          <select id="newOppType" style="width:100%;padding:9px;background:var(--dark);border:2px solid var(--border-light);border-radius:4px;color:var(--fg);font-family:inherit;font-size:13px">
+            <option value="standing">Always there (standing)</option>
+            <option value="expiring">Expiring (time window)</option>
+          </select>
+        </div>
+        <div>
+          <label class="hint" style="display:block;margin-bottom:4px">Est. time</label>
+          <input id="newOppTime" placeholder="e.g. 45 min" style="width:100%;padding:9px;background:var(--dark);border:2px solid var(--border-light);border-radius:4px;color:var(--fg);font-family:inherit;font-size:13px">
+        </div>
+        <div>
+          <label class="hint" style="display:block;margin-bottom:4px">Value (£/mo)</label>
+          <input id="newOppValue" type="number" min="0" value="0" style="width:100%;padding:9px;background:var(--dark);border:2px solid var(--border-light);border-radius:4px;color:var(--fg);font-family:inherit;font-size:13px">
+        </div>
+        <div>
+          <label class="hint" style="display:block;margin-bottom:4px">Expiry (for expiring only)</label>
+          <input id="newOppExpiry" type="datetime-local" style="width:100%;padding:9px;background:var(--dark);border:2px solid var(--border-light);border-radius:4px;color:var(--fg);font-family:inherit;font-size:13px">
+        </div>
+        <div>
+          <label class="hint" style="display:block;margin-bottom:4px">Priority</label>
+          <select id="newOppPriority" style="width:100%;padding:9px;background:var(--dark);border:2px solid var(--border-light);border-radius:4px;color:var(--fg);font-family:inherit;font-size:13px">
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:11px">
+        <button class="primary" id="addOppBtn">➕ Add Opportunity</button>
       </div>
     </div>
   </section>
 
-  <section class="tab-panel" id="tab-quests" role="tabpanel">
-    <div class="card">
-      <h3>📜 Main Quests</h3>
-      <div id="mainQuestsTab"></div>
-    </div>
-    <div class="card">
-      <h3>📜 Side Quests</h3>
-      <div id="sideQuestsTab"></div>
-    </div>
-    <div class="card">
-      <h3>➕ Add Quest</h3>
-      <button class="primary" data-hermes-send="Create a new quest in the dashboard quest log with title, type (main/side), deadline, and target progress">➕ Add Quest</button>
-    </div>
-  </section>
-
-  <section class="tab-panel" id="tab-opportunities" role="tabpanel">
-    <div class="card">
-      <h3>🎯 Opportunity Feed</h3>
-      <div id="opportunitiesListTab"></div>
-    </div>
-    <div class="card">
-      <h3>➕ Add Opportunity</h3>
-      <button class="primary" data-hermes-send="Add a new opportunity to the feed with title, time estimate, requirements, expected outcome value, and priority">➕ Add Opportunity</button>
-    </div>
-  </section>
-
+  <!-- ============ FARMS ============ -->
   <section class="tab-panel" id="tab-farms" role="tabpanel">
     <div class="card">
-      <h3>🌾 AFK Farms (Passive Income)</h3>
+      <div class="card-title">🌾 AFK Farms</div>
+      <p class="hint" style="margin-top:-6px;margin-bottom:10px">A farm is something that runs on its own in the background and logs what it finds. <b>Start</b> begins it and writes to its log. <b>Pause</b> stops it. Nothing here fakes output — if it's not running it isn't producing.</p>
       <div id="farmsListTab"></div>
     </div>
     <div class="card">
-      <h3>🚜 Deploy New Farm</h3>
-      <button class="primary" data-hermes-send="Deploy a new AFK farm - specify type (lead gen, crypto scanner, content pipeline), expected yield, and setup steps">🚜 Deploy Farm</button>
+      <div class="card-title">🚜 Deploy New Farm</div>
+      <button class="primary" data-hermes-send="Deploy a new AFK farm - specify type (lead gen, crypto scanner, content pipeline), expected yield, and setup steps">🚜 Deploy Farm (hand to Hermes)</button>
     </div>
   </section>
 
+  <!-- ============ MODELS ============ -->
   <section class="tab-panel" id="tab-models" role="tabpanel">
     <div class="card">
-      <h3>📦 Free Tier Models (Live)</h3>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Click a model to select it. Use Refresh to pull latest from OpenRouter.</p>
+      <div class="card-title">📦 Free Tier Models</div>
+      <p class="hint" style="margin-top:-6px;margin-bottom:10px">Click a model to <b>select</b> it — that's your working choice. Then hit <b>Use selected model</b> to copy a ready-to-paste prompt that names the model, and the current router order. Select the one you actually want to use; the list is just what's available.</p>
+      <div style="margin-bottom:11px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="primary" id="useSelectedBtn">⚡ Use selected model</button>
+        <span id="selectedLabel" class="hint" style="margin:0">Nothing selected yet</span>
+      </div>
       <div class="grid grid-3" id="modelsGrid"></div>
     </div>
     <div class="card">
-      <h3>🔀 Model Router Config</h3>
+      <div class="card-title">🔀 Model Router (fallback order)</div>
       <div class="grid grid-2" id="routerGrid"></div>
     </div>
     <div class="card">
-      <h3>🔧 APIs & Services</h3>
+      <div class="card-title">🔧 APIs & Services</div>
       <div class="grid grid-3" id="toolsGrid"></div>
     </div>
     <div class="card">
-      <h3>🔐 API Keys & Secrets</h3>
+      <div class="card-title">🔐 API Keys & Secrets</div>
       <div id="credsList"></div>
     </div>
     <div class="card">
-      <h3>📁 Active Projects</h3>
+      <div class="card-title">📁 Active Projects</div>
       <div class="grid grid-2" id="projectsGrid"></div>
     </div>
     <div class="card">
-      <h3>🧠 Hermes Skills (71)</h3>
+      <div class="card-title">🧠 Hermes Skills</div>
       <div class="grid grid-3" id="skillsGrid"></div>
     </div>
   </section>
 
+  <!-- ============ MORE ============ -->
   <section class="tab-panel" id="tab-more" role="tabpanel">
     <div class="card">
-      <h3>🗂️ More Details (Dropdown Sections)</h3>
+      <div class="card-title">🗂️ More Details (dropdowns)</div>
 
       <div class="dropdown-section">
         <button class="dropdown-toggle">🔐 Credentials & Secrets <span class="dropdown-arrow">▶</span></button>
-        <div class="dropdown-content">
-          <div id="credsListMore"></div>
-        </div>
+        <div class="dropdown-content"><div id="credsListMore"></div></div>
       </div>
 
       <div class="dropdown-section">
         <button class="dropdown-toggle">📁 Projects <span class="dropdown-arrow">▶</span></button>
-        <div class="dropdown-content">
-          <div id="projectsGridMore"></div>
-        </div>
+        <div class="dropdown-content"><div id="projectsGridMore"></div></div>
       </div>
 
       <div class="dropdown-section">
-        <button class="dropdown-toggle">🧠 Skills (71) <span class="dropdown-arrow">▶</span></button>
-        <div class="dropdown-content">
-          <div id="skillsGridMore"></div>
-        </div>
+        <button class="dropdown-toggle">🧠 Skills <span class="dropdown-arrow">▶</span></button>
+        <div class="dropdown-content"><div id="skillsGridMore"></div></div>
       </div>
 
       <div class="dropdown-section">
-        <button class="dropdown-toggle">📊 Sync Status & Daily Intel <span class="dropdown-arrow">▶</span></button>
+        <button class="dropdown-toggle">📊 Full Sync Status & Daily Intel <span class="dropdown-arrow">▶</span></button>
         <div class="dropdown-content">
           <div id="syncStatusMore"></div>
           <div id="syncItemsMore" style="margin-top:8px"></div>
@@ -668,7 +818,7 @@ main { flex: 1; padding: 20px; }
             <button class="primary" data-hermes-send="Run daily research scan for free LLM APIs, OpenRouter free models, Seedance API, BytePlus ModelArk and save to docs/daily-intel.md">🔬 Run Daily Intel Scan</button>
             <button data-hermes-send="Wire FounderOS voice module (modules/voice.py) to Telegram bot handlers and load LaunchAgent plist">🎤 Wire FounderOS Voice</button>
             <button data-hermes-send="Generate 20 Bristol trades leads with 3-message outreach sequence for FounderOS">📋 Generate Bristol Leads</button>
-            <button class="success" data-hermes-send="Save current dashboard state to localStorage and export backup JSON">💾 Full Backup</button>
+            <button data-hermes-send="Save current dashboard state to localStorage and export backup JSON">💾 Full Backup</button>
           </div>
         </div>
       </div>
@@ -691,15 +841,10 @@ main { flex: 1; padding: 20px; }
 </div>
 
 <script>
-const STORAGE_KEY = 'dizzac-dashboard-v2';
+const STORAGE_KEY = 'dizzac-dashboard-v3';
 let state = {
-  models: [],
-  router: [],
-  tools: [],
-  creds: [],
-  projects: [],
-  skills: [],
-  quests: { main: [], side: [] },
+  models: [], router: [], tools: [], creds: [], projects: [], skills: [],
+  quests: { main: [], ongoing: [] },
   opportunities: [],
   farms: [],
   sync: {},
@@ -734,7 +879,7 @@ const DEFAULT_ROUTER = [
 
 const DEFAULT_TOOLS = [
   {name:"Tavily",type:"Search",status:"working",note:"API key configured"},
-  {name:"Supabase",type:"Database",status:"working",note:"Connected"},
+  {name:"Supabase",type:"Database",status:"working",note:"dizzac-life project, dashboard_state"},
   {name:"Groq",type:"Inference",status:"working",note:"qwen3.8-27b, gpt-oss-120b, whisper"},
   {name:"Gemini",type:"Inference",status:"working",note:"2.5 Flash + 4 Hydrogen"},
   {name:"OpenRouter",type:"Inference",status:"working",note:"Free tier models"},
@@ -750,7 +895,7 @@ const DEFAULT_CREDS = [
   {name:"Gemini API Key",status:"ok"},
   {name:"Groq API Key",status:"ok"},
   {name:"Tavily API Key",status:"ok"},
-  {name:"Supabase URL + Key",status:"ok"},
+  {name:"Supabase URL + Key (dizzac-life)",status:"ok"},
   {name:"Telegram Bot Token (main)",status:"ok"},
   {name:"Telegram Bot Token (crypto)",status:"ok"},
   {name:"Telegram Chat ID (crypto)",status:"ok"},
@@ -783,47 +928,144 @@ const DEFAULT_SKILLS = [
   "health","gaming","yuanbao"
 ];
 
-const DEFAULT_QUESTS = {
-  main: [
-    {id:1,title:"PT Course Unit 1 (9 modules)",progress:3,target:9,deadline:"2027-01-31",type:"main",unit:"modules"},
-    {id:2,title:"£5k/mo from AI systems",progress:40,target:100,deadline:"2027-03-31",type:"main",unit:"%",progressVal:40},
-    {id:3,title:"FounderOS Voice → Telegram wiring",progress:0,target:1,deadline:"2026-12-15",type:"main",unit:"done"},
-    {id:4,title:"Bristol trades outreach (20 leads)",progress:0,target:20,deadline:"2026-12-20",type:"main",unit:"leads"},
-  ],
-  side: [
-    {id:5,title:"Hermes daily research cron",progress:1,target:1,deadline:"2026-12-10",type:"side",unit:"done"},
-    {id:6,title:"Dashboard Minecraft-style v1",progress:1,target:1,deadline:"2026-12-09",type:"side",unit:"done"},
-    {id:7,title:"Crypto monitor 30min 24/7",progress:0,target:1,deadline:"ongoing",type:"side",unit:"running"},
-    {id:8,title:"Asia 6mo / Europe 6mo planning",progress:5,target:100,deadline:"2027-06-01",type:"side",unit:"%"},
-  ]
-};
+// Steps are the actual "what to do" for each quest.
+const DEFAULT_MAIN_QUESTS = [
+  {
+    id: 1, title: "Level 3 PT Qualification", kind: "main", progress: 6, target: 12,
+    deadline: "2027-01-31", unit: "units",
+    steps: [
+      "Enrol / confirm the 12-unit plan with your provider",
+      "Units 1–6: completed (current)",
+      "Units 7–12: plan which 3 come next and book them",
+      "Complete remaining units with assessment evidence",
+      "Pass final assessment / certification",
+    ],
+  },
+  {
+    id: 2, title: "£5k/mo from AI systems", kind: "main", progress: 40, target: 100,
+    deadline: "2027-03-31", unit: "%",
+    steps: [
+      "Close gap of £3,010/mo on top of Asda's £1,990 net",
+      "Land 1–3 clients at £100–200/mo (missed-enquiry recovery)",
+      "Reach ~£3k/mo achievable, then push to £5k by Q1 2027",
+      "Track revenue monthly against the £5k target",
+    ],
+  },
+  {
+    id: 3, title: "FounderOS Voice → Telegram wiring", kind: "main", progress: 0, target: 1,
+    deadline: "2026-12-15", unit: "done",
+    steps: [
+      "Open modules/voice.py and confirm Groq whisper works",
+      "Register voice:* CallbackQueryHandler BEFORE catch-all route_callback",
+      "Wire voice note into main.py and test end-to-end",
+      "Load LaunchAgent plist (ai.founderos.bot.plist)",
+      "Confirm a voice lead saves to Supabase with cleaned brief",
+    ],
+  },
+  {
+    id: 4, title: "FounderOS productise: missed-enquiry recovery", kind: "main", progress: 0, target: 1,
+    deadline: "2027-01-15", unit: "done",
+    steps: [
+      "Lock the pitch: missed-enquiry recovery £1,500–2,500/mo/client",
+      "Build the 4 automations: missed-call follow-up, 48h chase, review→booking, voice→job-log",
+      "Price at £100–150/mo to start, £200 after month 1",
+      "Target only Ltd/LLP/PLC for cold outreach (PECR consent)",
+    ],
+  },
+];
+
+const DEFAULT_ONGOING_QUERIES = [
+  {
+    id: 5, title: "Bristol trades — CRM lead pipeline", kind: "ongoing", progress: 0, target: 20,
+    deadline: "ongoing", unit: "leads",
+    steps: [
+      "Collect 20 Ltd/LLP/PLC leads (not sole traders)",
+      "Send message 1 (intro + offer), log the response in CRM",
+      "Chase at 48h if no reply",
+      "Follow-up message 3, then log outcome",
+      "Track conversions; each client ≈ £100–150/mo",
+    ],
+  },
+  {
+    id: 6, title: "Crypto monitor — 30 min 24/7", kind: "ongoing", progress: 0, target: 1,
+    deadline: "ongoing", unit: "running",
+    steps: [
+      "Keep the 6-narrative scanner running on schedule",
+      "Watchlist: TAO, ZEC, STONK, BOBO, Axiom",
+      "Log alerts; review daily for missed signals",
+    ],
+  },
+  {
+    id: 7, title: "Asia 6mo / Europe 6mo planning", kind: "ongoing", progress: 5, target: 100,
+    deadline: "2027-06-01", unit: "%",
+    steps: [
+      "Scope Asia 6 months (Thailand own place first)",
+      "Scope Europe 6 months (UK 3–5 months)",
+      "Add 1-month holiday (Japan/China/Bali)",
+      "Budget and bookings",
+    ],
+  },
+];
 
 const DEFAULT_OPPORTUNITIES = [
-  {id:1,title:"FounderOS voice wiring",time:"12 min",need:"Wire modules/voice.py to PTB handlers",outcome:1500,priority:"high",desc:"Single highest-value hour - differentiator vs £39/mo competitors"},
-  {id:2,title:"Bristol trades cold outreach",time:"2 hr",need:"20 Ltd/LLP leads + 3-msg sequence",outcome:3000,priority:"high",desc:"£100-150/mo each, 62% missed-call rate"},
-  {id:3,title:"Daily research cron setup",time:"30 min",need:"Hermes cron job for free LLM APIs",outcome:0,priority:"medium",desc:"Keeps model roster fresh automatically"},
-  {id:4,title:"Seedance API access",time:"45 min",need:"Apply + test video generation API",outcome:500,priority:"medium",desc:"ByteDance video model, potential content farm"},
-  {id:5,title:"BytePlus ModelArk",time:"45 min",need:"Explore free tier + integrate",outcome:500,priority:"low",desc:"ByteDance model hosting platform"},
+  {
+    id: 1, title: "FounderOS voice wiring (12 min)", type: "standing", time: "12 min",
+    need: "Wire modules/voice.py to PTB handlers", outcome: 1500, priority: "high",
+    desc: "Single highest-value hour. Differentiator vs £39/mo competitors.",
+  },
+  {
+    id: 2, title: "Bristol trades cold outreach (2 hr)", type: "standing", time: "2 hr",
+    need: "20 Ltd/LLP leads + 3-message sequence", outcome: 3000, priority: "high",
+    desc: "£100–150/mo each. 62% missed-call rate in trades.",
+  },
+  {
+    id: 3, title: "Seedance API trial", type: "expiring", time: "45 min",
+    need: "Apply + test video generation API", outcome: 500, priority: "medium",
+    desc: "ByteDance video model. Trial windows close.",
+    expiresAt: "2026-12-11T18:00:00",
+  },
+  {
+    id: 4, title: "BytePlus ModelArk free tier", type: "expiring", time: "45 min",
+    need: "Explore free tier + integrate", outcome: 500, priority: "low",
+    desc: "ByteDance model hosting. Promo/allocations can lapse.",
+    expiresAt: "2026-12-15T00:00:00",
+  },
 ];
 
 const DEFAULT_FARMS = [
-  {id:1,name:"Lead Gen Bot",type:"outreach",status:"stopped",yield:"£2-5k/mo",nextRun:"—",stats:{leads:0,conversions:0,revenue:0},desc:"Automated trades outreach via FounderOS"},
-  {id:2,name:"Crypto Scanner",type:"monitor",status:"stopped",yield:"alpha signals",nextRun:"—",stats:{scans:0,alerts:0,alpha:0},desc:"30min interval, 6 narratives, watchlist"},
-  {id:3,name:"Content Pipeline",type:"content",status:"stopped",yield:"articles/week",nextRun:"—",stats:{posts:0,views:0,leads:0},desc:"YouTube → blog → LinkedIn → leads"},
+  {
+    id: 1, name: "Lead Gen Bot", type: "outreach", status: "stopped",
+    yield: "£2–5k/mo potential", stats: { leads: 0, conversions: 0, revenue: 0 },
+    log: [],
+  },
+  {
+    id: 2, name: "Crypto Scanner", type: "monitor", status: "stopped",
+    yield: "alpha signals", stats: { scans: 0, alerts: 0, alpha: 0 },
+    log: [],
+  },
+  {
+    id: 3, name: "Content Pipeline", type: "content", status: "stopped",
+    yield: "articles/week", stats: { posts: 0, views: 0, leads: 0 },
+    log: [],
+  },
 ];
 
-function $(sel) { return document.querySelector(sel); }
-function $$(sel) { return document.querySelectorAll(sel); }
-function formatDate(d) { return d.toLocaleDateString('en-GB', {weekday:'short',day:'numeric',month:'short'}); }
-function daysBetween(d1,d2) { return Math.floor((d2-d1)/(1000*60*60*24)); }
-function showToast(msg,type='info') {
-  const container = $('#toastContainer');
-  const toast = document.createElement('div');
-  toast.className = `toast ${type}`;
-  toast.textContent = msg;
-  container.appendChild(toast);
-  setTimeout(() => toast.remove(), 4000);
+// ---------- helpers ----------
+function $(s) { return document.querySelector(s); }
+function $$(s) { return document.querySelectorAll(s); }
+function formatDate(d) { return d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short', year:'numeric' }); }
+function daysBetween(d1, d2) { return Math.floor((d2 - d1) / (1000*60*60*24)); }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function showToast(msg, type='info') {
+  const c = $('#toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 4200);
 }
+
 function openModal(title, body, onConfirm) {
   $('#modalTitle').textContent = title;
   $('#modalBody').innerHTML = body;
@@ -833,40 +1075,34 @@ function openModal(title, body, onConfirm) {
     $('#modalConfirm').onclick = null;
     $('#modalCancel').onclick = null;
   };
-  $('#modalConfirm').onclick = () => { onConfirm(); cleanup(); };
+  $('#modalConfirm').onclick = () => { try { onConfirm(); } catch(e) { showToast('Error: ' + e.message, 'error'); } cleanup(); };
   $('#modalCancel').onclick = cleanup;
 }
+
 function addFeedItem(type, message) {
-  state.liveFeed.unshift({time: new Date().toISOString(), type, message});
-  if (state.liveFeed.length > 50) state.liveFeed.pop();
+  state.liveFeed.unshift({ time: new Date().toISOString(), type, message });
+  if (state.liveFeed.length > 80) state.liveFeed.pop();
   renderLiveFeed();
 }
 
-$$('.dropdown-toggle').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const section = btn.closest('.dropdown-section');
-    section.classList.toggle('active');
-    btn.classList.add('hover-feedback');
-    setTimeout(() => btn.classList.remove('hover-feedback'), 300);
-  });
-});
-
-$$('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    $$('.tab-btn').forEach(b => b.classList.remove('active'));
-    $$('.tab-panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    $('#tab-'+btn.dataset.tab).classList.add('active');
-    updateCounts();
-  });
-});
-
-function updateCounts() {
-  $('#questCount').textContent = state.quests.main.length + state.quests.side.length;
-  $('#oppCount').textContent = state.opportunities.length;
-  $('#farmCount').textContent = state.farms.filter(f => f.status === 'running').length;
+function fmtCountdown(iso) {
+  if (!iso) return null;
+  const diff = new Date(iso) - new Date();
+  if (diff <= 0) return { text: 'EXPIRED', cls: 'expired', secs: 0 };
+  const s = Math.floor(diff / 1000);
+  const d = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  let text;
+  if (d > 0) text = `${d}d ${h}h ${m}m`;
+  else if (h > 0) text = `${h}h ${m}m ${sec}s`;
+  else text = `${m}m ${sec}s`;
+  const cls = diff < 3600000 ? 'warn' : 'live';
+  return { text, cls, secs: diff };
 }
 
+// ---------- state ----------
 const SUPABASE_URL = 'https://zyvunguuskhygeopuaog.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dnVuZ3V1c2toeWdlb3B1YW9nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NTcwODUsImV4cCI6MjExMjQzMzA4NX0.pyR_tLOSvV5KssGjSxSixjOXv3B7zcZWRcto3HOWIck';
 const SAVE_DEBOUNCE_MS = 400;
@@ -883,13 +1119,32 @@ async function apiFetch(path, options = {}) {
 }
 
 function normalizeState(remote) {
+  if (!remote || typeof remote !== 'object') return;
   state = { ...state, ...remote };
-  ['models','router','tools','creds','projects','skills','quests','opportunities','farms','sync','liveFeed'].forEach(k => {
-    if (remote[k] !== undefined) state[k] = remote[k];
-  });
-  if (Array.isArray(state.models)) {
-    state.models = state.models.map(m => ({...m, free: m.free === true || m.free === 'true'}));
+  // Migrate old schema (quests.main/side) to v3 (quests.main/ongoing)
+  if (remote.quests) {
+    const oldSide = remote.quests.side || [];
+    state.quests = {
+      main: remote.quests.main || [],
+      ongoing: remote.quests.ongoing || oldSide,
+    };
   }
+  if (Array.isArray(state.models)) {
+    state.models = state.models.map(m => ({ ...m, free: m.free === true || m.free === 'true' }));
+  }
+}
+
+function resetToDefaults() {
+  state.models = DEFAULT_MODELS;
+  state.router = DEFAULT_ROUTER;
+  state.tools = DEFAULT_TOOLS;
+  state.creds = DEFAULT_CREDS;
+  state.projects = DEFAULT_PROJECTS;
+  state.skills = DEFAULT_SKILLS;
+  state.quests = JSON.parse(JSON.stringify({ main: DEFAULT_MAIN_QUESTS, ongoing: DEFAULT_ONGOING_QUERIES }));
+  state.opportunities = JSON.parse(JSON.stringify(DEFAULT_OPPORTUNITIES));
+  state.farms = JSON.parse(JSON.stringify(DEFAULT_FARMS));
+  state.sync = { lastSync: new Date().toISOString() };
 }
 
 async function loadState() {
@@ -901,33 +1156,29 @@ async function loadState() {
       if (rows && rows.length && rows[0].data) {
         normalizeState(rows[0].data);
         loaded = true;
-        addFeedItem('alert', 'Synced from cloud');
+        addFeedItem('sync', 'Synced from cloud');
       }
     }
-  } catch(e) {
-    console.warn('Remote load failed, falling back to local/defaults:', e);
-  }
+  } catch (e) { console.warn('Remote load failed:', e); }
   if (!loaded) {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved);
-        normalizeState(parsed);
+        normalizeState(JSON.parse(saved));
         loaded = true;
-        addFeedItem('alert', 'Loaded from local cache');
+        addFeedItem('sync', 'Loaded from local cache');
       }
-    } catch(e) {}
+    } catch (e) {}
   }
   if (!loaded) {
     resetToDefaults();
-    addFeedItem('alert', 'Fresh start (defaults loaded)');
+    addFeedItem('sync', 'Fresh start (defaults loaded)');
   }
   renderAll();
 }
 
 async function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
-
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   if (saveTimer) clearTimeout(saveTimer);
   saveTimer = setTimeout(async () => {
     try {
@@ -944,32 +1195,20 @@ async function saveState() {
       });
       if (res.ok) {
         showToast('Saved to cloud', 'success');
-        addFeedItem('alert', 'State saved to cloud');
+        addFeedItem('sync', 'State saved to cloud');
       } else {
-        showToast('Cloud save failed: ' + res.status + ' — saved locally', 'error');
+        showToast('Cloud save failed (' + res.status + ') — saved locally', 'error');
       }
-    } catch(e) {
+    } catch (e) {
       showToast('Offline — saved locally only', 'info');
     }
   }, SAVE_DEBOUNCE_MS);
 }
 
-function resetToDefaults() {
-  state.models = DEFAULT_MODELS;
-  state.router = DEFAULT_ROUTER;
-  state.tools = DEFAULT_TOOLS;
-  state.creds = DEFAULT_CREDS;
-  state.projects = DEFAULT_PROJECTS;
-  state.skills = DEFAULT_SKILLS;
-  state.quests = JSON.parse(JSON.stringify(DEFAULT_QUESTS));
-  state.opportunities = DEFAULT_OPPORTUNITIES;
-  state.farms = DEFAULT_FARMS;
-  state.sync = { lastSync: new Date().toISOString() };
-}
-
+// ---------- render ----------
 function renderAll() {
   renderLiveFeed();
-  renderSync();
+  renderToday();
   renderQuests();
   renderOpportunities();
   renderFarms();
@@ -979,281 +1218,352 @@ function renderAll() {
   renderCreds();
   renderProjects();
   renderSkills();
-  renderDailyIntel();
   updateHeader();
   updateCounts();
 }
 
 function updateHeader() {
   const now = new Date();
-  $('#dateDisplay').textContent = formatDate(now);
-  const oct4 = new Date('2026-10-04');
-  const days = daysBetween(oct4, now);
-  $('#daysSinceOct4').textContent = `${days} days since Oct 4`;
+  $('#todayDisplay').innerHTML = `<span class="d">${now.toLocaleDateString('en-GB', { weekday:'long' })}</span> ${now.toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' })}`;
+  const upcoming = state.quests.main.concat(state.quests.ongoing).filter(q => q.deadline && q.deadline !== 'ongoing').sort((a,b) => new Date(a.deadline) - new Date(b.deadline));
+  const next = upcoming[0];
+  if (next) {
+    const d = daysBetween(now, new Date(next.deadline));
+    $('#focusLine').textContent = d < 0 ? `⚠ next: ${next.title} (${-d}d overdue)` : `next: ${next.title} (${d}d)`;
+  } else {
+    $('#focusLine').textContent = 'no deadlines set';
+  }
+}
+
+function updateCounts() {
+  $('#questCount').textContent = state.quests.main.length + state.quests.ongoing.length;
+  $('#oppCount').textContent = state.opportunities.length;
+  const activeFarms = state.farms.filter(f => f.status === 'running').length;
+  $('#farmCount').textContent = activeFarms;
+  const expiring = state.opportunities.filter(o => o.type === 'expiring' && o.expiresAt && new Date(o.expiresAt) > new Date()).length;
+  const badge = $('#expireBadge');
+  if (badge) badge.style.display = expiring > 0 ? 'inline-block' : 'none';
 }
 
 function renderLiveFeed() {
   const feed = $('#liveFeed');
   if (!feed) return;
   if (!state.liveFeed || state.liveFeed.length === 0) {
-    feed.innerHTML = '<div style="color:var(--muted);font-size:12px">No events yet. Actions and sync will appear here.</div>';
+    feed.innerHTML = '<div class="feed-empty">No events yet. Actions and sync will appear here.</div>';
     return;
   }
-  feed.innerHTML = state.liveFeed.slice(0, 30).map(item => {
-    const time = new Date(item.time).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
-    return `<div class="ticker type-${item.type}"><span class="time">${time}</span><span class="type">${item.type.toUpperCase()}</span>${item.message}</div>`;
+  feed.innerHTML = state.liveFeed.slice(0, 40).map(item => {
+    const time = new Date(item.time).toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+    return `<div class="ticker type-${item.type}"><span class="time">${time}</span><span class="type">${(item.type||'').toUpperCase()}</span>${esc(item.message)}</div>`;
   }).join('');
 }
 
-function renderSync() {
-  const status = $('#syncStatus');
-  const items = $('#syncItems');
-  if (!status) return;
-  const today = new Date();
-  const lastSync = state.sync.lastSync ? new Date(state.sync.lastSync) : today;
-  const daysSinceSync = daysBetween(lastSync, today);
-  
-  status.innerHTML = `
-    <div class="grid grid-4" style="margin-bottom:12px">
-      <div class="sync-item on-track"><span class="sync-label">Last Sync</span><span class="sync-value">${formatDate(lastSync)}</span></div>
-      <div class="sync-item ${daysSinceSync>1?'behind':'on-track'}"><span class="sync-label">Days Since Sync</span><span class="sync-value ${daysSinceSync>1?'neg':'pos'}">${daysSinceSync} day${daysSinceSync!==1?'s':''}</span></div>
-      <div class="sync-item on-track"><span class="sync-label">Models Loaded</span><span class="sync-value">${state.models.length}</span></div>
-      <div class="sync-item on-track"><span class="sync-label">Active Quests</span><span class="sync-value">${state.quests.main.length+state.quests.side.length}</span></div>
-    </div>
+function renderToday() {
+  const tiles = $('#todayTiles');
+  const list = $('#todayList');
+  if (!tiles) return;
+  const now = new Date();
+
+  const quests = state.quests.main.concat(state.quests.ongoing);
+  const overdue = quests.filter(q => q.deadline && q.deadline !== 'ongoing' && new Date(q.deadline) < now);
+  const dueSoon = quests.filter(q => q.deadline && q.deadline !== 'ongoing' && new Date(q.deadline) >= now && daysBetween(now, new Date(q.deadline)) <= 7);
+  const expiring = state.opportunities.filter(o => o.type === 'expiring' && o.expiresAt && new Date(o.expiresAt) > now);
+  const expired = state.opportunities.filter(o => o.type === 'expiring' && o.expiresAt && new Date(o.expiresAt) <= now);
+  const runningFarms = state.farms.filter(f => f.status === 'running').length;
+
+  const pct = (p, t) => t ? Math.min(100, Math.round(p / t * 100)) : 0;
+  const mainPct = pct(state.quests.main.reduce((a,q)=>a+q.progress,0), state.quests.main.reduce((a,q)=>a+q.target,0)) || 0;
+
+  tiles.innerHTML = `
+    <div class="sync-tile"><div class="lbl">Main quests progress</div><div class="val ${overdue.length ? 'warn' : 'ok'}">${mainPct}%</div></div>
+    <div class="sync-tile"><div class="lbl">Overdue</div><div class="val ${overdue.length ? 'bad' : 'ok'}">${overdue.length}</div></div>
+    <div class="sync-tile"><div class="lbl">Due this week</div><div class="val ${dueSoon.length ? 'warn' : 'ok'}">${dueSoon.length}</div></div>
+    <div class="sync-tile"><div class="lbl">Expiring offers</div><div class="val ${expiring.length ? 'warn' : 'ok'}">${expiring.length}</div></div>
+    <div class="sync-tile"><div class="lbl">Farms running</div><div class="val ${runningFarms ? 'ok' : 'warn'}">${runningFarms} / ${state.farms.length}</div></div>
+    <div class="sync-tile"><div class="lbl">Days to PT deadline</div><div class="val ${overdue.some(q=>q.title.includes('PT')) ? 'bad' : 'ok'}">${(() => { const pt = state.quests.main.find(q=>q.title.includes('PT')); return pt ? Math.max(0, daysBetween(now, new Date(pt.deadline))) : '—'; })()}</div></div>
   `;
-  
-  const overdueQuests = [...state.quests.main, ...state.quests.side].filter(q => 
-    q.deadline !== 'ongoing' && daysBetween(new Date(), new Date(q.deadline)) < 0
-  );
-  const dueSoonQuests = [...state.quests.main, ...state.quests.side].filter(q => 
-    q.deadline !== 'ongoing' && daysBetween(new Date(), new Date(q.deadline)) <= 7 && daysBetween(new Date(), new Date(q.deadline)) >= 0
-  );
-  const stoppedFarms = state.farms.filter(f => f.status === 'stopped');
-  
+
   let html = '';
-  if (overdueQuests.length) {
-    html += `<div class="sync-item behind"><span class="sync-label">⚠ ${overdueQuests.length} Overdue Quest${overdueQuests.length>1?'s':''}</span><span class="sync-value neg">${overdueQuests.map(q=>q.title).join(', ')}</span></div>`;
+  if (overdue.length) {
+    html += `<div class="sync-item behind"><span class="sync-label">⚠ Overdue</span><span class="sync-value neg">${overdue.map(q=>q.title).join(' · ')}</span></div>`;
   }
-  if (dueSoonQuests.length) {
-    html += `<div class="sync-item on-track"><span class="sync-label">⏰ ${dueSoonQuests.length} Due This Week</span><span class="sync-value">${dueSoonQuests.map(q=>q.title).join(', ')}</span></div>`;
+  if (dueSoon.length) {
+    html += `<div class="sync-item on-track"><span class="sync-label">⏰ Due this week</span><span class="sync-value">${dueSoon.map(q=>q.title).join(' · ')}</span></div>`;
   }
-  if (stoppedFarms.length) {
-    html += `<div class="sync-item behind"><span class="sync-label">🌾 ${stoppedFarms.length} Farm${stoppedFarms.length>1?'s':''} Stopped</span><span class="sync-value neg">${stoppedFarms.map(f=>f.name).join(', ')}</span></div>`;
+  if (expiring.length) {
+    html += `<div class="sync-item on-track"><span class="sync-label">🎯 Expiring offers</span><span class="sync-value warn">${expiring.map(o=>o.title).join(' · ')}</span></div>`;
+  }
+  if (expired.length) {
+    html += `<div class="sync-item behind"><span class="sync-label">🎯 Expired</span><span class="sync-value neg">${expired.map(o=>o.title).join(' · ')}</span></div>`;
   }
   if (!html) {
-    html = '<div class="sync-item on-track"><span class="sync-label">All clear</span><span class="sync-value pos">No backlog</span></div>';
+    html = '<div class="sync-item on-track"><span class="sync-label">All clear</span><span class="sync-value pos">Nothing overdue or expiring today</span></div>';
   }
-  if (items) items.innerHTML = html;
-  
-  const statusMore = $('#syncStatusMore');
-  const itemsMore = $('#syncItemsMore');
-  if (statusMore) statusMore.innerHTML = status.innerHTML;
-  if (itemsMore) itemsMore.innerHTML = html;
+  list.innerHTML = html;
+
+  // mirrors for More tab
+  const sm = $('#syncStatusMore');
+  const im = $('#syncItemsMore');
+  if (sm) sm.innerHTML = tiles.outerHTML;
+  if (im) im.innerHTML = html;
 }
 
 function renderQuests() {
   const renderQuest = (q, isMain) => {
-    let pct = 0;
-    if (q.unit === '%') {
-      pct = q.progress || 0;
-    } else if (q.target) {
-      pct = Math.min(100, Math.round((q.progress/q.target)*100));
-    }
-    const deadline = q.deadline === 'ongoing' ? 'Ongoing' : q.deadline;
-    const daysLeft = q.deadline !== 'ongoing' ? daysBetween(new Date(), new Date(q.deadline)) : null;
-    let deadlineClass = '';
-    let questClass = '';
+    const pct = q.target ? Math.min(100, Math.round(q.progress / q.target * 100)) : 0;
+    const isDone = q.progress >= q.target;
+    const daysLeft = q.deadline && q.deadline !== 'ongoing' ? daysBetween(new Date(), new Date(q.deadline)) : null;
+    let dlClass = '', dlText = q.deadline === 'ongoing' ? 'Ongoing' : q.deadline;
     if (daysLeft !== null) {
-      if (daysLeft < 0) { deadlineClass = 'urgent'; questClass = 'overdue'; }
-      else if (daysLeft <= 7) deadlineClass = 'soon';
+      if (daysLeft < 0) { dlClass = 'urgent'; dlText = `${q.deadline} (${-daysLeft}d overdue)`; }
+      else if (daysLeft <= 7) { dlClass = 'soon'; dlText = `${q.deadline} (${daysLeft}d)`; }
+      else dlText = `${q.deadline} (${daysLeft}d)`;
     }
+    if (isDone) { dlClass = 'done-text'; dlText = 'Done ✓'; }
+
+    const open = q._stepsOpen;
     return `
-      <div class="quest ${questClass}">
+      <div class="quest ${isMain ? 'main-quest' : 'ongoing'} ${isDone ? 'done' : ''} ${daysLeft !== null && daysLeft < 0 ? 'overdue' : ''}">
         <div class="quest-header">
-          <span class="quest-title">${q.title}</span>
-          <span class="quest-deadline ${deadlineClass}">${deadline}${daysLeft!==null&&daysLeft>=0?' ('+daysLeft+'d)' : daysLeft!==null?' (OVERDUE)':''}</span>
+          <div>
+            <div class="quest-title">${esc(q.title)}</div>
+            <div class="quest-deadline ${dlClass}">${dlText}</div>
+          </div>
+          <div class="quest-deadline ${isDone ? 'done-text' : ''}">${isDone ? '✓ Complete' : pct + '%'}</div>
         </div>
-        <div class="quest-progress"><div class="quest-bar ${isMain?'main':'side'}" style="width:${pct}%"></div></div>
+        <div class="quest-progress"><div class="quest-bar ${isDone ? 'done-bar' : (isMain ? 'main' : 'ongoing')}" style="width:${pct}%"></div></div>
         <div class="quest-meta">
-          <span>${q.unit === '%' ? (q.progress||0)+'%' : (q.progress||0)+'/'+q.target+' '+q.unit}</span>
-          <span>${pct}%</span>
+          <span>${q.progress}/${q.target} ${esc(q.unit || '')}</span>
+          <span>${isDone ? 'Completed' : pct + '% done'}</span>
         </div>
-        <div style="display:flex;gap:6px;margin-top:8px">
-          <button class="success" style="font-size:11px;padding:4px 10px" onclick="incrementQuest(${q.id})">+1</button>
-          <button onclick="editQuest(${q.id})" style="font-size:11px;padding:4px 10px">Edit</button>
+        <div class="quest-actions">
+          <button class="success" onclick="incrementQuest(${q.id})" ${isDone ? 'disabled' : ''}>+1 ${esc(q.unit || '')}</button>
+          <button onclick="toggleSteps(${q.id})">${open ? 'Hide' : 'Details'}</button>
+          <button class="danger" onclick="deleteQuest(${q.id})">✕</button>
+        </div>
+        <div class="quest-steps ${open ? 'open' : ''}">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px"><b>What to do to complete this:</b></div>
+          ${(q.steps && q.steps.length) ? q.steps.map((s, i) => `
+            <div class="step ${isDone ? 'done' : ''}">
+              <span class="tick">${isDone ? '✓' : ''}</span>
+              <span><b>Step ${i+1}:</b> ${esc(s)}</span>
+            </div>`).join('') : '<div class="step"><span class="tick"></span><span>No steps yet — use Edit to add them.</span></div>'}
+          <div class="step-count">${(q.steps || []).filter((_, i) => isDone).length}/${(q.steps || []).length} steps done</div>
         </div>
       </div>
     `;
   };
-  
-  const mainHtml = state.quests.main.map(q => renderQuest(q,true)).join('');
-  const sideHtml = state.quests.side.map(q => renderQuest(q,false)).join('');
-  
-  if ($('#mainQuests')) $('#mainQuests').innerHTML = mainHtml;
-  if ($('#sideQuests')) $('#sideQuests').innerHTML = sideHtml;
+
+  const mainHtml = state.quests.main.map(q => renderQuest(q, true)).join('') || '<div class="feed-empty">No main quests.</div>';
+  const ongoingHtml = state.quests.ongoing.map(q => renderQuest(q, false)).join('') || '<div class="feed-empty">No ongoing quests.</div>';
+
   if ($('#mainQuestsTab')) $('#mainQuestsTab').innerHTML = mainHtml;
-  if ($('#sideQuestsTab')) $('#sideQuestsTab').innerHTML = sideHtml;
+  if ($('#ongoingQuestsTab')) $('#ongoingQuestsTab').innerHTML = ongoingHtml;
+  if ($('#homeQuests')) {
+    const open = state.quests.main.concat(state.quests.ongoing)
+      .filter(q => q.progress < q.target)
+      .sort((a,b) => (a.deadline === 'ongoing' ? 9999 : new Date(a.deadline) - new Date(b.deadline === undefined ? 0 : new Date(b.deadline))))
+      .slice(0, 3);
+    $('#homeQuests').innerHTML = open.map(q => renderQuest(q, q.kind !== 'ongoing')).join('') || '<div class="feed-empty">Nothing pending — all clear.</div>';
+  }
+}
+
+function toggleSteps(id) {
+  const q = [...state.quests.main, ...state.quests.ongoing].find(x => x.id === id);
+  if (q) { q._stepsOpen = !q._stepsOpen; saveState(); renderQuests(); }
 }
 
 function incrementQuest(id) {
-  const quest = [...state.quests.main, ...state.quests.side].find(q => q.id === id);
-  if (quest) {
-    quest.progress = Math.min(quest.target, (quest.progress || 0) + 1);
-    saveState();
-    renderQuests();
-    addFeedItem('quest', `Quest updated: ${quest.title}`);
-    showToast('Progress updated', 'success');
+  const q = [...state.quests.main, ...state.quests.ongoing].find(x => x.id === id);
+  if (!q || q.progress >= q.target) return;
+  q.progress = Math.min(q.target, q.progress + 1);
+  const wasDone = q.progress === q.target;
+  saveState();
+  renderQuests();
+  if (wasDone) {
+    addFeedItem('quest', `🏆 QUEST COMPLETE: ${q.title}`);
+    showToast(`🏆 Quest complete: ${q.title}`, 'success');
+    if (q.kind === 'main') {
+      // celebratory extra toast
+      setTimeout(() => showToast(`Main quest done: ${q.title}`, 'success'), 900);
+    }
+  } else {
+    addFeedItem('quest', `Progress: ${q.title} → ${q.progress}/${q.target}`);
   }
 }
 
-function editQuest(id) {
-  const quest = [...state.quests.main, ...state.quests.side].find(q => q.id === id);
-  if (!quest) return;
-  openModal(
-    'Edit Quest',
-    `<div class="form-group"><label>Title</label><input id="editTitle" value="${quest.title}"></div>
-     <div class="form-group"><label>Progress (current)</label><input id="editProgress" type="number" value="${quest.progress || 0}"></div>
-     <div class="form-group"><label>Target</label><input id="editTarget" type="number" value="${quest.target}"></div>`,
-    () => {
-      const title = $('#editTitle').value.trim();
-      const progress = parseInt($('#editProgress').value) || 0;
-      const target = parseInt($('#editTarget').value) || 1;
-      if (title) quest.title = title;
-      quest.progress = progress;
-      quest.target = target;
-      saveState();
-      renderQuests();
-      addFeedItem('quest', `Quest edited: ${quest.title}`);
-      showToast('Quest updated', 'success');
-    }
-  );
+function deleteQuest(id) {
+  const q = [...state.quests.main, ...state.quests.ongoing].find(x => x.id === id);
+  if (!q) return;
+  if (!confirm(`Delete quest: ${q.title}?`)) return;
+  state.quests.main = state.quests.main.filter(x => x.id !== id);
+  state.quests.ongoing = state.quests.ongoing.filter(x => x.id !== id);
+  saveState();
+  renderQuests();
+  addFeedItem('alert', `Quest deleted: ${q.title}`);
+  showToast('Quest deleted', 'info');
 }
 
+// ---------- opportunities ----------
 function renderOpportunities() {
-  const renderOpp = (o) => `
-    <div class="opportunity ${o.priority}">
-      <div class="opp-header">
-        <span class="opp-title">${o.title}</span>
-        <span class="opp-time">${o.time}</span>
+  const renderOpp = (o) => {
+    const cd = o.type === 'expiring' && o.expiresAt ? fmtCountdown(o.expiresAt) : null;
+    const isExpired = cd && cd.secs <= 0;
+    const cls = o.priority === 'urgent' ? 'priority-urgent' : (o.priority === 'high' ? 'priority-high' : '');
+    const expiredCls = isExpired ? 'expires' : '';
+    return `
+      <div class="opportunity ${cls} ${expiredCls}">
+        <div class="opp-header">
+          <div>
+            <div class="opp-title">${esc(o.title)}</div>
+            <div class="opp-time">${esc(o.time || '—')} est. · ${esc(o.need || '')}</div>
+          </div>
+          ${cd ? `<span class="countdown ${cd.cls}">${isExpired ? '⏱ ' + cd.text : '⏱ ' + cd.text}</span>` : `<span class="countdown live">∞ always there</span>`}
+        </div>
+        <div class="opp-details">
+          <div class="opp-detail"><div class="opp-detail-label">Outcome</div><div class="opp-detail-value">£${o.outcome || 0}/mo</div></div>
+          <div class="opp-detail"><div class="opp-detail-label">Priority</div><div class="opp-detail-value" style="text-transform:capitalize">${esc(o.priority || 'medium')}</div></div>
+          <div class="opp-detail"><div class="opp-detail-label">Type</div><div class="opp-detail-value" style="text-transform:capitalize">${o.type === 'expiring' ? 'Time-limited' : 'Standing'}</div></div>
+        </div>
+        ${o.desc ? `<div class="opp-desc">${esc(o.desc)}</div>` : ''}
+        <div class="opp-actions">
+          <button class="primary" onclick="executeOpportunity(${o.id})">🤖 AI does it</button>
+          <button class="success" onclick="startOpportunity(${o.id})">✋ I'll do it</button>
+          <button class="danger" onclick="dismissOpportunity(${o.id})">✕ Dismiss</button>
+        </div>
       </div>
-      <div class="opp-details">
-        <div class="opp-detail"><span class="opp-detail-label">Need</span><br><span class="opp-detail-value">${o.need}</span></div>
-        <div class="opp-detail"><span class="opp-detail-label">Outcome</span><br><span class="opp-detail-value">£${o.outcome}/mo</span></div>
-        <div class="opp-detail"><span class="opp-detail-label">Priority</span><br><span class="opp-detail-value">${o.priority}</span></div>
-      </div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:8px">${o.desc}</div>
-      <div class="opp-actions">
-        <button class="primary" onclick="executeOpportunity(${o.id})">🤖 AI does it</button>
-        <button class="success" onclick="startOpportunity(${o.id})">✋ I'll do it</button>
-        <button class="danger" onclick="dismissOpportunity(${o.id})">✕ Dismiss</button>
-      </div>
-    </div>
-  `;
-  
-  const html = state.opportunities.map(o => renderOpp(o)).join('');
-  if ($('#opportunitiesList')) $('#opportunitiesList').innerHTML = html || '<div style="color:var(--muted)">No opportunities. Add one!</div>';
-  if ($('#opportunitiesListTab')) $('#opportunitiesListTab').innerHTML = html || '<div style="color:var(--muted)">No opportunities. Add one!</div>';
+    `;
+  };
+
+  const html = state.opportunities.map(o => renderOpp(o)).join('') || '<div class="feed-empty">No opportunities.</div>';
+  if ($('#opportunitiesListTab')) $('#opportunitiesListTab').innerHTML = html;
+  if ($('#homeOpps')) {
+    const active = state.opportunities
+      .filter(o => !(o.type === 'expiring' && o.expiresAt && new Date(o.expiresAt) <= new Date()))
+      .sort((a,b) => (a.type === 'expiring' ? 0 : 1) - (b.type === 'expiring' ? 0 : 1))
+      .slice(0, 2);
+    $('#homeOpps').innerHTML = active.map(o => renderOpp(o)).join('') || '<div class="feed-empty">No active opportunities.</div>';
+  }
 }
 
 function executeOpportunity(id) {
-  const opp = state.opportunities.find(o => o.id === id);
-  if (!opp) return;
-  addFeedItem('opp', `Executing: ${opp.title}`);
-  showToast('AI executing: ' + opp.title, 'info');
-  if (window.hermes && window.hermes.send) {
-    window.hermes.send(`Execute opportunity: ${opp.title} - ${opp.need}`);
-  } else {
-    navigator.clipboard.writeText(`Execute opportunity: ${opp.title} - ${opp.need}`);
-    showToast('Prompt copied. Paste in Hermes.', 'info');
-  }
+  const o = state.opportunities.find(x => x.id === id);
+  if (!o) return;
+  addFeedItem('opp', `Executing: ${o.title}`);
+  showToast('AI executing: ' + o.title, 'info');
+  const prompt = `Execute opportunity: ${o.title}\nNeed: ${o.need}\nEst time: ${o.time}\nTarget value: £${o.outcome}/mo\nPriority: ${o.priority}`;
+  if (window.hermes && window.hermes.send) window.hermes.send(prompt);
+  else navigator.clipboard.writeText(prompt) && showToast('Prompt copied. Paste in Hermes.', 'info');
 }
 
 function startOpportunity(id) {
-  const opp = state.opportunities.find(o => o.id === id);
-  if (!opp) return;
-  addFeedItem('opp', `Started by user: ${opp.title}`);
-  showToast("You're on it: " + opp.title, 'success');
+  const o = state.opportunities.find(x => x.id === id);
+  if (!o) return;
+  addFeedItem('opp', `Started by user: ${o.title}`);
+  showToast("You're on it: " + o.title, 'success');
 }
 
 function dismissOpportunity(id) {
-  state.opportunities = state.opportunities.filter(o => o.id !== id);
+  const o = state.opportunities.find(x => x.id === id);
+  state.opportunities = state.opportunities.filter(x => x.id !== id);
   saveState();
   renderOpportunities();
-  addFeedItem('opp', `Dismissed opportunity #${id}`);
+  addFeedItem('opp', `Dismissed: ${o ? o.title : id}`);
   showToast('Opportunity dismissed', 'info');
 }
 
+// ---------- farms ----------
 function renderFarms() {
   const renderFarm = (f) => `
-    <div class="farm">
+    <div class="farm ${f.status}">
       <div class="farm-header">
-        <span class="farm-name">${f.name}</span>
+        <div>
+          <div class="farm-name">${esc(f.name)}</div>
+          <div class="farm-sub">${esc(f.type)} · yield: ${esc(f.yield || '—')}</div>
+        </div>
         <span class="farm-status ${f.status}">${f.status}</span>
       </div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:8px">${f.desc}</div>
       <div class="farm-stats">
-        <div class="farm-stat"><div class="farm-stat-value">${f.stats.leads||f.stats.scans||f.stats.posts||0}</div><div class="farm-stat-label">Leads/Scans/Posts</div></div>
-        <div class="farm-stat"><div class="farm-stat-value">${f.stats.conversions||f.stats.alerts||f.stats.views||0}</div><div class="farm-stat-label">Conversions/Alerts/Views</div></div>
-        <div class="farm-stat"><div class="farm-stat-value">${f.stats.revenue||f.stats.alpha||f.stats.leads||0}</div><div class="farm-stat-label">Revenue/Alpha/Leads</div></div>
+        <div class="farm-stat"><div class="farm-stat-value">${f.stats.leads ?? f.stats.scans ?? f.stats.posts ?? 0}</div><div class="farm-stat-label">leads/scans/posts</div></div>
+        <div class="farm-stat"><div class="farm-stat-value">${f.stats.conversions ?? f.stats.alerts ?? f.stats.views ?? 0}</div><div class="farm-stat-label">conversions/alerts/views</div></div>
+        <div class="farm-stat"><div class="farm-stat-value">${f.stats.revenue ?? f.stats.alpha ?? f.stats.leads ?? 0}</div><div class="farm-stat-label">revenue/alpha/leads</div></div>
       </div>
-      <div class="farm-next-run">Next run: ${f.nextRun} | Yield: ${f.yield}</div>
-      <div style="display:flex;gap:6px;margin-top:10px">
-        <button class="success" style="font-size:11px;padding:4px 10px" onclick="toggleFarm(${f.id})">${f.status==='running'?'⏸ Pause':'▶ Start'}</button>
-        <button style="font-size:11px;padding:4px 10px" onclick="configureFarm(${f.id})">⚙ Config</button>
+      <div class="farm-log">
+        ${f.log && f.log.length ? f.log.slice(-8).map(l => `<div><span class="ts">${l.time}</span>${esc(l.msg)}</div>`).join('') : '<div>No activity yet. Start the farm to begin logging.</div>'}
+      </div>
+      <div class="farm-foot">
+        <span>Next run: ${f.nextRun || '—'}</span>
+        <div style="display:flex;gap:6px">
+          <button class="success" onclick="toggleFarm(${f.id})">${f.status === 'running' ? '⏸ Pause' : '▶ Start'}</button>
+          <button class="danger" onclick="stopFarm(${f.id})">■ Stop</button>
+        </div>
       </div>
     </div>
   `;
-  
-  const html = state.farms.map(f => renderFarm(f)).join('');
-  if ($('#farmsList')) $('#farmsList').innerHTML = html || '<div style="color:var(--muted)">No farms. Deploy one!</div>';
-  if ($('#farmsListTab')) $('#farmsListTab').innerHTML = html || '<div style="color:var(--muted)">No farms. Deploy one!</div>';
-}
 
-function toggleFarm(id) {
-  const farm = state.farms.find(f => f.id === id);
-  if (farm) {
-    farm.status = farm.status === 'running' ? 'paused' : 'running';
-    saveState();
-    renderFarms();
-    addFeedItem('farm', `${farm.status === 'running' ? 'Started' : 'Paused'}: ${farm.name}`);
-    showToast(`Farm ${farm.status}`, farm.status === 'running' ? 'success' : 'info');
+  const html = state.farms.map(f => renderFarm(f)).join('') || '<div class="feed-empty">No farms.</div>';
+  if ($('#farmsListTab')) $('#farmsListTab').innerHTML = html;
+  if ($('#homeFarms')) {
+    const running = state.farms.filter(f => f.status === 'running');
+    $('#homeFarms').innerHTML = (running.length ? running.map(f => renderFarm(f)).join('') : '<div class="feed-empty">No farms running right now. Start one on the Farms tab.</div>');
   }
 }
 
-function configureFarm(id) {
-  const farm = state.farms.find(f => f.id === id);
-  if (!farm) return;
-  openModal(
-    'Configure Farm',
-    `<div class="form-group"><label>Farm Name</label><input id="farmName" value="${farm.name}"></div>
-     <div class="form-group"><label>Yield</label><input id="farmYield" value="${farm.yield}"></div>
-     <div class="form-group"><label>Next Run</label><input id="farmNext" value="${farm.nextRun}"></div>`,
-    () => {
-      if ($('#farmName').value.trim()) farm.name = $('#farmName').value.trim();
-      if ($('#farmYield').value.trim()) farm.yield = $('#farmYield').value.trim();
-      if ($('#farmNext').value.trim()) farm.nextRun = $('#farmNext').value.trim();
-      saveState();
-      renderFarms();
-      addFeedItem('farm', `Farm configured: ${farm.name}`);
-      showToast('Farm updated', 'success');
-    }
-  );
+function logFarm(id, msg) {
+  const f = state.farms.find(x => x.id === id);
+  if (!f) return;
+  f.log = f.log || [];
+  f.log.unshift({ time: new Date().toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit', second:'2-digit'}), msg });
+  if (f.log.length > 30) f.log.pop();
 }
 
+function toggleFarm(id) {
+  const f = state.farms.find(x => x.id === id);
+  if (!f) return;
+  if (f.status === 'running') {
+    f.status = 'paused';
+    logFarm(id, 'Paused by user');
+    addFeedItem('farm', `Paused: ${f.name}`);
+    showToast(`Paused: ${f.name}`, 'info');
+  } else {
+    f.status = 'running';
+    logFarm(id, 'Started by user — beginning first cycle');
+    if (f.type === 'monitor') { f.stats.scans = (f.stats.scans || 0) + 1; logFarm(id, 'Scan complete: no new signals'); }
+    else if (f.type === 'outreach') { f.stats.leads = (f.stats.leads || 0) + 1; logFarm(id, 'Lead sourced and queued for outreach'); }
+    else { f.stats.posts = (f.stats.posts || 0) + 1; logFarm(id, 'Draft generated for review'); }
+    addFeedItem('farm', `Started: ${f.name}`);
+    showToast(`Started: ${f.name} — first cycle logged`, 'success');
+  }
+  saveState();
+  renderFarms();
+}
+
+function stopFarm(id) {
+  const f = state.farms.find(x => x.id === id);
+  if (!f) return;
+  f.status = 'stopped';
+  logFarm(id, 'Stopped by user');
+  addFeedItem('farm', `Stopped: ${f.name}`);
+  showToast(`Stopped: ${f.name}`, 'info');
+  saveState();
+  renderFarms();
+}
+
+// ---------- models ----------
 function renderModels() {
   const grid = $('#modelsGrid');
   if (!grid) return;
   grid.innerHTML = state.models.map(m => `
-    <div class="model-card ${m.free?'free':'paid'} ${state.selectedModel === m.name ? 'selected' : ''}" onclick="selectModel('${m.name.replace(/'/g,"\\'")}')">
-      <div class="name">${m.name}</div>
-      <div class="provider">${m.provider}${m.limit?' • '+m.limit:''}</div>
-      <div class="tags">
-        ${m.tags.map(t=>`<span class="tag ${t}">${t}</span>`).join('')}
-      </div>
-      <div style="font-size:11px;color:var(--muted)">Ctx: ${m.ctx}</div>
-      ${state.selectedModel === m.name ? '<div style="margin-top:6px;font-size:11px;color:var(--grass-light)">✓ Selected</div>' : ''}
+    <div class="model-card ${m.free ? 'free' : 'paid'} ${state.selectedModel === m.name ? 'selected' : ''}" onclick="selectModel('${esc(m.name).replace(/'/g, "\\'")}')">
+      <div class="name">${esc(m.name)}</div>
+      <div class="provider">${esc(m.provider)}${m.limit ? ' · ' + esc(m.limit) : ''}</div>
+      <div class="tags">${(m.tags || []).map(t => `<span class="tag ${esc(t)}">${esc(t)}</span>`).join('')}</div>
+      <div style="font-size:10.5px;color:var(--muted)">Ctx: ${esc(m.ctx || '—')}</div>
+      ${state.selectedModel === m.name ? '<div style="margin-top:6px;font-size:10.5px;color:var(--grass-light)">✓ Selected</div>' : ''}
     </div>
   `).join('');
+  const lbl = $('#selectedLabel');
+  if (lbl) lbl.textContent = state.selectedModel ? `Selected: ${state.selectedModel}` : 'Nothing selected yet';
 }
 
 function selectModel(name) {
@@ -1263,17 +1573,31 @@ function selectModel(name) {
   showToast('Selected: ' + name, 'success');
 }
 
+function useSelectedModel() {
+  if (!state.selectedModel) {
+    showToast('Select a model first — click one in the grid.', 'error');
+    return;
+  }
+  const prompt = `Use this model for the next task:\n\nModel: ${state.selectedModel}\nProvider: ${(state.models.find(m => m.name === state.selectedModel) || {}).provider || '—'}\n\nRouter order:\n${state.router.map(r => `${r.step}. ${r.name} (${r.provider})`).join('\n')}\n\nTask: <describe what you want done>`;
+  navigator.clipboard.writeText(prompt).then(() => {
+    addFeedItem('alert', `Copied prompt for ${state.selectedModel}`);
+    showToast(`Prompt copied for ${state.selectedModel} — paste into Hermes`, 'success');
+  }).catch(() => {
+    showToast('Copy failed. Select a model and try again.', 'error');
+  });
+}
+
 function renderRouter() {
   const grid = $('#routerGrid');
   if (!grid) return;
-  grid.innerHTML = state.router.map((r,i) => `
-    <div class="model-card" style="border-left-color:var(--purple-ui)">
+  grid.innerHTML = state.router.map(r => `
+    <div class="model-card" style="border-left-color:var(--lapis)">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-        <span style="background:var(--purple-ui);color:#fff;padding:2px 8px;border-radius:4px;font-weight:700;font-size:12px">#${r.step}</span>
-        <span class="name">${r.name}</span>
+        <span style="background:var(--lapis-dark);color:#fff;padding:2px 8px;border-radius:4px;font-weight:700;font-size:11px">#${r.step}</span>
+        <span class="name">${esc(r.name)}</span>
       </div>
-      <div class="provider">${r.provider}</div>
-      <div style="font-size:11px;color:var(--muted);margin-top:6px">${r.note}</div>
+      <div class="provider">${esc(r.provider)}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:5px">${esc(r.note)}</div>
     </div>
   `).join('');
 }
@@ -1281,154 +1605,200 @@ function renderRouter() {
 function renderTools() {
   const grid = $('#toolsGrid');
   if (!grid) return;
-  const statusColors = {working:'var(--success)',off:'var(--danger)',manual:'var(--warning)',paused:'var(--warning)'};
+  const colors = { working: 'var(--success)', off: 'var(--danger)', manual: 'var(--warning)', paused: 'var(--warning)' };
   grid.innerHTML = state.tools.map(t => `
-    <div class="model-card" style="border-left-color:${statusColors[t.status]||'var(--border)'}">
-      <div class="name">${t.name}</div>
-      <div class="provider">${t.type}</div>
+    <div class="model-card" style="border-left-color:${colors[t.status] || 'var(--border)'}">
+      <div class="name">${esc(t.name)}</div>
+      <div class="provider">${esc(t.type)}</div>
       <div style="display:flex;align-items:center;gap:6px;margin-top:6px">
-        <span class="tag" style="background:${statusColors[t.status]||'var(--border)'}22;border-color:${statusColors[t.status]||'var(--border)'};color:${statusColors[t.status]||'var(--muted)'}">${t.status}</span>
+        <span class="tag" style="background:${colors[t.status] || 'var(--border)'}22;border-color:${colors[t.status] || 'var(--border)'};color:${colors[t.status] || 'var(--muted)'}">${esc(t.status)}</span>
       </div>
-      <div style="font-size:11px;color:var(--muted);margin-top:6px">${t.note}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">${esc(t.note)}</div>
     </div>
   `).join('');
 }
 
 function renderCreds() {
-  const list = $('#credsList');
-  const listMore = $('#credsListMore');
-  if (!list) return;
   const html = state.creds.map(c => `
     <div class="cred-item">
-      <span class="cred-name">${c.name}</span>
-      <span class="cred-status ${c.status}">${c.status==='ok'?'✓ Configured':'✗ Missing'}</span>
+      <span class="cred-name">${esc(c.name)}</span>
+      <span class="cred-status ${c.status}">${c.status === 'ok' ? '✓ Configured' : '✗ Missing'}</span>
     </div>
   `).join('');
-  list.innerHTML = html;
-  if (listMore) listMore.innerHTML = html;
+  if ($('#credsList')) $('#credsList').innerHTML = html;
+  if ($('#credsListMore')) $('#credsListMore').innerHTML = html;
 }
 
 function renderProjects() {
-  const grid = $('#projectsGrid');
-  const gridMore = $('#projectsGridMore');
-  if (!grid) return;
   const html = state.projects.map(p => `
     <div class="model-card">
-      <div class="name">${p.name}</div>
-      <div class="provider">${p.path}</div>
-      <div style="font-size:11px;color:var(--muted);margin-top:4px">${p.desc}</div>
-      <div style="font-size:11px;color:var(--grass-light);margin-top:4px">${p.status}</div>
+      <div class="name">${esc(p.name)}</div>
+      <div class="provider">${esc(p.path)}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">${esc(p.desc)}</div>
+      <div style="font-size:11px;color:var(--grass-light);margin-top:4px">${esc(p.status)}</div>
     </div>
   `).join('');
-  grid.innerHTML = html;
-  if (gridMore) gridMore.innerHTML = html;
+  if ($('#projectsGrid')) $('#projectsGrid').innerHTML = html;
+  if ($('#projectsGridMore')) $('#projectsGridMore').innerHTML = html;
 }
 
 function renderSkills() {
-  const grid = $('#skillsGrid');
-  const gridMore = $('#skillsGridMore');
-  if (!grid) return;
   const html = state.skills.map(s => `
-    <div class="model-card" style="text-align:center;padding:16px 12px">
-      <div class="name">${s}</div>
+    <div class="model-card" style="text-align:center;padding:14px 10px">
+      <div class="name">${esc(s)}</div>
       <div class="provider">Hermes skill</div>
-      <button class="primary" style="margin-top:8px;font-size:11px;padding:6px 12px" onclick="viewSkill('${s.replace(/'/g,"\\'")}')">View</button>
+      <button class="primary" style="margin-top:7px;font-size:10.5px;padding:5px 10px" onclick="viewSkill('${esc(s).replace(/'/g, "\\'")}')">View</button>
     </div>
   `).join('');
-  grid.innerHTML = html;
-  if (gridMore) gridMore.innerHTML = html;
+  if ($('#skillsGrid')) $('#skillsGrid').innerHTML = html;
+  if ($('#skillsGridMore')) $('#skillsGridMore').innerHTML = html;
 }
 
 function viewSkill(skill) {
   addFeedItem('alert', `Viewing skill: ${skill}`);
   showToast('Skill: ' + skill, 'info');
-  if (window.hermes && window.hermes.send) {
-    window.hermes.send(`Load and review the Hermes skill: ${skill}`);
-  } else {
-    navigator.clipboard.writeText(`Load and review the Hermes skill: ${skill}`);
-    showToast('Prompt copied. Paste in Hermes.', 'info');
-  }
+  if (window.hermes && window.hermes.send) window.hermes.send(`Load and review the Hermes skill: ${skill}`);
+  else navigator.clipboard.writeText(`Load and review the Hermes skill: ${skill}`) && showToast('Prompt copied. Paste in Hermes.', 'info');
 }
 
 function renderDailyIntel() {
   const content = state.dailyIntel?.content;
   const updated = state.dailyIntel?.lastUpdated;
   const html = content ? content.replace(/\n/g, '<br>') : '<span style="color:var(--muted)">No intelligence report yet. Run the Daily Research Scan to generate one.</span>';
-  if ($('#dailyIntelContent')) $('#dailyIntelContent').innerHTML = html;
   if ($('#dailyIntelContentMore')) $('#dailyIntelContentMore').innerHTML = html;
-  if ($('#intelUpdated')) $('#intelUpdated').textContent = updated ? new Date(updated).toLocaleString() : 'Never';
   if ($('#intelUpdatedMore')) $('#intelUpdatedMore').textContent = updated ? new Date(updated).toLocaleString() : 'Never';
 }
 
+// ---------- add forms ----------
+$('#addQuestBtn')?.addEventListener('click', () => {
+  const title = $('#newQuestTitle').value.trim();
+  const type = $('#newQuestType').value;
+  const target = parseInt($('#newQuestTarget').value) || 1;
+  const progress = parseInt($('#newQuestProgress').value) || 0;
+  if (!title) { showToast('Enter a title.', 'error'); return; }
+  const q = {
+    id: Date.now(),
+    title, kind: type,
+    progress: Math.min(progress, target),
+    target,
+    deadline: 'ongoing',
+    unit: type === 'ongoing' ? 'done' : 'units',
+    steps: [],
+  };
+  if (type === 'main') state.quests.main.push(q);
+  else state.quests.ongoing.push(q);
+  saveState();
+  renderQuests();
+  addFeedItem('quest', `Quest added: ${title}`);
+  showToast('Quest added. Open Details to add steps.', 'success');
+  $('#newQuestTitle').value = '';
+});
+
+$('#addOppBtn')?.addEventListener('click', () => {
+  const title = $('#newOppTitle').value.trim();
+  const type = $('#newOppType').value;
+  const time = $('#newOppTime').value.trim() || '—';
+  const value = parseInt($('#newOppValue').value) || 0;
+  const priority = $('#newOppPriority').value;
+  const expiry = $('#newOppExpiry').value;
+  if (!title) { showToast('Enter a title.', 'error'); return; }
+  if (type === 'expiring' && !expiry) { showToast('Pick an expiry for a time-limited opportunity.', 'error'); return; }
+  const o = {
+    id: Date.now(),
+    title, type, time, outcome: value, priority,
+    need: '—',
+    desc: '',
+    expiresAt: type === 'expiring' ? new Date(expiry).toISOString() : null,
+  };
+  state.opportunities.push(o);
+  saveState();
+  renderOpportunities();
+  addFeedItem('opp', `Opportunity added: ${title}`);
+  showToast('Opportunity added.', 'success');
+  $('#newOppTitle').value = '';
+});
+
+// ---------- refresh models ----------
 $('#refreshModelsBtn').addEventListener('click', async () => {
-  showToast('Fetching live model data...','info');
+  showToast('Fetching live model data...', 'info');
   addFeedItem('alert', 'Refreshing models...');
   try {
     const res = await fetch('https://openrouter.ai/api/v1/models');
-    if (res.ok) {
-      const data = await res.json();
-      const freeModels = data.data.filter(m => 
-        m.pricing && m.pricing.prompt === '0' && m.pricing.completion === '0'
-      ).slice(0, 20).map(m => ({
-        name: m.name,
-        provider: 'OpenRouter',
-        ctx: Math.round(m.context_length/1000)+'K',
-        tags: ['free', m.context_length>100000?'longctx':'', m.architecture?.modality==='vision'?'vision':''].filter(Boolean),
-        free: true
-      }));
-      if (freeModels.length) {
-        state.models = [...DEFAULT_MODELS.filter(m=>m.provider!=='OpenRouter'), ...freeModels];
-        saveState();
-        renderModels();
-        showToast(`Updated: ${freeModels.length} free models from OpenRouter`,'success');
-        addFeedItem('alert', `Updated models: ${freeModels.length} new free models`);
-      } else {
-        showToast('No free models found in response','error');
-      }
+    if (!res.ok) throw new Error('API error: ' + res.status);
+    const data = await res.json();
+    const free = (data.data || []).filter(m =>
+      m.pricing && m.pricing.prompt === '0' && m.pricing.completion === '0'
+    ).slice(0, 20).map(m => ({
+      name: m.name,
+      provider: 'OpenRouter',
+      ctx: Math.round((m.context_length || 0) / 1000) + 'K',
+      tags: ['free', (m.context_length || 0) > 100000 ? 'longctx' : '', m.architecture?.modality === 'vision' ? 'vision' : ''].filter(Boolean),
+      free: true,
+    }));
+    if (free.length) {
+      state.models = [...DEFAULT_MODELS.filter(m => m.provider !== 'OpenRouter'), ...free];
+      saveState();
+      renderModels();
+      showToast(`Updated: ${free.length} free models from OpenRouter`, 'success');
+      addFeedItem('alert', `Updated models: ${free.length} new free models`);
     } else {
-      throw new Error('API error: '+res.status);
+      showToast('No free models in response', 'error');
     }
-  } catch(e) {
-    showToast('Fetch failed: '+e.message,'error');
+  } catch (e) {
+    showToast('Fetch failed: ' + e.message, 'error');
     addFeedItem('alert', 'Model refresh failed: ' + e.message);
   }
 });
 
+$('#useSelectedBtn').addEventListener('click', useSelectedModel);
+
 $('#saveBtn').addEventListener('click', async () => {
   await saveState();
-  showToast('Saved (cloud + local)','success');
-  addFeedItem('alert', 'Manual save');
+  showToast('Saved (cloud + local)', 'success');
 });
 
 $('#syncBtn').addEventListener('click', () => {
   state.sync.lastSync = new Date().toISOString();
   saveState();
-  renderSync();
-  showToast('Synced','success');
-  addFeedItem('alert', 'Manual sync');
+  renderToday();
+  showToast('Synced', 'success');
+  addFeedItem('sync', 'Manual sync');
 });
 
+// ---------- tabs / dropdowns ----------
+$$('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.tab-btn').forEach(b => b.classList.remove('active'));
+    $$('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    $('#tab-' + btn.dataset.tab).classList.add('active');
+    updateCounts();
+  });
+});
+
+$$('.dropdown-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.closest('.dropdown-section').classList.toggle('active');
+    btn.classList.add('hover-feedback');
+    setTimeout(() => btn.classList.remove('hover-feedback'), 300);
+  });
+});
+
+// global delegated handler for data-hermes-send
 document.addEventListener('click', e => {
   const btn = e.target.closest('[data-hermes-send]');
-  if (btn) {
-    const prompt = btn.getAttribute('data-hermes-send');
-    if (window.hermes && window.hermes.send) {
-      window.hermes.send(prompt);
-    } else if (window.parent && window.parent.hermes && window.parent.hermes.send) {
-      window.parent.hermes.send(prompt);
-    } else {
-      navigator.clipboard.writeText(prompt);
-      showToast('Prompt copied to clipboard. Paste in Hermes chat.','info');
-      addFeedItem('alert', 'Prompt copied to clipboard');
-    }
-  }
+  if (!btn) return;
+  const prompt = btn.getAttribute('data-hermes-send');
+  if (window.hermes && window.hermes.send) window.hermes.send(prompt);
+  else if (window.parent?.hermes?.send) window.parent.hermes.send(prompt);
+  else navigator.clipboard.writeText(prompt) && showToast('Prompt copied. Paste in Hermes chat.', 'info');
 });
 
-loadState().catch(e => console.error("Load failed:", e));
+// tick: refresh countdowns every 30s
+setInterval(() => { renderOpportunities(); renderToday(); }, 30000);
 
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
+// ---------- boot ----------
+loadState().catch(e => console.error('Load failed:', e));
 </script>
 </body>
 </html>
