@@ -391,6 +391,14 @@ header h1 {
       <h3>Backlog / Ahead Items</h3>
       <div id="syncItems"></div>
     </div>
+    
+    <div class="card">
+      <h3>Daily Intelligence Report</h3>
+      <div id="dailyIntelContent" style="font-size:12px;line-height:1.6;max-height:400px;overflow-y:auto"></div>
+      <div style="margin-top:8px;font-size:11px;color:var(--muted)">
+        Last updated: <span id="intelUpdated">Never</span>
+      </div>
+    </div>
     <div class="card">
       <h3>Quick Actions</h3>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -616,6 +624,19 @@ async function apiFetch(path, options = {}) {
   return fetch(SUPABASE_URL + '/rest/v1/' + path, { ...options, headers });
 }
 
+async 
+// ============ DAILY INTEL ============
+function renderDailyIntel() {
+  const content = state.dailyIntel?.content;
+  const updated = state.dailyIntel?.lastUpdated;
+  if (content) {
+    $('#dailyIntelContent').innerHTML = content.replace(/\n/g, '<br>');
+    if (updated) $('#intelUpdated').textContent = new Date(updated).toLocaleString();
+  } else {
+    $('#dailyIntelContent').innerHTML = '<span style="color:var(--muted)">No intelligence report yet. Run the Daily Research Scan to generate one.</span>';
+  }
+}
+
 async function loadState() {
   let loaded = false;
   try {
@@ -651,6 +672,7 @@ async function loadState() {
   }
   if (!loaded) resetToDefaults();
   renderAll();
+  renderDailyIntel();
 }
 
 async function saveState() {
@@ -1010,7 +1032,7 @@ document.addEventListener('click', e => {
 });
 
 // ============ INIT ============
-loadState();
+loadState().catch(e => console.error("Load failed:", e));
 
 // Service Worker for offline
 if ('serviceWorker' in navigator) {
