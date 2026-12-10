@@ -1239,12 +1239,19 @@ main { flex: 1; padding: 16px; max-width: 1500px; margin: 0 auto; width: 100%; }
         <button class="dropdown-toggle">📱 PHONE / LOCAL ACCESS <span class="dropdown-arrow">▶</span></button>
         <div class="dropdown-content">
           <div style="font-size:13px;line-height:1.7">
-            <p><b>To use the dashboard + chat on your phone:</b></p>
-            <p>• Keep this Mac awake and on the same Wi-Fi.<br>
-            • Run <code>./start_all.sh</code> on the Mac (starts Ollama + chat proxy).<br>
-            • On the phone, open: <b>http://192.168.1.38:8931/dashboard.html</b><br>
-            • Dashboard data is saved to the cloud (Supabase) so it stays in sync — but the <b>chat</b> needs the Mac on because the model runs there.</p>
-            <p><b>Do you need the laptop running for the dashboard?</b> No — the dashboard itself is hosted on GitHub Pages and works anywhere. Only the local <b>chat</b> needs your Mac.</p>
+            <p><b>Two ways to open the dashboard:</b></p>
+            <p>• <b>Anywhere (phone or laptop, no Mac needed):</b><br>
+              https://fundedecomx.github.io/dizzac-dashboard/<br>
+              Cloud version - quests, opportunities, farms, widgets sync.<br>
+              <b>Chat does NOT work here</b> - your browser cannot reach your Mac's private network from the internet.</p>
+            <p>• <b>With chat (same Wi-Fi as the Mac):</b><br>
+              http://192.168.1.38:8931/dashboard.html<br>
+              Dashboard running on your Mac. Chat works because it can reach the local model proxy.<br>
+              Keep the Mac awake and on the same Wi-Fi.</p>
+            <p><b>If chat says "not reachable":</b> on the Mac run in Terminal<br>
+              <code>./start_all.sh</code><br>
+              then reload the page. If still failing, click <b>🔧 Chat diagnostic</b> in the Chat tab.</p>
+            <p><b>Do I need the laptop running for the dashboard?</b> No - GitHub Pages works anywhere. Only <b>chat</b> needs the Mac (the model runs there).</p>
           </div>
         </div>
       </div>
