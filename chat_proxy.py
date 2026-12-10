@@ -82,4 +82,5 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     print(f"chat proxy on http://127.0.0.1:{PROXY_PORT} -> {OLLAMA}")
-    ThreadingHTTPServer(("127.0.0.1", PROXY_PORT), Handler).serve_forever()
+    # Bind 0.0.0.0 so phones on the same Wi-Fi can reach it (127.0.0.1 = laptop only)
+    ThreadingHTTPServer(("0.0.0.0", PROXY_PORT), Handler).serve_forever()

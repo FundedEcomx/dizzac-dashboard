@@ -1078,6 +1078,12 @@ main { flex: 1; padding: 18px; max-width: 1400px; margin: 0 auto; width: 100%; }
 
 <script>
 const STORAGE_KEY = 'dizzac-dashboard-v4';
+// Set this to your laptop's local IP so your phone can reach the chat proxy.
+// Find it with: ipconfig getifaddr en0  (example below is a placeholder)
+const CHAT_PROXY_HOST = 'http://192.168.1.38:11435';
+const IS_LOCAL = ['127.0.0.1', 'localhost', ''].includes(location.hostname) || location.hostname.startsWith('192.168.') || location.hostname.startsWith('10.') || location.hostname.startsWith('172.216.');
+// Use the local address when we're on the laptop, the LAN address when we're on a phone/other device
+const CHAT_PROXY = (location.hostname === '127.0.0.1' || location.hostname === 'localhost') ? 'http://127.0.0.1:11435' : CHAT_PROXY_HOST;
 let state = {
   models: [], router: [], tools: [], creds: [], projects: [], skills: [],
   quests: { main: [], ongoing: [] },
@@ -2230,7 +2236,7 @@ async function chatSend() {
   bubble.textContent = '';
 
   try {
-    const res = await fetch('http://127.0.0.1:11435/v1/chat/completions', {
+    const res = await fetch(CHAT_PROXY + '/v1/chat/completions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ model, messages: history, stream: false, max_tokens: 600 })
@@ -2413,7 +2419,7 @@ async function checkModelStatus() {
   const el = $('#chatModelStatus');
   if (!el) return;
   try {
-    const res = await fetch('http://127.0.0.1:11435/v1/models', { signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined });
+    const res = await fetch(CHAT_PROXY + '/v1/models', { signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     const models = (data.data || []).map(m => m.id);
