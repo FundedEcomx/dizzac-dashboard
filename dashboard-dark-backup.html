@@ -231,6 +231,37 @@ main { flex: 1; padding: 20px; overflow-y: auto; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .farm-stats { grid-template-columns: 1fr; }
 }
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(88,166,255,0.2), inset 0 0 5px rgba(88,166,255,0.1); border-color: rgba(88,166,255,0.3); }
+  50% { box-shadow: 0 0 25px rgba(88,166,255,0.6), inset 0 0 12px rgba(88,166,255,0.4); border-color: rgba(88,166,255,0.9); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.card {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+.card:nth-child(even) {
+  animation-delay: 3s;
+}
+header h1 {
+  background: linear-gradient(270deg, #ffd700, #ff8c00, #58a6ff, #a371f7);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 8s ease infinite;
+}
+.opportunity.urgent {
+  animation: pulseGlow 2s infinite;
+}
+
 </style>
 </head>
 <body>
@@ -360,6 +391,14 @@ main { flex: 1; padding: 20px; overflow-y: auto; }
       <h3>Backlog / Ahead Items</h3>
       <div id="syncItems"></div>
     </div>
+    
+    <div class="card">
+      <h3>Daily Intelligence Report</h3>
+      <div id="dailyIntelContent" style="font-size:12px;line-height:1.6;max-height:400px;overflow-y:auto"></div>
+      <div style="margin-top:8px;font-size:11px;color:var(--muted)">
+        Last updated: <span id="intelUpdated">Never</span>
+      </div>
+    </div>
     <div class="card">
       <h3>Quick Actions</h3>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -463,34 +502,77 @@ const DEFAULT_PROJECTS = [
 ];
 
 const DEFAULT_SKILLS = [
-  "hermes-agent", "claude-code", "codex", "opencode", "computer-use",
-  "local-model-routing", "github", "systematic-debugging", "test-driven-development",
-  "spike", "simplify-code", "requesting-code-review", "node-inspect-debugger",
-  "python-debugpy", "codebase-inspection", "inspecting-hermes-desktop-dom",
-  "hermes-agent-skill-authoring", "dogfood", "blocked-page-recovery"
-];
-
-const DEFAULT_QUESTS = {
-  main: [
-    {id:1,title:"PT Course Unit 1 (9 modules)",progress:33,target:9,deadline:"2027-01-31",type:"main",unit:"modules"},
-    {id:2,title:"£5k/mo from AI systems",progress:40,target:5000,deadline:"2027-03-31",type:"main",unit:"£"},
-    {id:3,title:"FounderOS Voice → Telegram wiring",progress:0,target:1,deadline:"2026-12-15",type:"main",unit:"done"},
-    {id:4,title:"Bristol trades outreach (20 leads)",progress:0,target:20,deadline:"2026-12-20",type:"main",unit:"leads"},
-  ],
-  side: [
-    {id:5,title:"Hermes daily research cron",progress:0,target:1,deadline:"2026-12-10",type:"side",unit:"done"},
-    {id:6,title:"Dashboard Minecraft-style v1",progress:100,target:1,deadline:"2026-12-09",type:"side",unit:"done"},
-    {id:7,title:"Crypto monitor 30min 24/7",progress:0,target:1,deadline:"ongoing",type:"side",unit:"running"},
-    {id:8,title:"Asia 6mo / Europe 6mo planning",progress:5,target:100,deadline:"2027-06-01",type:"side",unit:"%"},
-  ]
-};
-
-const DEFAULT_OPPORTUNITIES = [
-  {id:1,title:"FounderOS voice wiring",time:"12 min",need:"Wire modules/voice.py to PTB handlers",outcome:1500,priority:"high",desc:"Single highest-value hour - differentiator vs £39/mo competitors"},
-  {id:2,title:"Bristol trades cold outreach",time:"2 hr",need:"20 Ltd/LLP leads + 3-msg sequence",outcome:3000,priority:"high",desc:"£100-150/mo each, 62% missed-call rate"},
-  {id:3,title:"Daily research cron setup",time:"30 min",need:"Hermes cron job for free LLM APIs",outcome:0,priority:"medium",desc:"Keeps model roster fresh automatically"},
-  {id:4,title:"Seedance API access",time:"45 min",need:"Apply + test video generation API",outcome:500,priority:"medium",desc:"ByteDance video model, potential content farm"},
-  {id:5,title:"BytePlus ModelArk",time:"45 min",need:"Explore free tier + integrate",outcome:500,priority:"low",desc:"ByteDance model hosting platform"},
+  "hermes-agent",
+  "claude-code",
+  "codex",
+  "opencode",
+  "computer-use",
+  "local-model-routing",
+  "github",
+  "systematic-debugging",
+  "test-driven-development",
+  "spike",
+  "simplify-code",
+  "requesting-code-review",
+  "node-inspect-debugger",
+  "python-debugpy",
+  "codebase-inspection",
+  "inspecting-hermes-desktop-dom",
+  "hermes-agent-skill-authoring",
+  "dogfood",
+  "blocked-page-recovery",
+  "claude-design",
+  "baoyu-infographic",
+  "p5js",
+  "humanizer",
+  "single-file-html-apps",
+  "architecture-diagram",
+  "ascii-video",
+  "design-md",
+  "manim-video",
+  "popular-web-designs",
+  "songwriting-and-ai-music",
+  "excalidraw",
+  "arxiv",
+  "competitor-news-monitor",
+  "grounded-citations",
+  "llm-wiki",
+  "product-price-monitor",
+  "weekly-review-planning",
+  "document-to-action-items",
+  "meeting-action-items",
+  "xlsx",
+  "pdf",
+  "powerpoint",
+  "notion",
+  "obsidian",
+  "airtable",
+  "box",
+  "google-workspace",
+  "maps",
+  "teams-meeting-pipeline",
+  "youtube-content",
+  "gif-search",
+  "songsee",
+  "xurl",
+  "himalaya",
+  "email-inbox-triage",
+  "project-agent",
+  "llm-council",
+  "autonomous-ai-agents",
+  "creative",
+  "devops",
+  "mlops",
+  "data-science",
+  "smart-home",
+  "blockchain",
+  "finance",
+  "security",
+  "mcp",
+  "migration",
+  "health",
+  "gaming",
+  "yuanbao"
 ];
 
 const DEFAULT_FARMS = [
@@ -525,34 +607,101 @@ function openModal(title, body, onConfirm) {
   $('#modalCancel').onclick = cleanup;
 }
 
-// ============ STORAGE ============
-function loadState() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      state = { ...state, ...parsed };
-      // Merge arrays properly
-      ['models','router','tools','creds','projects','skills','quests','opportunities','farms','sync'].forEach(k => {
-        if (parsed[k]) state[k] = parsed[k];
-      });
-    } else {
-      resetToDefaults();
-    }
-  } catch(e) {
-    console.error('Load failed:',e);
-    resetToDefaults();
-  }
-  renderAll();
+// ============ STORAGE (Supabase-backed) ============
+// Project: dizzac-life (separate from FounderOS). One row, id='main', jsonb payload.
+const SUPABASE_URL = 'https://zyvunguuskhygeopuaog.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dnVuZ3V1c2toeWdlb3B1YW9nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NTcwODUsImV4cCI6MjExMjQzMzA4NX0.pyR_tLOSvV5KssGjSxSixjOXv3B7zcZWRcto3HOWIck';
+const SAVE_DEBOUNCE_MS = 400;
+let saveTimer = null;
+
+async function apiFetch(path, options = {}) {
+  const headers = {
+    'apikey': SUPABASE_ANON_KEY,
+    'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+    'Accept': 'application/json',
+    ...(options.headers || {})
+  };
+  return fetch(SUPABASE_URL + '/rest/v1/' + path, { ...options, headers });
 }
 
-function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    showToast('Saved to localStorage','success');
-  } catch(e) {
-    showToast('Save failed: '+e.message,'error');
+async 
+// ============ DAILY INTEL ============
+function renderDailyIntel() {
+  const content = state.dailyIntel?.content;
+  const updated = state.dailyIntel?.lastUpdated;
+  if (content) {
+    $('#dailyIntelContent').innerHTML = content.replace(/\n/g, '<br>');
+    if (updated) $('#intelUpdated').textContent = new Date(updated).toLocaleString();
+  } else {
+    $('#dailyIntelContent').innerHTML = '<span style="color:var(--muted)">No intelligence report yet. Run the Daily Research Scan to generate one.</span>';
   }
+}
+
+async function loadState() {
+  let loaded = false;
+  try {
+    const res = await apiFetch('dashboard_state?select=data&id=eq.main');
+    if (res.ok) {
+      const rows = await res.json();
+      if (rows && rows.length && rows[0].data) {
+        const remote = rows[0].data;
+        // Merge over defaults so any key added later still renders
+        state = { ...state, ...remote };
+        ['models','router','tools','creds','projects','skills','quests','opportunities','farms','sync'].forEach(k => {
+          if (remote[k] !== undefined) state[k] = remote[k];
+        });
+        loaded = true;
+      }
+    }
+  } catch(e) {
+    console.warn('Remote load failed, falling back to local/defaults:', e);
+  }
+  if (!loaded) {
+    // Offline or empty: use last local cache if present, else defaults
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state = { ...state, ...parsed };
+        ['models','router','tools','creds','projects','skills','quests','opportunities','farms','sync'].forEach(k => {
+          if (parsed[k]) state[k] = parsed[k];
+        });
+        loaded = true;
+      }
+    } catch(e) {}
+  }
+  if (!loaded) resetToDefaults();
+  renderAll();
+  renderDailyIntel();
+}
+
+async function saveState() {
+  // Always mirror to localStorage as an offline cache
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/dashboard_state?id=eq.main', {
+        method: 'PUT',
+        headers: {
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Prefer': 'return=representation'
+        },
+        body: JSON.stringify({ id: 'main', data: state, updated_at: new Date().toISOString() })
+      });
+      if (res.ok) {
+        showToast('Saved to cloud', 'success');
+      } else {
+        showToast('Cloud save failed: ' + res.status + ' — saved locally', 'error');
+      }
+    } catch(e) {
+      showToast('Offline — saved locally only', 'info');
+    }
+  }, SAVE_DEBOUNCE_MS);
 }
 
 function resetToDefaults() {
@@ -854,7 +1003,10 @@ $('#refreshModelsBtn').addEventListener('click', async () => {
   }
 });
 
-$('#saveBtn').addEventListener('click', saveState);
+$('#saveBtn').addEventListener('click', async () => {
+  await saveState();
+  showToast('Saved (cloud + local)','success');
+});
 $('#syncBtn').addEventListener('click', () => {
   state.sync.lastSync = new Date().toISOString();
   saveState();
@@ -880,7 +1032,7 @@ document.addEventListener('click', e => {
 });
 
 // ============ INIT ============
-loadState();
+loadState().catch(e => console.error("Load failed:", e));
 
 // Service Worker for offline
 if ('serviceWorker' in navigator) {
