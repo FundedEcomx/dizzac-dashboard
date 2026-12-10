@@ -1,0 +1,16 @@
+[
+  {
+    "id": "d015d36d-6829-417a-85c3-2b7825cdc57b",
+    "campaign_id": "2017ffa8-0677-4b3a-b0dd-61a1fecf5192",
+    "telegram_id": "996815240",
+    "business_id": "8168e0d5-2858-4836-a214-007737191243",
+    "email_num": 1,
+    "recipients": [
+      "ledjames@proton.me",
+      "bikelifepix@gmail.com"
+    ],
+    "scheduled_for": "2026-05-31T19:01:47.447082+00:00",
+    "status": "sent",
+    "created_at": "2026-05-31T18:02:13.310755+00:00"
+  }
+]

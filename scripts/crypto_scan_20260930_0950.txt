@@ -1,0 +1,51 @@
+Crypto scan — Wed 30 Sep 2026, 09:50 UTC
+
+1. 🔍 **ZEC privacy narrative surging to record highs**
+   What: Zcash hit $1,659 ATH, up 207% YTD — privacy coin thesis with institutional validation
+   Coin: ZEC
+   Why it's running: Two catalysts colliding — (1) Grayscale converted its Zcash Trust to a spot ETF (ZCSH) on NYSE Arca, the first regulated ETF wrapper for a privacy coin; (2) Multicoin Capital disclosed a "significant" ZEC position calling it "insurance against Bitcoin." The SEC closed its 2-year Zcash Foundation investigation Jan 2026 with no enforcement. Shielded supply hit record 30% of circulating ZEC, locking coins out of supply. California wealth-seizure proposals + EU DAC8 tax surveillance + Dubai banning privacy coins = the privacy narrative has real teeth. ZEC is the compliant privacy play vs Monero (XMR delisted from US exchanges). A $62M short squeeze amplified the move. Volume: $1.4B+ daily.
+   Source: coinmarketcap.com; fortune.com; memeburn.com; panews.io; coingecko.com
+
+2. 📊 **STONK parabolic pump — but no catalyst, just meme frenzy**
+   What: STONK up 40.8% in 24h, 822% in 7 days, $159M market cap — Solana meme token (stonkfun.xyz)
+   Coin: STONK
+   Why it's running: No narrative. No news. No celebrity mention. No tech rebrand. This is pure degen liquidity chasing a ticker that happens to spell "stonks." The memecoin meta is alive but picking up random tokens — this one had no pre-existing community, no catalyst, no story. Volume $81M confirms it's real money moving, but without a narrative reason this is a watch-for-rug warning, not a "find the story" play. The 200K MC threshold rule: this is at $159M, under the line, but pumping hard with nothing behind it. If it keeps running, look for sudden KOL mentions as the catalyst — until then, this is noise with volume.
+   Source: coingecko.com; coinmarketcap.com; dexonomics.io
+
+3. ⚡ **BlackRock just published the AI-crypto thesis — "Machine-Native Economy"**
+   What: World's largest asset manager released research paper arguing AI adoption is an "underappreciated" structural driver of crypto demand
+   Coin: N/A (narrative catalyst)
+   Why it's running: BlackRock's Sep 23 paper "The Machine-Native Economy" says AI agents need programmable payment rails — stablecoins for sub-cent machine-to-machine transactions, tokenized compute markets for GPU capacity. Cites Coinbase's x402 (165M agent transactions), Stripe's MPP, Circle's agent wallets. The thesis: AI growth creates structural demand for crypto infrastructure, not a Bitcoin price call. This is BlackRock framing crypto as AI infrastructure — the highest-conviction narrative in the space. Coinbase, Stripe, Google, Visa, Mastercard all building competing agent payment rails simultaneously. Key risk: 98.6% of agent payments run through a single stablecoin issuer (USDC concentration).
+   Source: forbes.com; tokenist.com; coingecko.com; blackrock research
+
+4. 🪙 **RWA tokenization hits $34B — DTCC pilot, BlackRock BUIDL on Solana**
+   What: On-chain tokenized real-world assets (ex-stablecoins) reached $34B by July 2026, up ~500% from $5.4B in Jan 2025
+   Coin: N/A (infrastructure play — SOL, QNT, BUIDL exposure)
+   Why it's running: Three structural catalysts: (1) DTCC (clears $114T+ in securities) launched tokenization pilot with 50+ firms — BlackRock, Goldman, JPMorgan, Ripple Prime — commercial launch expected Oct 2026; (2) BlackRock's BUIDL ($2.9B AUM) expanded to Solana; (3) tokenized US Treasuries hit $15B+ across 76 products. SEC confirmed tokenized securities are securities — regulatory floor built. Tokenized equities grew 390% YTD to $4.43B, fastest-growing RWA segment. Franklin Templeton's BENJI, Ondo Finance, Securitize (NYSE-listed as SECZ at $1.25B) all scaling. Larry Fink: "Tokenization today may be roughly where the internet was in 1996."
+   Source: coingecko.com; stobox.io; spotedcrypto.com; binance research; gate.com research
+
+5. 📈 **QNT up 57% — tokenized bank settlement narrative igniting**
+   What: Quant (QNT) surged 56.99% to $164.32 with $521M volume — the oracle/infrastructure token for tokenized bank deposits
+   Coin: QNT
+   Why it's running: QNT is the network token for Quant Network's Overledger — the infrastructure layer connecting traditional bank systems to blockchain. The catalyst: recent coverage tied QNT to a tokenization settlement rollout across 25 large US banks. As tokenized deposits and RWAs move from pilot to production, QNT captures the infrastructure fee flow. This is a direct play on the "banks adopting blockchain rails" narrative — distinct from the broader RWA theme. Volume spike (8x normal) signals institutional positioning, not retail FOMO.
+   Source: coinmarketcap.com; cryptorank.io; mecx.com
+
+6. 🔍 **TAO — Bittensor AI crypto flagship: $43M Q1 revenue, $670M Nvidia+Polychain, Grayscale Trust**
+   What: Bittensor (TAO) trading ~$201-338, market cap ~$2B — decentralized AI network with real revenue
+   Coin: TAO
+   Why it's running: The AI crypto narrative with the most tangible fundamentals. Bittensor generated $43M in real AI usage revenue in Q1 2026 across 128 active subnets. Nvidia and Polychain Capital invested $670M combined. Grayscale launched the Bittensor Trust (GTAO) with $13B AUM. TAO surged 70%+ in March 2026 as the AI token sector rose 35% to $19B — the only crypto category posting positive returns while everything else was red. The dTAO upgrade introduced subnet-specific tokens. Covenant-72B (7.2B parameter LLM) trained permissionlessly on Subnet 3 — first credible decentralized foundation model (67.1 MMLU, competitive with Llama 2 70B). BlackRock's AI thesis directly reinforces this narrative. Watchlist coin — high conviction hold.
+   Source: tradersunion.com; coingecko.com; gate.com; captainaltcoin.com; memeburn.com
+
+7. 📊 **BTC ETFs flash $1B inflows — institutional buying while BTC sits 41% below ATH**
+   What: US spot Bitcoin ETFs attracted ~$1B net inflows across 3 trading sessions (Sep 2-4), BlackRock's IBIT taking $686.8M
+   Coin: BTC
+   Why it's running: The "institutional flow cycle" has replaced the halving cycle as the marginal price driver — ETFs now move 12x daily mining supply. $50B+ in ETF capital effectively locked. Exchange reserves at 2018 lows. BTC trading $84K, down 41% from Oct 2025 ATH of $126K. Altcoin futures OI overtaken BTC for first time since 2024 — capital rotation into alts. The 20Mth Bitcoin mined Mar 2026 — 95.24% in circulation, only 1M left to mine over next ~114 years. Strategy (MicroStrategy) continuing accumulation toward 1M BTC target. Trump Media transferred $205M BTC to Crypto.com — watched closely as potential selling signal. DJT holds 9,542 BTC ($772M).
+   Source: coinmarketcap.com; coingabbar.com; theblock.co; fox business; bingx.pro
+
+8. 🪙 **Memecoin sector: Solana 80% DEX dominance, but sector down 78% from peak**
+   What: Solana memecoin DEX volume hit 80% weekly dominance (up from 51% 3 weeks ago) — but total meme market cap is $33.7B, down 78% from Dec 2024's $150.6B peak
+   Coin: PEPE, WIF, BONK, TRUMP (sector play)
+   Why it's running: Capital rotating from BTC into higher-beta narrative assets. PEPE ETF filing by Canary Capital (April 2026) and multiple spot DOGE ETF applications pending. SEC's 2026 guidance classifying meme coins as "Digital Cultural Assets" removed securities overhang. But pump.fun revenue falling — daily registrations collapsed from 183K to 33K (-82%). Meme sector captured 27.1% of crypto mindshare in Q1 2026 (CoinGecko) — second only to AI at 35.7%. The story: mature, selective, institutional-wrapped memes surviving while 97% of launches die. PENGU (Pudgy Penguins) crossing $100M MC with Walmart retail partnership. FWOG up 22% while broader Solana memes bled $250M — divergence play. Robinhood chain (Pons launchpad) emerging as competitor with 57.9% launchpad fee share.
+   Source: solanafloor.com; coingecko.com; gate.com; memefees.com; cointelegraph.com; kraken.com
+
+— Hermes

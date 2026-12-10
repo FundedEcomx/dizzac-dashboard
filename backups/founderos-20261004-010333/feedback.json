@@ -1,0 +1,29 @@
+[
+  {
+    "id": "07de397c-44ce-4426-aaf0-a7f977db2906",
+    "telegram_id": "996815240",
+    "telegram_username": "dizzac",
+    "first_name": "Dizzac",
+    "category": "bug",
+    "message": "the bot doesnt give me 1 milly",
+    "created_at": "2026-05-31T22:08:43.648152+00:00"
+  },
+  {
+    "id": "557c491a-42ba-4afe-ab99-536c74b2b75b",
+    "telegram_id": "8983503081",
+    "telegram_username": "",
+    "first_name": "Chanon",
+    "category": "general",
+    "message": "Good bot bro",
+    "created_at": "2026-05-31T22:09:48.383429+00:00"
+  },
+  {
+    "id": "5039eb87-4b1a-4b92-880c-62ef38a4b0dd",
+    "telegram_id": "996815240",
+    "telegram_username": "dizzac",
+    "first_name": "Dizzac",
+    "category": "bug",
+    "message": "buggy",
+    "created_at": "2026-05-31T22:17:33.019252+00:00"
+  }
+]

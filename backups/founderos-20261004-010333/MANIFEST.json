@@ -1,0 +1,330 @@
+{
+  "created": "2026-10-04 01:03:33",
+  "project_url": "https://jgjlgnvbwdpkrxnezmyy.supabase.co",
+  "tables": {
+    "profiles": {
+      "status": "ok",
+      "rows": 7,
+      "columns": [
+        "audience",
+        "budget",
+        "created_at",
+        "description",
+        "goal",
+        "goals",
+        "id",
+        "mode",
+        "niche",
+        "notif_enabled",
+        "notif_hour",
+        "notif_last_sent",
+        "notif_minute",
+        "profile_name",
+        "skills",
+        "stage",
+        "telegram_id"
+      ]
+    },
+    "businesses": {
+      "status": "ok",
+      "rows": 37,
+      "columns": [
+        "audience",
+        "biz_type",
+        "budget",
+        "business_name",
+        "created_at",
+        "goals",
+        "id",
+        "landing_page_generated_at",
+        "landing_page_html",
+        "launch_plan",
+        "location",
+        "niche",
+        "offer_text",
+        "payment_link",
+        "profile_id",
+        "skills",
+        "socials",
+        "support_email",
+        "website_sections",
+        "weekly_hours"
+      ]
+    },
+    "leads": {
+      "status": "ok",
+      "rows": 17,
+      "columns": [
+        "business_id",
+        "contact",
+        "created_at",
+        "follow_up_date",
+        "id",
+        "name",
+        "notes",
+        "profile_id",
+        "source",
+        "status",
+        "telegram_id"
+      ]
+    },
+    "deals": {
+      "status": "ok",
+      "rows": 2,
+      "columns": [
+        "business_id",
+        "contact_name",
+        "created_at",
+        "id",
+        "notes",
+        "profile_id",
+        "stage",
+        "telegram_id",
+        "title",
+        "value"
+      ]
+    },
+    "offers": {
+      "status": "ok",
+      "rows": 7,
+      "columns": [
+        "business_id",
+        "created_at",
+        "id",
+        "name",
+        "offer_text",
+        "telegram_id"
+      ]
+    },
+    "proposals": {
+      "status": "ok",
+      "rows": 3,
+      "columns": [
+        "business_id",
+        "created_at",
+        "id",
+        "proposal_html",
+        "telegram_id",
+        "title"
+      ]
+    },
+    "invoices": {
+      "status": "ok",
+      "rows": 2,
+      "columns": [
+        "business_id",
+        "created_at",
+        "id",
+        "invoice_html",
+        "telegram_id",
+        "title"
+      ]
+    },
+    "calendar_events": {
+      "status": "ok",
+      "rows": 5,
+      "columns": [
+        "business_id",
+        "completed",
+        "created_at",
+        "event_date",
+        "event_time",
+        "event_type",
+        "id",
+        "notes",
+        "profile_id",
+        "telegram_id",
+        "title"
+      ]
+    },
+    "content_library": {
+      "status": "ok",
+      "rows": 3,
+      "columns": [
+        "business_id",
+        "caption",
+        "clip_type",
+        "content_type",
+        "created_at",
+        "full_script",
+        "hook",
+        "id",
+        "outline",
+        "profile_id",
+        "telegram_id",
+        "timed_captions",
+        "topic",
+        "visuals",
+        "voiceover_audio_id"
+      ]
+    },
+    "websites": {
+      "status": "ok",
+      "rows": 15,
+      "columns": [
+        "business_id",
+        "created_at",
+        "deployed_at",
+        "domain",
+        "id",
+        "pages",
+        "telegram_id",
+        "title",
+        "updated_at",
+        "zip_base64"
+      ]
+    },
+    "email_campaigns": {
+      "status": "ok",
+      "rows": 4,
+      "columns": [
+        "business_id",
+        "campaign_text",
+        "created_at",
+        "goal",
+        "id",
+        "recipients",
+        "sent_log",
+        "telegram_id",
+        "title"
+      ]
+    },
+    "scheduled_emails": {
+      "status": "ok",
+      "rows": 1,
+      "columns": [
+        "business_id",
+        "campaign_id",
+        "created_at",
+        "email_num",
+        "id",
+        "recipients",
+        "scheduled_for",
+        "status",
+        "telegram_id"
+      ]
+    },
+    "scheduled_notifications": {
+      "status": "ok",
+      "rows": 2,
+      "columns": [
+        "created_at",
+        "id",
+        "profile_id",
+        "scheduled_for",
+        "status",
+        "telegram_id"
+      ]
+    },
+    "chat_history": {
+      "status": "ok",
+      "rows": 116,
+      "columns": [
+        "business_id",
+        "content",
+        "created_at",
+        "id",
+        "profile_id",
+        "role",
+        "telegram_id"
+      ]
+    },
+    "support_tickets": {
+      "status": "ok",
+      "rows": 1,
+      "columns": [
+        "business_id",
+        "created_at",
+        "id",
+        "profile_id",
+        "status",
+        "subject",
+        "telegram_id",
+        "updated_at"
+      ]
+    },
+    "support_messages": {
+      "status": "ok",
+      "rows": 2,
+      "columns": [
+        "created_at",
+        "id",
+        "message",
+        "sender",
+        "ticket_id"
+      ]
+    },
+    "feedback": {
+      "status": "ok",
+      "rows": 3,
+      "columns": [
+        "category",
+        "created_at",
+        "first_name",
+        "id",
+        "message",
+        "telegram_id",
+        "telegram_username"
+      ]
+    },
+    "business_progress": {
+      "status": "ok",
+      "rows": 0,
+      "columns": []
+    },
+    "beta_applications": {
+      "status": "ok",
+      "rows": 3,
+      "columns": [
+        "ai_quota_override",
+        "applied_at",
+        "approved_at",
+        "email",
+        "first_name",
+        "id",
+        "phone",
+        "review_nudge_sent",
+        "reviewed_at",
+        "status",
+        "suspended",
+        "telegram_id",
+        "telegram_username"
+      ]
+    },
+    "github_accounts": {
+      "status": "ok",
+      "rows": 6,
+      "columns": [
+        "access_token",
+        "business_id",
+        "created_at",
+        "github_username",
+        "id",
+        "telegram_id"
+      ]
+    },
+    "gmail_accounts": {
+      "status": "ok",
+      "rows": 2,
+      "columns": [
+        "access_token",
+        "business_id",
+        "created_at",
+        "email_address",
+        "id",
+        "refresh_token",
+        "telegram_id",
+        "token_expiry"
+      ]
+    }
+  },
+  "redacted_fields": {
+    "github_accounts": [
+      "access_token"
+    ],
+    "gmail_accounts": [
+      "access_token",
+      "refresh_token"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+name,tier,score,has_website,phone,email,website,address,postcode,category,city,source_url,note,contacted,reply
+SN Legal Practice Ltd,HIGH,5,N,+44 29 2009 2555,,,"22, Ninian Park Road, Cardiff, CF11 6JA",CF11 6JA,lawyer,Cardiff,openstreetmap.org (Overpass API),NO WEBSITE - strongest pitch,,
+Robert Gooch & Co. Accountants Ltd.,HIGH,5,N,+44 29 2084 4023,,,"2a, Station Road, Cardiff, CF15 8AA",CF15 8AA,accountant,Cardiff,openstreetmap.org (Overpass API),NO WEBSITE - strongest pitch,,
+McGarvey Immigration & Asylum Practitioners Limited,HIGH,3,Y,+44 2920 480048,,http://mgiap.co.uk,"8, Columbus Walk, Brigantine Place, Cardiff, CF10 4BY",CF10 4BY,lawyer,Cardiff,openstreetmap.org (Overpass API),,,
+STAS Ltd,HIGH,3,Y,+44 2920 670956,mail@stasltd.co.uk,https://www.stasltd.co.uk/,"253, Cowbridge Road West, Cardiff, CF5 5TD",CF5 5TD,accountant,Cardiff,openstreetmap.org (Overpass API),,,
+Radyr Garage Ltd,low,2,N,+44 2920 844 437,info@radyrgarage.co.uk,,"Station Road, Cardiff, CF15 8AA",CF15 8AA,car_repair,Cardiff,openstreetmap.org (Overpass API),NO WEBSITE - strongest pitch,,

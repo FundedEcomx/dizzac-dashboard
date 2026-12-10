@@ -1,0 +1,51 @@
+[
+  {
+    "title": "Trump Memecoin Dinner #3 — Pay-to-Play Scandal",
+    "what": "Trump's memecoin ($TRUMP) team announces 3rd exclusive gala dinner on Nov 22 at Trump National DC golf club; top 185 holders win seats, top 4 get 18K gold watches",
+    "coin": "TRUMP",
+    "why": "Political pay-to-play: investors spent $148M at the May 2025 dinner; token surged ~10% to $2.25 on announcement (currently ~$2.05-2.17, still ~97% below $74 Jan 2025 peak). Democratic lawmakers call it 'openly corrupt selling of the White House.' $4.7B lost by investors in Trump family crypto ventures.",
+    "source": "CoinDesk, CoinMarketCap gainers, Bitcoin News, Forbes, WorldCoinIndex"
+  },
+  {
+    "title": "Bitcoin Uptober — ETF Inflows + Weak Jobs Data",
+    "what": "BTC at $86,658.70 (+3.46%, $41.2B volume) as 'Uptober' rally kicks off with $103M ETF inflow and $6.3B Q3 total",
+    "coin": "BTC",
+    "why": "Catalyst = weak US September jobs data (29K jobs vs ~125K expected, unemployment 4.2%) driving risk-on sentiment. Bitcoin open interest jumps $2.3B — traders paying more for bullish positions. SEC custody easing further fuels institutional appetite.",
+    "source": "CoinMarketCap, Cointelegraph, CoinDesk, The Block"
+  },
+  {
+    "title": "TON Rebrands to Gram (GRAM) — 'Make TON Great Again'",
+    "what": "The Open Network's native token renamed from Toncoin (TON) to Gram (GRAM) via community vote (81.22% in favor) — no swap, same 1:1 asset",
+    "coin": "GRAM/TON",
+    "why": "Narrative = 'MTONGA (Make TON Great Again)' initiative: Telegram returns as largest validator, reclaiming the original 2017 whitepaper token name 'Gram' that was killed by SEC lawsuit in 2020. Historical resonance — full circle from SEC shutdown to community rebirth. Currently $1.63 (+1.82%), rank #26.",
+    "source": "Official TON X announcement, CoinMarketCap"
+  },
+  {
+    "title": "ZEC Privacy Narrative — $1.36B Volume Surge",
+    "what": "ZEC at $1,386.84 with $1.36B 24h volume (massive for a #9 coin) — privacy narrative re-energizing",
+    "coin": "ZEC",
+    "why": "Ironwood upgrade (July 2026) fixed critical counterfeiting bug in Orchard pool undetected since 2022 — now anyone can verify supply is clean. Barry Silbert positioned ZEC as 'next large asymmetric bet.' DCG/Fortitude expanding mining (12.5 MW Nebraska at $0.045/kWh).",
+    "source": "CoinMarketCap, crypto-narratives reference"
+  },
+  {
+    "title": "SEC Proposes Crypto Custody Framework — Institutional Green Light",
+    "what": "SEC proposes easing custody rules: registered advisers can hold client crypto when no qualified custodian exists; state trust companies can serve as custodians",
+    "coin": "N/A (sector)",
+    "why": "Replaces failed 2023 Gensler 'Safeguarding' proposal that drew industry backlash. Follows August 2026 'Regulation Crypto Assets' and March 2026 interpretive release. Opens compliant pathway for institutions into crypto — removes key regulatory barrier. 60-day public comment, then Commission vote.",
+    "source": "CoinDesk (Unchained Crypto), The New York Ledger, CoinTelegraph"
+  },
+  {
+    "title": "Blast L2 Shutdown — DeFi Protocol Implosion",
+    "what": "Paradigm-backed Ethereum L2 Blast to wind down network after operating costs exceeded revenue — DeFi TVL collapsed 98% from $2.2B peak",
+    "coin": "N/A (L2)",
+    "why": "Original narrative — yield-bearing L2 auto-deploying deposits — couldn't sustain costs vs revenue. Team says 'no credible path' to economic sustainability. Withdrawal deadline Oct 26; users must unwind Lido positions. Cautionary tale for speculative L2 launches.",
+    "source": "Cointelegraph, The Block"
+  },
+  {
+    "title": "Tokenization Goes Mainstream — RWA Narrative Confirmed",
+    "what": "71% of UK finance leaders expect tokenization to reshape financial services; BNB Chain crosses $1B in tokenized stocks/ETFs ($3.7B market)",
+    "coin": "STONK",
+    "why": "Institutional adoption accelerating: Lloyds executed UK's first public blockchain transaction with tokenized deposits buying tokenized gilt. SEC granted tokenized stock trading exemption two weeks ago. STONK (StonkFun Solana launchpad): memecoins paired with tokenized stocks (SPYx). New tokenized stock tokens surfacing on CMC (bStocks, Zoom, Wendy's).",
+    "source": "Cointelegraph, CoinMarketCap new listings, crypto-narratives reference"
+  }
+]

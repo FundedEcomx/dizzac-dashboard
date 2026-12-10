@@ -1,0 +1,86 @@
+[
+  {
+    "id": "bbc5db29-dae0-49f4-a75e-30c26fbc0755",
+    "business_id": "8168e0d5-2858-4836-a214-007737191243",
+    "telegram_id": "996815240",
+    "goal": "sales",
+    "title": "\ud83d\udcb0 Sales \u2014 daves plumbing",
+    "campaign_text": "EMAIL 1\nSubject: Is that leaky faucet whispering to you?\nPreview: Small drips can become big headaches. We understand.\nBody:\nThat leaky faucet.\n\nOr the slow drain.\n\nThey start small, don't they?\n\nJust a tiny annoyance.\n\nBut then they get louder.\n\nMore insistent.\n\nUntil that drip is a constant reminder.\n\nA little stressor.\n\nNobody needs more stress.\n\nEspecially not from their own home.\n\nWe believe your home should be your peaceful place.\n\nFree from plumbing worries.\n\nIt's simpler to fix than you think.\nCTA: Chat With Dave's Team\nSend: Immediately\n\nEMAIL 2\nSubject: The real secret to happy home plumbing\nPreview: What most people miss about household plumbing.\nBody:\nRemember that little drip?\n\nIt's easy to ignore.\n\n\"I'll get to it later.\"\n\nWe hear that a lot.\n\nBut here's a plumber's secret:\n\nThose small issues aren't always isolated.\n\nThey can be early warnings.\n\nSigns of bigger stress on your system.\n\nThink about a small crack in a wall.\n\nIt points to a foundation issue.\n\nPlumbing is similar.\n\nA slow drain could mean roots are growing.\n\nA constant drip might hide pressure problems.\n\nIgnoring them often leads to bigger headaches.\n\nAnd much bigger bills later.\n\nWe believe in preventing problems.\n\nNot just fixing disasters.\n\nOur goal is your peace of mind.\n\nAnd a home that flows perfectly.\nCTA: Stop My Plumbing Worries\nSend: 2 days after Email 1\n\nEMAIL 3\nSubject: Your free home plumbing check-up\nPreview: A quick look can save you big trouble later. It's on us.\nBody:\nYou know how things go.\n\nLife gets busy.\n\nThat little plumbing concern?\n\nIt slips your mind.\n\nUntil it's a gushing leak.\n\nOr a cold shower surprise.\n\nWe've talked about catching issues early.\n\nBecause that's how we keep our community happy.\n\nAnd homes flowing smoothly.\n\nAs your neighborly plumbing experts, we're offering something special.\n\nA free, no-obligation home plumbing check-up.\n\nOur experienced team will carefully inspect your system.\n\nCatching potential problems before they become costly emergencies.\n\nNo sales pressure.\n\nJust honest advice.\n\nBecause we genuinely care about your home.\n\nLet's make sure your plumbing is ready for anything.\n\nSecure your peace of mind today.\nCTA: Schedule My Free Check\nSend: 3 days after Email 2",
+    "created_at": "2026-05-31T16:47:09.038748+00:00",
+    "recipients": [
+      "ledjames@proton.me",
+      "bikelifepix@gmail.com"
+    ],
+    "sent_log": []
+  },
+  {
+    "id": "2017ffa8-0677-4b3a-b0dd-61a1fecf5192",
+    "business_id": "8168e0d5-2858-4836-a214-007737191243",
+    "telegram_id": "996815240",
+    "goal": "reengage",
+    "title": "\ud83d\udd04 Re-engage \u2014 daves plumbing",
+    "campaign_text": "EMAIL 1\nSubject: That quiet drip, drip, drip?\nPreview: It's more than water. It's your home's peace of mind.\nBody:\nYour home is your sanctuary.\n\nSometimes, though, little things start.\n\nA tiny drip.\n\nA slow drain.\n\nThey can nag at you.\n\nWhisper worries about bigger problems down the line.\n\nWe understand that feeling.\n\nIt\u2019s not just about pipes; it\u2019s about your comfort.\n\nAnd knowing who to trust.\n\nCTA: Ask My Plumbing Question\nSend: Immediately\n\nEMAIL 2\nSubject: Why your neighbors trust Dave\nPreview: We fix more than pipes. We build lasting relationships.\nBody:\nRemember that old, leaky faucet?\n\nOr the water heater that always worried you?\n\nFor many in our community, those issues become real stress.\n\nWe've seen it firsthand.\n\nA neighbor called us once, worried sick about a strange noise.\n\nTurns out, it was a simple fix.\n\nBut the relief on their face?\n\nThat's why we do what we do.\n\nHonest advice.\n\nClear solutions.\n\nRight there, when you need us most.\n\nThat's the Dave's Plumbing difference.\n\nAlways neighborly, always reliable.\n\nCTA: See My Honest Advice\nSend: 2 days after Email 1\n\nEMAIL 3\nSubject: A friendly hello from Dave's Plumbing\nPreview: We've missed you. Your home deserves trusted care.\nBody:\nIt's been a little while.\n\nWe just wanted to reach out.\n\nLife gets busy, we get it.\n\nBut when plumbing questions pop up, we're here.\n\nNo fancy sales talk.\n\nJust real help.\n\nFrom a local team you can count on.\n\nThink of us as your plumbing neighbors.\n\nReady for anything.\n\nBig or small.\n\nBecause peace of mind shouldn't wait.\n\nCTA: Connect With Dave\nSend: 3 days after Email 2",
+    "created_at": "2026-05-31T16:53:58.188167+00:00",
+    "recipients": [
+      "ledjames@proton.me",
+      "bikelifepix@gmail.com"
+    ],
+    "sent_log": [
+      {
+        "sent_at": "2026-05-31T18:12:55Z",
+        "email_num": 3,
+        "recipients": [
+          "bikelifepix@gmail.com"
+        ]
+      },
+      {
+        "sent_at": "2026-05-31T18:14:20Z",
+        "email_num": 1,
+        "recipients": [
+          "ledjames@proton.me",
+          "bikelifepix@gmail.com"
+        ]
+      },
+      {
+        "sent_at": "2026-05-31T19:07:58Z",
+        "email_num": 1,
+        "recipients": [
+          "ledjames@proton.me",
+          "bikelifepix@gmail.com"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "43da6440-2868-4556-905f-95ba32419693",
+    "business_id": "9c9e20ba-326c-4cb9-8ec4-f361277c4cad",
+    "telegram_id": "996815240",
+    "goal": "sales",
+    "title": "\ud83d\udcb0 Sales \u2014 BOON",
+    "campaign_text": "Here's the 3-email campaign sequence:\n\n**Email 1**\nSubject: Introducing BOON: Your Ultimate Software Solution\nPreview: Get ready to revolutionize your workflow\nBody:\n\nBOON is here.\n\nYou've been waiting.\n\nWe've been working behind the scenes to create the perfect companion for your software needs.\n\nAnd now, it's time to unleash the power.\n\nJoin the thousands of innovators who've already experienced the game-changing benefits of BOON.\n\nCTA: Reserve My Spot\nSend: Send immediately\n\n**Email 2**\nSubject: Why BOON is the Ultimate Solution for Your Software Needs\nPreview: Discover the secret to effortless workflow management\nBody:\n\nWe know you're tired of juggling multiple software tools that don't play nice together.\n\nYou want simplicity, efficiency, and a solution that grows with you.\n\nThat's exactly what BOON offers \u2013 a single, intuitive platform for all your software needs.\n\nThousands of users have already seen a 30% increase in productivity and a 25% reduction in software costs. \n\nYou can too. \n\nCTA: Schedule My Demo\nSend: Send 1 day after Email 1\n\n**Email 3**\nSubject: Limited Spots Left: Join BOON Today and Get Exclusive Benefits\nPreview: Don't miss your chance to elevate your workflow\nBody:\n\nYou're on the cusp of revolutionizing your business.\n\nThe early bird gets the worm \u2013 and with BOON, you'll get exclusive benefits, including priority support, a dedicated onboarding experience, and access to our expert community.\n\nDon't miss out on this limited-time opportunity to transform your workflow and future-proof your business.\n\nClaim your spot now and start experiencing the BOON difference.\n\nCTA: Join BOON Now\nSend: Send 1 day after Email 2",
+    "created_at": "2026-06-03T00:26:52.290204+00:00",
+    "recipients": [
+      "bikelifepix@gmail.com"
+    ],
+    "sent_log": [
+      {
+        "sent_at": "2026-06-03T00:27:11Z",
+        "email_num": 1,
+        "recipients": [
+          "bikelifepix@gmail.com"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2223abee-3895-4d9c-8885-2e39876a82e0",
+    "business_id": "1e5f7c30-8c7e-4616-8c2f-f0571a429033",
+    "telegram_id": "996815240",
+    "goal": "sales",
+    "title": "\ud83d\udcb0 Sales \u2014 CYUH",
+    "campaign_text": "EMAIL 1\nSubject: That one thing on your list\nPreview: It just sits there, doesn't it? Let's talk.\nBody:\nYou know that one thing.\n\nThe task that never quite gets done.\n\nIt lives on your mental to-do list.\n\nDay after day.\n\nMaybe it's a small repair.\n\nOr something bigger you keep putting off.\n\nIt drains a little energy.\n\nEvery single time you think of it.\n\nWhat if there was an easier way?\n\nA simple step to finally clear it.\nCTA: Explore What's Next\nSend: Send immediately\n\nEMAIL 2\nSubject: It's more than just the task\nPreview: The real cost is the mental energy. Discover why.\nBody:\nThat lingering task?\n\nIt's not just a physical job.\n\nIt's the mental space it occupies.\n\nThe quiet worry.\n\nThe \"I really should...\" thoughts.\n\nWe see it all the time.\n\nFolks in our community.\n\nThey're stretched thin already.\n\nThat's why we focus on more than fixing things.\n\nWe tackle the *feeling* of being overwhelmed.\n\nHelping you reclaim your time.\n\nAnd your peace of mind.\n\nImagine that weight lifted.\nCTA: Discover My Options\nSend: Send 2 days after Email 1\n\nEMAIL 3\nSubject: Your free chat for a fresh start\nPreview: Let's talk solutions. No pressure, just help.\nBody:\nReady to finally clear that \"one thing\"?\n\nAnd free up that mental space?\n\nWe'd love to help.\n\nWe're offering a completely free consultation.\n\nNo sales pitch, just honest advice.\n\nWe'll listen to your needs.\n\nDiscuss simple, clear options.\n\nAnd show you how easy it can be.\n\nNo obligation whatsoever.\n\nIt's your first step to feeling lighter.\n\nTo getting things done.\n\nWhy not see what's possible today?\nCTA: Book My Free Chat\nSend: Send 3 days after Email 2",
+    "created_at": "2026-06-04T21:10:14.435615+00:00",
+    "recipients": [],
+    "sent_log": []
+  }
+]

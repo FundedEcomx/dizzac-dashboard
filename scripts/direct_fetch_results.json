@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-09-29T22:36:55.680320+00:00",
+  "sources": [
+    {
+      "url": "https://coinmarketcap.com",
+      "headlines": [],
+      "snippet": "ERROR:",
+      "raw_length": 77
+    },
+    {
+      "url": "https://coindesk.com",
+      "headlines": [],
+      "snippet": "ERROR:",
+      "raw_length": 77
+    },
+    {
+      "url": "https://cointelegraph.com",
+      "headlines": [],
+      "snippet": "ERROR:",
+      "raw_length": 77
+    },
+    {
+      "url": "https://news.bitcoin.com",
+      "headlines": [],
+      "snippet": "ERROR:",
+      "raw_length": 77
+    },
+    {
+      "url": "https://cryptopotato.com",
+      "headlines": [],
+      "snippet": "ERROR:",
+      "raw_length": 77
+    },
+    {
+      "url": "https://www.capitainaltcoin.com",
+      "headlines": [],
+      "snippet": "ERROR:",
+      "raw_length": 77
+    },
+    {
+      "url": "https://www.stobox.io",
+      "headlines": [],
+      "snippet": "ERROR:",
+      "raw_length": 77
+    },
+    {
+      "url": "https://www.z.cash",
+      "headlines": [],
+      "snippet": "ERROR:",
+      "raw_length": 77
+    },
+    {
+      "url": "https://www.coingecko.com",
+      "headlines": [],
+      "snippet": "ERROR:",
+      "raw_length": 77
+    },
+    {
+      "url": "https://bitcoinc.com",
+      "headlines": [],
+      "snippet": "ERROR:",
+      "raw_length": 77
+    }
+  ]
+}

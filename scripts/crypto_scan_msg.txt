@@ -1,0 +1,39 @@
+CRYPTO SCAN — Tue 29 Sep 2026, 09:00 UTC
+
+1. 🔍 **Quant (QNT) — Tokenized Deposits, 350% Surge**
+   What: The Clearing House picked Quant to power tokenized deposit settlement across 25 major U.S. banks. QNT surged ~350% in a week to ~$254, now pulling back ~10%.
+   Coin: QNT
+   Why: TCH handles $2T daily. Quant becomes the interoperability layer for tokenized deposits → RTP/CHIPS. Bank of England Sync Lab picked Overledger. Korean CBDC pilot.
+   Source: Phemex, KuCoin, Mitrade, CoinGecko, FXStreet
+
+2. 📊 **Bitcoin ETFs — $2.4B Inflows, Best Week Since Oct 2025**
+   What: U.S. spot BTC ETFs pulled ~$2.4B for week ending Sep 25 — strongest since Oct 2025. IBIT $1.158B, FBTC $702M. YTD flows +$934.1M. ETF AUM $108.4B. BTC ~$83K after 4-week consolidation above $82,280 breakout.
+   Coin: BTC
+   Why: Institutional demand roaring back while BTC sits ~33% below Oct 2025 ATH ($126K). Binance: 13,800+ BTC daily outflows (largest since 2023), reserves 705K→685K. Whales added 113,950 BTC since July (~$9.7B). Strategy: +1,666 BTC, 847,666 BTC total. Risks: 68% Oct Fed hike odds, Iran war, bearish 4H MACD. Watch $72K.
+   Source: Phemex, SoSoValue, CryptoQuant/Darkfost, Glassnode, CoinEdition, NBTC
+
+3. ⚡ **Solana Alpenglow — Consensus Rewrite Live, 150ms Finality**
+   What: Alpenglow activated on testnet (Sep 24) + devnet (Sep 25), retiring TowerBFT for Votor. Finality: 12.8s → 100-150ms. Anatoly: "You are not ready for this." SIMD-0326 passed 98.27%. Testnet: 25K+ TPS.
+   Coin: SOL
+   Why: Solana's first major consensus replacement since launch. Votor moves votes off-chain (54-59% of mainnet tx count is votes), bundles into BLS certificates. If mainnet follows (Agave v4.4: activations resume Nov 9), step-change for exchanges, bridges, payments, apps. SOL ~$117-118, up 68% over 2 months, watching $124. ALGO +14.6% on post-quantum upgrade.
+   Source: Solana.com, Solana Compass, CoinDesk, Bitcoin.com, ReadTheTape, Cryptonomist
+
+4. 🪙 **Zcash (ZEC) — Pullback After ATH, Still +1,000% YoY**
+   What: ZEC ~$1,566 on volume rankings but CoinEdition: $1,378.87 (-12.3% day) — extending pullback from $1,600+ highs. Still +1,000%+ past year. Shielded pool at record 26-30% of supply. Grayscale ZCSH ETF launched Aug 25.
+   Coin: ZEC
+   Why: Privacy meets institutional validation — Grayscale first regulated privacy ETF, 2-year SEC investigation closed (Jan 2026), second halvening tightening supply, "privacy from AI surveillance" thesis mainstream. Pullback ≠ thesis break — worth watching after 88% monthly run.
+   Source: CoinEdition, Cryptoslate, Bitcoin Foundation, CoinDesk (Grayscale), Z.cash, Binance Square
+
+5. 📈 **Bittensor (TAO) — "Revenue Era" Begins, ETF Pending**
+   What: 24-25 subnets generating real commercial revenue. Annual ecosystem revenue $28-35M, projected >$100M by year-end. 14 subnets have revenue-driven buybacks. TAO ~$287-306 after 10% 3-day correction from $329.
+   Coin: TAO
+   Why: AI×Crypto with real revenue, not hype. Nvidia: $420M in TAO (77% staked), Polychain: $200M, Grayscale filed GTAO ETF, Bitwise also filed. Grayscale raised TAO weighting in AI fund 31%→43% — largest reallocation ever. Covenant-72B (72B param LLM on Subnet 3) caught Jensen Huang's attention. Trump-Xi AI summit (Sep 24) gave sector +8.41%.
+   Source: CMC-AI, MEXC News, LunarCrush, AirdropAlert, Kazuha, TokenPost, TradingView
+
+6. 🔍 **Altcoin Volume Hits 4x BTC — Season Index 62%**
+   What: Glassnode: altcoin spot volume nearing 4x BTC — highest since Sep 2025. Altcoin Season Index 62% (from 50% last week, 33% last month). 87% of Binance alts above 200-day MA (up from 70% Sep 19). TOTAL2 +$371B since June (+45%).
+   Coin: Sector-wide (alts)
+   Why: Capital rotating from BTC into higher-beta narratives. QNT, HBAR (+27.9%), ALGO (+14.6%), LTC (+25.71% 7d), DASH (+22.94% 7d) all elevated. But: exchange deposits rising to Oct 2025 levels (selling pressure), Darkfost flags bearish RSI divergence. Euphoria warning — breadth strong, momentum cracking.
+   Source: Glassnode (via CryptoSlate/CoinEdition), CoinMarketCap, Phemex, Darkfost
+
+— Hermes

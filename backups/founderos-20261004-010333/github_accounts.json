@@ -1,0 +1,50 @@
+[
+  {
+    "id": "23b779be-d16a-431e-9c27-f5562d87a8dd",
+    "telegram_id": "996815240",
+    "business_id": "9c9e20ba-326c-4cb9-8ec4-f361277c4cad",
+    "github_username": "FundedEcomx",
+    "access_token": "<<REDACTED>>",
+    "created_at": "2026-06-02T20:05:50.293561+00:00"
+  },
+  {
+    "id": "aefc78c8-4818-445f-8de0-fdd93bcf0555",
+    "telegram_id": "996815240",
+    "business_id": "eb4c2cf0-c95b-4431-bab8-e8f32d9fcd38",
+    "github_username": "FundedEcomx",
+    "access_token": "<<REDACTED>>",
+    "created_at": "2026-06-02T22:29:35.986125+00:00"
+  },
+  {
+    "id": "56f1f2f5-bedf-4591-bf08-0422b1880ae8",
+    "telegram_id": "996815240",
+    "business_id": "27afdf39-5d89-41f8-8ab6-66e8cf259e1c",
+    "github_username": "FundedEcomx",
+    "access_token": "<<REDACTED>>",
+    "created_at": "2026-06-04T01:12:13.770427+00:00"
+  },
+  {
+    "id": "60c52c73-90b3-426d-8204-781413151879",
+    "telegram_id": "996815240",
+    "business_id": "fe2ec0d1-a1d7-4da8-8194-f5f8aa431333",
+    "github_username": "FundedEcomx",
+    "access_token": "<<REDACTED>>",
+    "created_at": "2026-06-04T01:31:12.655715+00:00"
+  },
+  {
+    "id": "ff012fdb-15c1-45b7-b3a4-2d630f29d083",
+    "telegram_id": "996815240",
+    "business_id": "1e5f7c30-8c7e-4616-8c2f-f0571a429033",
+    "github_username": "FundedEcomx",
+    "access_token": "<<REDACTED>>",
+    "created_at": "2026-06-04T16:20:08.798986+00:00"
+  },
+  {
+    "id": "c655a7b7-a36b-48a4-b7da-613b47077dd6",
+    "telegram_id": "996815240",
+    "business_id": "1c003eca-7d20-44c1-b6a4-7aa29f5e4b82",
+    "github_username": "FundedEcomx",
+    "access_token": "<<REDACTED>>",
+    "created_at": "2026-06-05T00:22:04.775431+00:00"
+  }
+]

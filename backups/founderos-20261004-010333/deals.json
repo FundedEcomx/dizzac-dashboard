@@ -1,0 +1,26 @@
+[
+  {
+    "id": "6285e107-a7de-41be-9784-a039a94d66f6",
+    "telegram_id": "996815240",
+    "profile_id": "8bc690d8-1739-4b7c-b37c-11c7ff250f91",
+    "business_id": "a8034b51-59a3-47d0-ac4e-44e00311c8ad",
+    "title": "Website project - tradingplus",
+    "value": 2000.0,
+    "stage": "new",
+    "contact_name": "bilal",
+    "notes": null,
+    "created_at": "2026-05-29T21:45:03.35158+00:00"
+  },
+  {
+    "id": "be239374-ee1d-404b-8df2-3ab5e74dc24e",
+    "telegram_id": "996815240",
+    "profile_id": "122dd6fd-2b22-4a30-8752-56b8558ea3df",
+    "business_id": "1e5f7c30-8c7e-4616-8c2f-f0571a429033",
+    "title": "Website project \u2014 Acme Ltd",
+    "value": 2000.0,
+    "stage": "new",
+    "contact_name": "youfibre",
+    "notes": null,
+    "created_at": "2026-06-04T21:09:42.275855+00:00"
+  }
+]

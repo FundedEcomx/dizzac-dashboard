@@ -1,0 +1,571 @@
+business_id,created_at,id,invoice_html,telegram_id,title
+fba1f382-bc00-44d1-b469-4e853c474ea0,2026-05-30T14:12:36.31124+00:00,56fe0c3c-4d98-4976-85ca-6d15f489abbf,"<!DOCTYPE html>
+<html lang=""en"">
+<head>
+    <meta charset=""UTF-8"">
+    <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+    <title>Invoice - INV-20260530-1512</title>
+    <style>
+        /* General Resets & Body Styles */
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: #1a1a2e;
+            line-height: 1.6;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        /* Invoice Container */
+        .invoice-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Header Band */
+        .header-band {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+
+        .header-band .business-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1a1a2e;
+        }
+
+        .header-band .invoice-title {
+            font-size: 38px;
+            font-weight: bold;
+            color: #c0392b;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .status-badge {
+            background-color: #c0392b;
+            color: #ffffff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        /* Invoice Meta & From Block */
+        .invoice-meta-from {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+            gap: 20px;
+        }
+
+        .invoice-meta-from > div {
+            flex: 1;
+            min-width: 250px; /* Ensure columns don't get too narrow */
+        }
+
+        .invoice-meta-from p {
+            margin: 0 0 5px 0;
+        }
+
+        .invoice-meta-from .from-block strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        /* Bill To Card */
+        .bill-to-card {
+            background-color: #f5f5f5; /* Lighter grey */
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .bill-to-card h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 18px;
+            color: #1a1a2e;
+        }
+
+        .bill-to-card p {
+            margin: 0;
+        }
+
+        .bill-to-card strong {
+            font-size: 17px;
+        }
+
+        /* Line Items Table */
+        .line-items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .line-items-table th,
+        .line-items-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .line-items-table thead th {
+            background-color: #1a1a2e;
+            color: #ffffff;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .line-items-table tbody tr:nth-child(even) {
+            background-color: #f9f9f9; /* Alternating row shading */
+        }
+
+        .line-items-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .line-items-table .text-right {
+            text-align: right;
+        }
+
+        /* Totals Block */
+        .totals-block {
+            width: 100%;
+            max-width: 300px;
+            margin-left: auto; /* Right align */
+            margin-bottom: 30px;
+        }
+
+        .totals-block table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .totals-block td {
+            padding: 8px 0;
+            text-align: right;
+        }
+
+        .totals-block .label {
+            padding-right: 20px;
+        }
+
+        .totals-block .grand-total-row {
+            border-top: 2px solid #1a1a2e;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        /* Payment Terms */
+        .payment-terms-box {
+            background-color: #f5f5f5; /* Lighter grey */
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .payment-terms-box p {
+            margin: 0;
+            font-size: 15px;
+            color: #333;
+        }
+
+        /* Bank Details */
+        .bank-details-box {
+            border: 1px dashed #ccc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        .bank-details-box h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #1a1a2e;
+        }
+
+        .bank-details-box p {
+            margin: 0 0 8px 0;
+            font-size: 15px;
+        }
+
+        /* Footer */
+        .invoice-footer {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Print Media Queries */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                -webkit-print-color-adjust: exact; /* For better color printing */
+                print-color-adjust: exact;
+            }
+            .invoice-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+            }
+            .status-badge, .header-band .invoice-title {
+                background-color: #c0392b !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .line-items-table thead th {
+                background-color: #1a1a2e !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .bill-to-card, .payment-terms-box {
+                background-color: #f0f0f0 !important; /* Slightly visible grey */
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .line-items-table tbody tr:nth-child(even) {
+                background-color: #f9f9f9 !important; /* Maintain light shading */
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class=""invoice-container"">
+        <!-- HEADER BAND -->
+        <div class=""header-band"">
+            <div class=""business-name"">Bot Builder OS</div>
+            <div class=""invoice-title"">
+                INVOICE
+                <span class=""status-badge"">UNPAID</span>
+            </div>
+        </div>
+
+        <!-- INVOICE META & FROM BLOCK -->
+        <div class=""invoice-meta-from"">
+            <div>
+                <p><strong>Invoice No:</strong> INV-20260530-1512</p>
+                <p><strong>Date:</strong> 30 May 2026</p>
+                <p><strong>Due:</strong> 13 June 2026</p>
+            </div>
+            <div class=""from-block"">
+                <strong>Bot Builder OS</strong>
+                <p>123 Tech Avenue</p>
+                <p>Silicon City</p>
+                <p>TC1 2CD</p>
+            </div>
+        </div>
+
+        <!-- BILL TO -->
+        <div class=""bill-to-card"">
+            <h3>Bill To:</h3>
+            <p><strong>John Doe</strong></p>
+            <p>456 Client Street</p>
+            <p>Data Village</p>
+            <p>DV3 4EF</p>
+        </div>
+
+        <!-- LINE ITEMS TABLE -->
+        <table class=""line-items-table"">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th class=""text-right"">Qty</th>
+                    <th class=""text-right"">Unit Price</th>
+                    <th class=""text-right"">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Bot build for John Doe</td>
+                    <td class=""text-right"">1</td>
+                    <td class=""text-right"">£100.00</td>
+                    <td class=""text-right"">£100.00</td>
+                </tr>
+                <tr>
+                    <td>Ongoing Support (1 month)</td>
+                    <td class=""text-right"">1</td>
+                    <td class=""text-right"">£25.00</td>
+                    <td class=""text-right"">£25.00</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- TOTALS BLOCK -->
+        <div class=""totals-block"">
+            <table>
+                <tbody>
+                    <tr>
+                        <td class=""label"">Subtotal:</td>
+                        <td>£125.00</td>
+                    </tr>
+                    <tr>
+                        <td class=""label"">VAT (20%):</td>
+                        <td>£25.00</td>
+                    </tr>
+                    <tr class=""grand-total-row"">
+                        <td class=""label"">Grand Total:</td>
+                        <td>£150.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- PAYMENT TERMS -->
+        <div class=""payment-terms-box"">
+            <p>Payment due within 14 days of invoice date. Late payments may be subject to a 2% monthly fee.</p>
+        </div>
+
+        <!-- BANK DETAILS -->
+        <div class=""bank-details-box"">
+            <h3>Payment Details</h3>
+            <p>Bank: _______________</p>
+            <p>Account number: _______________</p>
+            <p>Sort code: _______________</p>
+        </div>
+
+        <!-- FOOTER -->
+        <div class=""invoice-footer"">
+            <p>Bot Builder OS | 30 May 2026 | Thank you for your business.</p>
+        </div>
+    </div>
+</body>
+</html>",996815240,Invoice INV-20260530-1512
+fba1f382-bc00-44d1-b469-4e853c474ea0,2026-05-30T20:19:18.569447+00:00,3b0daa46-9582-48e0-9a80-5626757fa191,"```html
+<!DOCTYPE html>
+<html lang=""en"">
+<head>
+    <meta charset=""UTF-8"">
+    <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+    <title>Bot Builder OS Invoice</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 800px;
+            margin: auto;
+            padding: 40px;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 20px;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-band {
+            background-color: #ffffff;
+            padding: 10px;
+            border-bottom: 2px solid #ccc;
+        }
+
+        .header-band .logo {
+            float: left;
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a1a2e;
+        }
+
+        .header-band .invoice-status {
+            float: right;
+            background-color: #c0392b;
+            padding: 8px 16px;
+            border-radius: 10px;
+            color: #ffffff;
+        }
+
+        .invoice-meta {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        .invoice-meta .column-left {
+            text-align: right;
+        }
+
+        .invoice-meta .column-right {
+            text-align: left;
+        }
+
+        .bill-to {
+            background-color: #f7f7f7;
+            padding: 20px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .bill-to label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .line-items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .line-items-table th, .line-items-table td {
+            padding: 16px;
+            border: 1px solid #ccc;
+        }
+
+        .line-items-table th {
+            background-color: #1a1a2e;
+            color: #ffffff;
+        }
+
+        .line-items-table tr:nth-child(odd) {
+            background-color: #f9f9f9;
+        }
+
+        .totals-block {
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: 20px;
+        }
+
+        .totals-block label {
+            margin-right: 24px;
+            font-weight: bold;
+        }
+
+        .payment-terms {
+            background-color: #f7f7f7;
+            padding: 16px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            margin-bottom: 24px;
+        }
+
+        .bank-details {
+            background-color: #f7f7f7;
+            padding: 16px;
+            border: 1px dashed #ccc;
+            margin-bottom: 24px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #ccc;
+        }
+
+        @media print {
+            body {
+                background-color: #ffffff;
+            }
+
+            .header-band {
+                background-color: #ffffff;
+            }
+
+            .invoice-meta, .bill-to, .payment-terms, .bank-details {
+                background-color: #ffffff;
+            }
+        }
+
+        @media only screen {
+            .header-band {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class=""container"">
+    <div class=""header-band"">
+        <div class=""logo"">Bot Builder OS</div>
+        <div class=""invoice-status"">UNPAID</div>
+        <h1 class=""text-right"">INVOICE</h1>
+    </div>
+    <div class=""invoice-meta"">
+        <div class=""column-left"">
+            Invoice No: INV-20260530-2119<br>
+            Date: 30 May 2026<br>
+            Due: 13 July 2026
+        </div>
+        <div class=""column-right"">
+            <span>FROM:</span>
+            Bot Builder OS<br>
+            Placeholder address line
+        </div>
+    </div>
+    <div class=""bill-to"">
+        <label>Bill To:</label>
+        Bob<br>
+        Placeholder address line
+    </div>
+    <table class=""line-items-table"">
+        <tr>
+            <th>Description</th>
+            <th>Qty</th>
+            <th>Unit Price</th>
+            <th>Total</th>
+        </tr>
+        <tr>
+            <td>Voice for Bob Car</td>
+            <td>1</td>
+            <td>£324.25</td>
+            <td>£324.25</td>
+        </tr>
+        <tr>
+            <td>Tax (20%)</td>
+            <td>1</td>
+            <td>£64.85</td>
+            <td>£64.85</td>
+        </tr>
+    </table>
+    <div class=""totals-block"">
+        <label>Subtotal:</label> £388.10<br>
+        <label>VAT (20%):</label> £77.62<br>
+        <label>&#x2614; Grand Total:</label> <b><span class=""bold"">£465.72</span></b>
+    </div>
+    <div class=""payment-terms"">
+        Payment due within 14 days of invoice date. Late payments may be subject to a 2% monthly fee.
+    </div>
+    <div class=""bank-details"">
+        <h3>Payment Details</h3>
+        <div>
+            Bank: <span>_______________</span>
+        </div>
+        <div>
+            Account number: <span>_______________</span>
+        </div>
+        <div>
+            Sort code: <span>_______________</span>
+        </div>
+    </div>
+    <div class=""footer"">
+        Bot Builder OS | 30 May 2026 | Thank you for your business.
+    </div>
+</body>
+</html>
+```",996815240,Invoice INV-20260530-2119

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "6c6a80d1-e2b0-4a70-ae6a-e71b7a30c126",
+    "telegram_id": "8765732919",
+    "telegram_username": "AtlasEdgeSupport",
+    "first_name": "AtlasEdge",
+    "email": "Ledjames@proton.me",
+    "phone": "+447584074956",
+    "status": "approved",
+    "applied_at": "2026-05-31T19:07:32.2599+00:00",
+    "reviewed_at": "2026-05-31T19:07:38.606734+00:00",
+    "approved_at": null,
+    "review_nudge_sent": false,
+    "suspended": true,
+    "ai_quota_override": false
+  },
+  {
+    "id": "dce42c33-03d5-471d-a8e5-3259563f17c7",
+    "telegram_id": "6487209126",
+    "telegram_username": "bpcrip",
+    "first_name": "Bp",
+    "email": "Ieleoeo@hotmail.com",
+    "phone": "077299992",
+    "status": "approved",
+    "applied_at": "2026-06-01T15:15:35.474165+00:00",
+    "reviewed_at": "2026-06-01T15:15:45.788212+00:00",
+    "approved_at": "2026-06-01T15:15:45.788212+00:00",
+    "review_nudge_sent": false,
+    "suspended": false,
+    "ai_quota_override": false
+  },
+  {
+    "id": "ef010e06-8b10-48b5-9841-deb6a33df38e",
+    "telegram_id": "8983503081",
+    "telegram_username": "",
+    "first_name": "Chanon",
+    "email": "Bikelifepix@gmail.com",
+    "phone": "+447584071660",
+    "status": "approved",
+    "applied_at": "2026-05-31T19:11:29.1858+00:00",
+    "reviewed_at": "2026-06-02T21:30:59.247302+00:00",
+    "approved_at": "2026-06-02T21:30:59.247302+00:00",
+    "review_nudge_sent": false,
+    "suspended": false,
+    "ai_quota_override": false
+  }
+]

@@ -1,0 +1,39 @@
+Crypto scan — Tue 29 Sep 2026, 22:00 UTC
+
+1. 🔍 **Bitcoin ETFs flash $2.4B weekly inflow — biggest since October, 2026 now net positive**
+   What: US spot BTC ETFs $2.4B last week (Sept 22-26), flipping 2026 net positive.
+   Coin: BTC
+   Why: Institutional returning. BTC ~$83,100, slipping from $87K on rising oil, 10Y Treasury at 2007 highs, PCE data Wednesday. ETF flows are the marginal driver — $50B+ locked. Testing $82K support.
+   Source: The Block (Sept 26)
+
+2. 🔍 **ZEC privacy coin smashed ATH at $1,697, pulling back 12% — narrative intact**
+   What: Zcash ATH ~$1,697 Sept 23/24, up 3,394% YoY. Now $1,384-1,581, down 11-12% on $10M+ long liquidations. Still +78% in 30d, +261% in 90d.
+   Coin: ZEC
+   Why: Grayscale ZCSH spot ETF (Aug 25) — first regulated ETF wrapper for a privacy coin, $34.4M inflows in 2 weeks. Shielded pool 30% of supply (from 11%) — supply sink locking coins out. Naval Ravikant "insurance against Bitcoin." Arthur Hayes built ZEC into "Holy Trinity" (with HYPE, NEAR) before exiting May after a flaw (patched). 2,500 ETH → 6,601 ZEC via NEAR Intents Sept 9. Structural story intact.
+   Source: Fortune, WalletInvestor, BIT, tokenpost.com
+
+3. 📊 **Memecoin OG sector breaking out — PEPE +28%, DOGE +12%, market near $3T**
+   What: Sept 22: PEPE +28.4% to $0.00000515, DOGE +12.2% to $0.10. Combined ~$21B. PEPE breaking inverse H&S, volume 2x 20-day avg. WIF breakout volume 32.2M vs 14.1M avg.
+   Coin: PEPE, DOGE, WIF
+   Why: Capital rotating from BTC into higher-beta as regulatory floor builds. PEPE ETF filing by Canary Capital, multiple DOGE ETF apps pending. SEC 2026 guidance classifying memes as "Digital Cultural Assets" removed securities overhang. Meme sector 27.1% of crypto mindshare Q1 2026 — second only to AI at 35.7%. Structural rotation.
+   Source: cryptotimes.io, CoinGecko, crypto-economy.com
+
+4. ⚡ **RWA tokenization explodes past $38B — SEC exemption, DTCC October launch**
+   What: On-chain RWAs $38.86B (Sept 15), +85.2% since start of 2026. SEC 5-year Innovation Exemption Sept 17 for tokenized US stocks. DTCC tokenization service launches Oct. Solana RWA record $4.6B. Tokenized equities +390.4% YTD.
+   Coin: N/A (HBAR, ONDO, CFG)
+   Why: SEC Chairman Atkins issued exemption 2 days after Senate blocked CLARITY Act. DTCC pilot (50+ firms: BlackRock, Goldman, JPMorgan, Ripple Prime) — $114T+ securities clearing moving on-chain. Solana winning RWA chain war: 685K holders, nearly doubled in Sept. SBI + SMFG chose Solana for Japanese RWA.
+   Source: coinalertnews.com, cryptopolitan.com, edgen.tech
+
+5. 🪙 **TAO — AI crypto flagship at $304, subnet fund +76% YTD, YC startup on Bittensor**
+   What: TAO $304.57, -1.14%, $213M vol. Cap $2.5B. Yuma Subnet Fund +76% YTD (outperforming TAO by 46%). ORO (agentic commerce on Bittensor) joining YC Fall 2026. TAO 3 years old — Bitcoin at 3 years was $3.20; TAO is $286. Monte Carlo median: $22,377 per TAO.
+   Coin: TAO
+   Why: Only AI crypto with real revenue ($43M/qtr across 128 subnets) + ETF filings (Grayscale, Bitwise). Subnet economy concentrating — Yuma's fund proves targeted subnet exposure beats holding TAO alone. Nvidia CEO Jensen Huang endorsed Bittensor March 2026. "Decentralized AI infra with real cash flows" — most substantive AI thesis.
+   Source: tao.guide, xrada.com, twstalker, nowprice.io
+
+6. 🪙 **Gram (TON) rebrand complete — Telegram's self-custodial Gram Wallet rolling to 1B+ users**
+   What: TON → GRAM June 15, 2026 (1:1). Telegram largest validator since May 4. Gram Wallet (self-custodial) rolling out since Aug 31. Walt rebranded Sept 28 (300+ assets, trading, yield, stocks/ETFs). GRAM ~$1.59, 80.7% below ATH $8.25.
+   Coin: GRAM (formerly TON)
+   Why: Most direct path to mass crypto adoption — 1B+ users with built-in wallet. Walt handles complex products, Gram handles everyday payments. Advertisers buy ad placements with Gram, channel owners get 50% revenue share. TON v4 sharding (100K+ TPS), Catchain 2.0 (10x throughput).
+   Source: crypto.news, tokenpost.com, cryptoticker.io
+
+— Hermes

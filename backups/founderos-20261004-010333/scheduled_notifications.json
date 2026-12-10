@@ -1,0 +1,18 @@
+[
+  {
+    "id": "2c24c409-8e7a-49e2-a879-8f024b7142f0",
+    "profile_id": "8bc690d8-1739-4b7c-b37c-11c7ff250f91",
+    "telegram_id": "996815240",
+    "scheduled_for": "2026-05-29T23:55:00+00:00",
+    "status": "sent",
+    "created_at": "2026-05-29T23:53:49.233662+00:00"
+  },
+  {
+    "id": "d3a91c9d-3b2b-4bc8-9660-0ce69b107a24",
+    "profile_id": "8bc690d8-1739-4b7c-b37c-11c7ff250f91",
+    "telegram_id": "996815240",
+    "scheduled_for": "2026-05-30T01:05:00+00:00",
+    "status": "sent",
+    "created_at": "2026-05-30T01:03:44.392313+00:00"
+  }
+]

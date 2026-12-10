@@ -1,0 +1,33 @@
+Crypto scan — Tue 29 Sep 2026, 22:00 UTC
+
+1. 🔍 **ZEC privacy narrative — ATH $1,600, ETF era begins**
+   What: Zcash hit a fresh 10-year all-time high near $1,600, up 88% in a month. Grayscale converted its Zcash Trust to a listed spot ETF (ZCSH) on NYSE Arca on Aug 25 — the first US regulated ETF wrapper for a privacy coin. 21Shares launched a Zcash ETP on Euronext Paris/Amsterdam. ZEC rose from outside the top 80 to top 10 crypto by market cap in 2026.
+   Coin: ZEC
+   Why it's running: Perfect storm — institutional validation colliding with a live privacy narrative. Multicoin Capital disclosed a "significant" ZEC position calling it "insurance against Bitcoin." Winklevoss twins-backed Cypherpunk Technologies accumulated ZEC and invested in mining. Naval Ravikant's "Bitcoin is insurance against fiat, Zcash is insurance against Bitcoin" tweet sparked the initial move. Zcash's shielded pool hit a record 30% of circulating supply (5.1M+ ZEC locked) — a supply sink making coins illiquid. The "privacy from AI surveillance" narrative went mainstream as AI chain analysis got dramatically better. An emergency hard fork fixed a critical 4-year-old bug (Orchard pool counterfeiting risk) in June, and the Ironwood upgrade added quantum-resistant positioning. $3.18B daily volume at peak. Privacy coins are the only crypto sector above Bitcoin's October 2025 peak, up 213%.
+   Source: Fortune, CoinDesk, CoinMarketCap, BIT, BeInCrypto, multiple X posts (Naval Ravikant, Tyler Winklevoss, 0xMert)
+
+2. 📊 **TAO — AI crypto flagship with ETF filings + Nvidia endorsement**
+   What: Bittensor's TAO surged 90% in March 2026 to ~$350, with $1B+ daily volume and $3.85B market cap. The network generated $43M in real AI revenue in Q1 2026 across 128 active subnets. Subnet tokens hit $1.5B cumulative valuation. TAO subnet staking surged 833,000% to $620M in one year.
+   Coin: TAO
+   Why it's running: Real revenue + institutional ETF filings + Nvidia CEO endorsement = AI narrative with the most tangible fundamentals. Subnet 3 (Templar) completed Covenant-72B — the largest permissionless decentralized LLM training run in history at 72B parameters, scoring 67.1 MMLU (competitive with Meta's Llama 2 70B), confirmed in a March 2026 arXiv paper. Nvidia CEO Jensen Huang publicly praised Bittensor on the All-In Podcast in March 2026. Grayscale filed for a spot TAO ETF (GTAO) and Bitwise also filed — both could open institutional capital by late 2026. Polychain Capital invested $200M+ across the ecosystem. The dTAO upgrade introduced subnet-specific alpha tokens with internal AMMs. But concentration risk is real: 98.6% of agent payment volume runs through a single stablecoin issuer, and Covenant AI's founder exited citing "decentralization theatre."
+   Source: MEXC, BeInCrypto, TAO Daily, crypto.news, Gate.com, Tangem
+
+3. ⚡ **STONK / StonkFun — Solana's meme-stocks meta**
+   What: STONK token ran ~350% from bottom. StonkFun surpassed both PumpFun ($930K) and HyperLiquid ($867K) in 24h revenue at $1.5M. The playbook: launch memecoins paired with anything — stocks, commodities, other tokens — with transfer taxes paying out in the paired asset. Has 4 ecosystem coins over $10M market cap.
+   Coin: STONK
+   Why it's running: Solana's answer to Robinhood Chain's stock-meme narrative. "Tokenize anything paired with anything" — stocks, pre-IPO shares, currencies, memes. Uses one-sided Raydium CLMM pools instead of bonding curves. Ansem (@blknoiz06) calls tokenized stocks "one of the strongest metas on Solana." The broader "meme-stocks" narrative merges crypto degen culture with equity market culture — echoes of AMC, GME energy on-chain. But X account suspension caused a drop; reinstatement offers potential recovery.
+   Source: Milk Road, Solana Daily, Justin Wu, Ansem, LaunchOnSF, CoinGecko
+
+4. 🪙 **BOBO — cult bear meme migrates ETH → Solana/PumpSwap**
+   What: $BOBO, a bear-themed memecoin launched in 2023 on Ethereum, completed its migration to Solana via PumpSwap in May 2026. The token saw a +2,673% surge over one week during the migration window, reaching ~$33M market cap. The swap ratio: 69,000:1 — deeply on-brand for a coin named after a bear market mascot.
+   Coin: BOBO
+   Why it's running: Old meme with multi-cycle cult status — Bobo the Bear is one of the most recognizable memes in crypto, originating in 2018 on 4chan's /biz/ board. The migration to PumpSwap exposes it to Solana's memecoin liquidity and the Pump.fun discovery mechanism. Supply reduced from 66T (ETH) to 225.6B (SOL) via the 69,000:1 ratio. No clear catalyst identified beyond the migration itself — more of a migration-driven pump than a new story. More than 800 holders, low concentration (top 1 only 7.67%). Currently trading around $0.0087, down from ATH of $0.024.
+   Source: BSCNews, CoinMarketCap, FollowIn, Medium (alek gutmann), NullTX
+
+5. 📈 **AI crypto tokens — sector up 35%, but still 70-90% below highs**
+   What: The AI crypto token sector surged 35% in a single month to $19B total market cap in March 2026 — the only crypto narrative posting positive returns while everything else was red. TAO led with 70%+ gains, FET climbed 55%, RENDER gained 41%. But despite the rally, most major AI coins sit 70-90% below their 2024-2025 ATHs. TAO is down 60% from ATH, NEAR down 77%, ICP down 99%.
+   Coin: AI tokens (TAO, FET, RENDER)
+   Why it's running: The AI narrative is maturing past the "AI agent with a wallet" novelty phase. Real revenue is being generated ($43M/quarter for Bittensor, $18M/quarter for Render). Institutional ETF filings (Grayscale, Bitwise for TAO) are bringing traditional capital. Nvidia's Jensen Huang projected $1 trillion in chip demand by 2027 at GTC. BlackRock's whitepaper "The Machine-Native Economy" put the institution's name on the AI×Crypto thesis — AI agents as structural buyers of stablecoins and blockchain infrastructure. But VC money is prioritizing revenue-backed infrastructure over speculative tokens: 40% of crypto VC funding now goes to AI-adjacent infrastructure. The AI token rally may extend into H2 2026 but internal differentiation will intensify — compute infrastructure plays (TAO, RENDER) have stronger fundamentals than agent-layer tokens (FET).
+   Source: Gate.com, Mitrade, FXStreet, Tangem, TokenTopNews, Grayscale, CoinGecko
+
+— Hermes

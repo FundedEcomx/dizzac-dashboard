@@ -1,0 +1,27 @@
+Crypto scan — Tue 29 Sep 2026, 22:23 UTC
+
+1. 🔍 **ZEC — privacy coin hitting 10-year ATH ~$1,600 (+6,300% from 2024 lows)**
+   What: Zcash surged from outside top 80 to top 10 crypto in 2026. +88% in a month.
+   Coin: ZEC
+   Why it's running: Grayscale launched first US spot Zcash ETF (ZCSH) Aug 25. 21Shares launched Europe's first ZEC ETP Sep 22. Bitwise also filed. Multicoin Capital called ZEC "insurance against Bitcoin." Privacy coin sector tripled to ~$33.6B in a year — ZEC >60% of it. 30% of supply now shielded (Ironwood upgrade July 28). Zashi wallet + NEAR Intents make shielded UX usable. Tachyon folding into Zakura Common for 50K+ private payments/sec. Post-quantum resistance. Narrative: Bitcoin's transparent ledger is becoming a liability as AI surveillance, California wealth-seizure proposals, and EU DAC8 expand — ZEC is the compliant, liquid, ETF-wrapped privacy play.
+   Source: fortune.com; cryptobriefing.com; x.com (Grayscale, EliBenSasson, Arjun Khemani)
+
+2. 📊 **TAO — AI flagship with ETF filings, Nvidia name-drop, 10x analyst targets**
+   What: Bittensor at ~$315, +5.1% today, +27% this week, $338M 24h volume. Reclaimed top AI token spot after 48.2% WoW gain.
+   Coin: TAO
+   Why it's running: Most institutionally-wrapped AI token: Grayscale filed to convert Bittensor Trust (GTAO) to spot ETF. Bitwise filed for TAO Strategy ETF. Europe launched first Staked TAO ETP on SIX Swiss Exchange. Nvidia CEO Jensen Huang publicly mentioned Bittensor — drove social volume spike (Santiment). 21M hard cap, Bitcoin-style halving (first Dec 2025: emissions cut 7,200→3,600 TAO/day), 73% staked = thin float. dTAO making subnets directly investable. Real revenue: Chutes SN64 $1.35M/90d at 85% below AWS. Covenant-72B — largest decentralized LLM pre-training run in history, permissionless on a Bittensor subnet. Polychain, Galaxy, Multicoin back it. Analysts publishing base case $798, bull $1,000+.
+   Source: coingecko.com; x.com (defi_naly, bittingthembits, Eli5DeFi, SantimentData); finance.yahoo.com
+
+3. ⚡ **Bitcoin ETFs — record $2.4B weekly inflow, 7 straight days, YTD flips positive**
+   What: US spot BTC ETFs took $2.39-2.4B in the week ending Sep 25 — biggest weekly haul since Oct 2025. Monday alone: $998.95M (largest single day in 11 months). Flipped 2026 YTD flows positive after being ~$5.8B in the red in mid-July.
+   Coin: BTC
+   Why it's running: Institutional flow cycle back. 7 consecutive inflow days. BlackRock IBIT took $381.4M Monday. Came as BTC broke $87K, posted first weekly close above 50-week MA, $262M shorts squeezed in an hour. ETH ETFs also flipped positive (+$689.9M). Solana ETF funds hit record $86.7M daily Friday. Macro headwinds: 68% odds of Fed Oct hike, Iran war risk — BTC holding ~$84K. Strive bought $94.5M BTC. Bitmine bought $47M ETH (4.9% of supply). Key level: $80K — hold above = institutional bid intact.
+   Source: theblock.co; finance.yahoo.com; x.com (CoinBureau, WuBlockchain); coindesk.com
+
+4. 🪙 **PEPE + WIF — both break multi-month inverse H&S necklines, +40% in 7 days**
+   What: PEPE and WIF each gained 40%+ over 7 days as BTC rallied to $87K. Both cleared necklines on volume ~2x 20-day average. DOGE +18% on double bottom.
+   Coin: PEPE, WIF, DOGE
+   Why it's running: PEPE broke neckline $0.00000456 with 17.65T volume (2x avg), targeting $0.00000935 (+88%). 5th-largest meme, ~$2.05B mcap. WIF broke 9-month inverse H&S neckline $0.2322 with 32.2M volume (2x avg), targeting $0.4319 (+69%). BTC's first 50-week MA close in 45 weeks provided macro lift — memes amplified 2-4x as high-beta squeeze plays. On-chain: PEPE whale addresses >$1M up 12, exchange outflows widening. Whale bought $2.7M WIF+BONK at $3.87 avg. Caveat: spot BTC ETF inflows only $6.21M last week, ETH ETFs -$140M — plumbing not fully back. Tailwinds: SEC's 2026 "Digital Cultural Assets" classification, PEPE Canary Capital ETF filing (April 2026). Meme sector = 27.1% of crypto mindshare Q1 2026, second only to AI.
+   Source: beincrypto.com; woofun.ai; gate.com; x.com (CoinBureau)
+
+— Hermes

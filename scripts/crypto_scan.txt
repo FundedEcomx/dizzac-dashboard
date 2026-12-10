@@ -1,0 +1,51 @@
+Crypto scan — Sunday 20 September 2026, 14:30 UTC
+
+1. 🔍 **TAO surged 100% in March — Bittensor is the AI×Crypto bellwether**
+   What: Bittensor's TAO token nearly doubled to $317, market cap >$3B. Covenant-72B (72B param model trained across 70+ nodes, 67.1 MMLU score) launched. Grayscale filed S-1 for TAO Trust. Subnet staking >$620M. Templar (SN3) up 400%. Jensen Huang referenced it on All-In Podcast. Grayscale + Bitwise ETF filings submitted.
+   Coin: TAO
+   Why it's running: The AI×Crypto narrative is the strongest altcoin story right now. TAO is the dominant AI crypto by market cap and the subnet economy is generating real revenue ($43M in Q1). The halving (Dec 2025) cut emissions. Grayscale raised TAO weight in its AI fund to 43%. With SEC reporting status for the Grayscale TAO Trust, institutional capital now has a regulated on-ramp. This is infrastructure, not just narrative.
+   Source: multiple — computing.net, mexc.com, blockonomi.com, tangem.com
+
+2. 📊 **ZEC exploded 2,496% — privacy narrative enters supercycle**
+   What: Zcash broke $1,000 for first time since 2018, hit $1,290+, now top 10 by market cap (~$20B). Grayscale launched ZCSH — first-ever US privacy coin ETF — reached $314M+ AUM in days. Naval Ravikant's "Zcash is Bitcoin's insurance against AI-era financial profiling" narrative went viral. SEC closed Zcash Foundation investigation Jan 2026. Block time cut 75→25 sec. 30% supply now shielded.
+   Coin: ZEC
+   Why it's running: Privacy is becoming the scarce complement in a transparent crypto world. AI-assisted on-chain analytics turned every ledger into a glass house. ZEC is the only major protocol at the intersection of privacy + compliance (shielded addresses, viewing keys, opt-in privacy). The ETF was the institutional catalyst. The halving last year cut inflation. This is a real narrative, not a meme pump.
+   Source: ainvest.com, gate.com, panewslab.com, z.cash
+
+3. ⚡ **Telegram takes direct control of TON — 1B user distribution play**
+   What: Pavel Durov announced May 4, 2026 that Telegram replaces TON Foundation as primary steward and becomes largest validator. TON doubled from $1.30→$2.89 in days. MTONGA roadmap (Catchain 2.0, fee reduction, validator takeover). Gram Wallet rolling out to 1B+ users from Sept 1, 2026. TON renamed GRAM. Mini-apps hit 100M MAU. TON ecosystem TVL $1.2B.
+   Coin: TON/GRAM
+   Why it's running: Telegram is a 950M-1B user messaging platform formally fusing its entire ecosystem to one blockchain. Gram Wallet is the largest non-custodial wallet rollout in history. The MTONGA validator takeover is the structural catalyst — Telegram now has direct economic stake in TON performance. This is the most concrete consumer crypto distribution story in the market.
+   Source: mexc.com, gate.com, cryptoadventure.com, ton.org
+
+4. 🪙 **Bitcoin smashed $80K — ETF inflows, regulatory clarity, Strategic Reserve**
+   What: BTC surged past $80,000. Spot ETFs recorded $843.6M inflows in single day (BlackRock's IBIT $648M). Nine-session inflow streak totaling ~$2.7B — strongest sustained demand of 2026. CFTC submitted crypto rulemaking framework to White House. House committee approved Strategic Bitcoin Reserve bill (28-21). SEC/CFTC classified 16 tokens as digital commodities (BTC, ETH, SOL, XRP, ADA, LINK, AVAX, DOT, DOGE, SHIB, etc.). GENIUS Act stablecoin framework operational. Tokenized Treasuries crossed $15B.
+   Coin: BTC
+   Why it's running: Three converging catalysts — institutional ETF demand (reversing $1.4B outflows), the most favorable regulatory environment in crypto history (commodity classification, Fed master account for Kraken), and the Strategic Bitcoin Reserve legislation. The GENIUS Act opened the door for tokenized Treasury products as stablecoin reserves. BlackRock added third onchain fund. This is structural, not cyclical.
+   Source: ainvest.com, advalorem.substack.com, phemex.com, cleansky.io
+
+5. 📈 **RWA market hits $46.7B — tokenized Treasuries lead, JPMorgan pilots cross-border settlement**
+   What: Tokenized RWAs reached $46.7B (17.4x in 3 years). US Treasuries dominate at $15.9B+. BlackRock BUIDL crossed $15B AUM (6x from April, 50x since launch). JPMorgan/Mastercard/Ripple/Ondo completed first near-real-time cross-border tokenized Treasury repo settlement. DTCC tokenization service connecting to Stellar (H1 2027). Tokenized equities grew 800% YTD ($9B volume). 76 products, 64,000+ holders. Pantera: only 2.7% of tracked assets are "native" — rest are wrappers.
+   Coin: N/A (sector-wide — potential downstream effects on crypto broadly)
+   Why it's running: Tokenized Treasuries are now crypto's risk-free rate and institutional collateral layer. The GENIUS Act made tokenized Treasuries the eligible reserve asset for stablecoin issuers — that's a permanent demand source. JPMorgan's Kinexys pilot proves the infrastructure works. The next leg is liquidity and utility, not more listings. This is real financial infrastructure being built onchain.
+   Source: edgen.tech, morningstar.com, spark.money, dwf-labs.com
+
+6. 🔍 **NEAR Protocol — AI Agent trading infrastructure, 20.8% single-day surge**
+   What: NEAR surged 20.8% to $3.05. NEAR Intents processed 19M+ swaps, $14B volume across 35 chains. Grayscale filed to convert NEAR Trust to spot ETF. T. Rowe Price ETP includes NEAR. NEAR Intents now bridging to Zcash (privacy assets). Futures open interest at $656M, near YTD high. RSI at 71 — overbought.
+   Coin: NEAR
+   Why it's running: The market is repricing NEAR from "general L1" to "AI Agent trading and settlement infrastructure." NEAR Intents is the killer product — Agents declare a goal, the infrastructure executes cross-chain automatically. The privacy bridge to ZEC connects two hot narratives (AI + privacy). Institutional products (Grayscale ETF, T. Rowe Price ETP) add credibility. The move has leverage behind it — OI and price rising together.
+   Source: crypto.news, blockbeats.news, coinmarketcap.com
+
+7. 🪙 **Memecoin sector — PENGU leads, stock-paired memes emerge, Murad drama**
+   What: PENGU up 60% in 30 days ($416M cap), driven by Schleich figurines partnership. Memecoin sector at $33-34.7B. New narrative categories forming: stock-paired memecoins (STONK/StonkFun — $286M cap, burned $40M+ STONK, pairs against NVDAx/SPYx), AI memecoins, political tokens. Pump.fun crossed $1B lifetime revenue. MemeToro AI agent launchpad (Stage 7 presale). MustStopMurad lost $60M trading SPX6900 but still holds — "muststopmurad" counter-movement emerging as traders front-run his picks. SPX claims $1T target (400,000% upside).
+   Coin: PENGU, STONK, SPX (plus broader sector)
+   Why it's running: Memecoin narrative rotation is real — Dog→Cat→Frog→Political→AI cycles. Stock-paired memecoins are a genuinely new market structure (tokenized attention meets tokenized finance). The Murad drama is character-driven narrative — the "Memecoin Messiah" vs the people he's supposedly exit-liq-ing. STONK's burn mechanism creates a real revenue loop. But thin liquidity (STONK's largest pool = $2.8M vs $250M+ cap) is the risk.
+   Source: finance.yahoo.com, ainvest.com, coinmarketcap.com, cointelegraph.com
+
+8. 🔍 **Render (RNDR) — AI compute revenue overtakes graphics for first time**
+   What: Render Network's AI compute revenue (inference, fine-tuning, training) exceeded traditional 3D rendering revenue for first time — 53/47 split as of March 2026. $38M monthly on-chain revenue. 5,600 active GPU nodes. RNDR trading ~$1.40-1.57, still 90% below 2024 ATH of $13.53. GPU demand from AI labs is the real catalyst — AWS signed 2M more Nvidia GPUs. RNDR priced 15-25% below AWS spot H100 rates. Annualized burn now 800K-1.2M RNDR.
+   Coin: RNDR/RENDER
+   Why it's running: Render is the largest DePIN project on Solana and the GPU supply story is real. AI companies can't buy GPUs fast enough — constrained H100/H200 availability forces mid-size AI companies to decentralized alternatives. Render offers GPU time at a discount to centralized clouds. The revenue pivot from graphics to AI compute is a structural inflection. The price hasn't caught up to the demand yet.
+   Source: hoge.gg, cryptogrowsnews.com, archyde.com, techbullion.com
+
+— Hermes

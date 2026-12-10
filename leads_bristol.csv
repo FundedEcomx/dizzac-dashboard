@@ -1,0 +1,7 @@
+name,tier,score,has_website,phone,email,website,address,postcode,category,city,source_url,note,contacted,reply
+Top Drawer Properties Ltd.,HIGH,5,N,+44 117 9585623,,,"111, Stokes Croft, Bristol",,estate_agent,Bristol,openstreetmap.org (Overpass API),NO WEBSITE - strongest pitch,,
+PLUMBCO Heating Ltd,SOLID,4,N,+44 117 901 2266,,,"220, Kingsway, Bristol, BS5 8NS",BS5 8NS,plumber,Bristol,openstreetmap.org (Overpass API),NO WEBSITE - strongest pitch,,
+Tonic Architecture Ltd,HIGH,3,Y,+44 1179 803515,,https://www.tonicarchitecture.co.uk/,"Station Approach, Bristol, BS1 6QH",BS1 6QH,architect,Bristol,openstreetmap.org (Overpass API),,,
+Stride Treglown Ltd,HIGH,3,Y,+44 117 974 3271,bobwhittington@stridetreglown.com,https://stridetreglown.com/en/contact/bristol.html,"The Promenade, Bristol, BS8 3NE",BS8 3NE,architect,Bristol,openstreetmap.org (Overpass API),,,
+Maple Construction & Design Ltd,SOLID,2,Y,+441179661771,info@mapleconstructionanddesign.co.uk,https://mapleconstructionanddesign.co.uk,"78, Shirehampton Road, Bristol, BS9 2DR",BS9 2DR,builder,Bristol,openstreetmap.org (Overpass API),,,
+J's Autofast Repairs Ltd,low,2,N,+44 117 9681615,,,"Julian Road, Bristol, BS9 1LL",BS9 1LL,car_repair,Bristol,openstreetmap.org (Overpass API),NO WEBSITE - strongest pitch,,
