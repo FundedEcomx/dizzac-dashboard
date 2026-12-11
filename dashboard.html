@@ -1646,9 +1646,6 @@ main { padding: 22px; max-width: 1440px; }
           <option value="huihui_ai/qwen2.5-abliterate:14b">qwen2.5-abliterate 14b (local, abliterated)</option>
           <option value="gemma4:12b">gemma4:12b (local)</option>
         </select>
-        <label class="hint" style="margin:0 0 0 8px;display:flex;align-items:center;gap:6px">
-          <input type="checkbox" id="chatWebSearch" style="width:15px;height:15px;accent-color:#14161a"> Search web
-        </label>
         <label class="hint" style="margin:0 0 0 8px">PROJECT:</label>
         <select id="chatProject" class="chat-sel"><option value="">— no project —</option></select>
         <button class="success small" id="chatNewProject">＋ NEW PROJECT</button>
@@ -1707,7 +1704,7 @@ main { padding: 22px; max-width: 1440px; }
             <p><b>If chat says "not reachable":</b> on the Mac run in Terminal<br>
               <code>./start_all.sh</code><br>
               then reload the page. If still failing, click <b>🔧 Chat diagnostic</b> in the Chat tab.</p>
-            <p><b>Search:</b> turn on <b>Search web</b> in the Chat toolbar. That sends the question to <code>search_proxy.py</code> (Tavily → Ollama) and the answer carries clickable sources. <code>chat_proxy.py</code> on 11435 is the old passthrough and is no longer used.</p>
+
             <p><b>Do I need the laptop running for the dashboard?</b> No - GitHub Pages works anywhere. Only <b>chat</b> needs the Mac (the model runs there).</p>
           </div>
         </div>
@@ -1775,10 +1772,10 @@ main { padding: 22px; max-width: 1440px; }
 const STORAGE_KEY = 'dizzac-dashboard-v4';
 // Set this to your laptop's local IP so your phone can reach the chat proxy.
 // Find it with: ipconfig getifaddr en0  (example below is a placeholder)
-const CHAT_PROXY_HOST = 'http://192.168.1.38:11436';
+const CHAT_PROXY_HOST = 'http://192.168.1.38:11435';
 const IS_LOCAL = ['127.0.0.1', 'localhost', ''].includes(location.hostname) || location.hostname.startsWith('192.168.') || location.hostname.startsWith('10.') || location.hostname.startsWith('172.216.');
 // Use the local address when we're on the laptop, the LAN address when we're on a phone/other device
-const CHAT_PROXY = (location.hostname === '127.0.0.1' || location.hostname === 'localhost') ? 'http://127.0.0.1:11436' : CHAT_PROXY_HOST;
+const CHAT_PROXY = (location.hostname === '127.0.0.1' || location.hostname === 'localhost') ? 'http://127.0.0.1:11435' : CHAT_PROXY_HOST;
 let state = {
   models: [], router: [], tools: [], creds: [], projects: [], skills: [],
   quests: { main: [], ongoing: [] },
@@ -3115,7 +3112,7 @@ async function chatSend() {
 
   state.chat.messages = history;
   input.value = '';
-  status.textContent = 'Searching the web…';
+  status.textContent = 'Waiting for the model…';
   status.className = 'chat-status';
 
   appendBubble('user', msg);
@@ -3129,39 +3126,17 @@ async function chatSend() {
       body: JSON.stringify({
         model,
         messages: history,
-        stream: false,
-        // no max_tokens: gemma4:12b is a reasoning model and burns the budget
-        // on thinking, so a cap comes back as an EMPTY answer. Let it stop on its own.
-        // opt-in web search (see search_proxy.py); the model gets the sources and must cite them
-        web: $('#chatWebSearch').checked,
-        search_depth: 'advanced',
-        max_results: 5
+        stream: false
       })
     });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     const msg = data.choices?.[0]?.message || {};
     let reply = msg.content || '';
-    if (!reply.trim() && !msg.reasoning) reply = '(empty reply — the model used its whole budget thinking. Try again, or switch the model in Settings.)';
-    // Build nodes FIRST and assign textContent last — textContent would wipe them.
-    if (msg.reasoning) {
-      const det = document.createElement('details');
-      det.className = 'thinking';
-      det.innerHTML = '<summary>Thinking (' + msg.reasoning.length + ' chars)</summary><pre>' + escapeHtml(msg.reasoning) + '</pre>';
-      bubble.appendChild(det);
-    }
+    if (!reply.trim()) reply = '(no reply — try again, or switch the model in Settings.)';
     const replyText = document.createTextNode(reply);
     bubble.appendChild(replyText);
-    const sources = Array.isArray(data.web_sources) ? data.web_sources : [];
-    if (sources.length) {
-      const box = document.createElement('div');
-      box.className = 'web-sources';
-      box.innerHTML = '<b>Sources</b>' + sources.map((src, i) =>
-        `<div><a href="${String(src.url || '').replace(/"/g, '&quot;')}" target="_blank" rel="noreferrer">[${i + 1}] ${String(src.title || 'Source')}</a></div>`
-      ).join('');
-      bubble.appendChild(box);
-    }
-    state.chat.messages[state.chat.messages.length - 1] = { role: 'assistant', content: reply, sources: sources, reasoning: msg.reasoning || '' };
+    state.chat.messages[state.chat.messages.length - 1] = { role: 'assistant', content: reply };
     if (projectId) {
       const proj = state.chat.projects.find(p => p.id === projectId);
       if (proj) {
@@ -3208,25 +3183,7 @@ function renderChat() {
       box.innerHTML = '<div class="feed-empty">No messages yet. Ask the local model something below.</div>';
     } else {
       box.innerHTML = '';
-      state.chat.messages.forEach(m => {
-        const bubble = appendBubble(m.role, m.content);
-        if (m.role === 'assistant') {
-          if (m.reasoning) {
-            const det = document.createElement('details');
-            det.className = 'thinking';
-            det.innerHTML = '<summary>Thinking (' + m.reasoning.length + ' chars)</summary><pre>' + escapeHtml(m.reasoning) + '</pre>';
-            bubble.appendChild(det);
-          }
-          if (Array.isArray(m.sources) && m.sources.length) {
-            const box = document.createElement('div');
-            box.className = 'web-sources';
-            box.innerHTML = '<b>Sources</b>' + m.sources.map((src, i) =>
-              `<div><a href="${String(src.url || '').replace(/"/g, '&quot;')}" target="_blank" rel="noreferrer">[${i + 1}] ${String(src.title || 'Source')}</a></div>`
-            ).join('');
-            bubble.appendChild(box);
-          }
-        }
-      });
+      state.chat.messages.forEach(m => appendBubble(m.role, m.content));
     }
   }
 }
