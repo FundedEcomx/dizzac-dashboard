@@ -17,6 +17,12 @@ if ! curl -s -m 2 http://127.0.0.1:11435/v1/models >/dev/null 2>&1; then
   sleep 1
 fi
 
+# serve the dashboard locally so the phone can open it on the LAN
+if ! curl -s -m 2 http://127.0.0.1:8931/dashboard.html >/dev/null 2>&1; then
+  python3 -m http.server 8931 --bind 0.0.0.0 >/tmp/dashboard_serve.log 2>&1 &
+  echo "   dashboard server started (pid $!) on :8931"
+fi
+
 echo ""
 echo "Status:"
 curl -s -m 2 http://127.0.0.1:11435/v1/models >/dev/null 2>&1 && echo "   ✓ chat proxy up" || echo "   ✗ chat proxy down"

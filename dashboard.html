@@ -1644,7 +1644,6 @@ main { padding: 22px; max-width: 1440px; }
         <label class="hint" style="margin:0">MODEL:</label>
         <select id="chatModel" class="chat-sel">
           <option value="huihui_ai/qwen2.5-abliterate:14b">qwen2.5-abliterate 14b (local, abliterated)</option>
-          <option value="gemma4:12b">gemma4:12b (local)</option>
         </select>
         <label class="hint" style="margin:0 0 0 8px">PROJECT:</label>
         <select id="chatProject" class="chat-sel"><option value="">— no project —</option></select>
@@ -1800,7 +1799,6 @@ const DEFAULT_MODELS = [
   {name:"DeepSeek V4.1 Flash",provider:"Cloudflare",ctx:"32K",tags:["free"],free:true},
   {name:"Gemini 4 Hydrogen",provider:"Google AI Studio",ctx:"1M",tags:["free","longctx"],free:true},
   {name:"Gemini 3.8 Flash",provider:"Google AI Studio",ctx:"1M",tags:["free","longctx"],free:true},
-  {name:"gemma4:12b",provider:"Ollama (local)",ctx:"8K",tags:["local"],free:true},
   {name:"huihui qwen2.5-abliterate 14b",provider:"Ollama (local)",ctx:"32K",tags:["local"],free:true},
   {name:"nous-stealth",provider:"Hermes chain",ctx:"128K",tags:["chain"],free:true},
   {name:"space-bunny-alpha",provider:"Hermes chain",ctx:"128K",tags:["chain"],free:true},
@@ -1808,7 +1806,6 @@ const DEFAULT_MODELS = [
 
 const DEFAULT_ROUTER = [
   {step:1,name:"nous-stealth / space-bunny-alpha",provider:"Hermes chain",note:"Primary reasoning"},
-  {step:2,name:"gemma4:12b",provider:"Ollama (custom, 127.0.0.1:11434/v1)",note:"Local fallback"},
   {step:3,name:"huihui qwen2.5-abliterate 14b",provider:"Ollama (local)",note:"Local abliterated fallback"},
   {step:4,name:"gemini-2.5-flash",provider:"Google AI Studio",note:"Cloud fallback"},
   {step:5,name:"openrouter free",provider:"OpenRouter",note:"Final fallback"},
@@ -1820,7 +1817,7 @@ const DEFAULT_TOOLS = [
   {name:"Groq",type:"Inference",status:"working",note:"qwen3.8-27b, gpt-oss-120b, whisper"},
   {name:"Gemini",type:"Inference",status:"working",note:"2.5 Flash + 4 Hydrogen"},
   {name:"OpenRouter",type:"Inference",status:"working",note:"Free tier models"},
-  {name:"Ollama",type:"Local LLM",status:"working",note:"gemma4:12b + huihui qwen2.5-abliterate 14b"},
+  {name:"Ollama",type:"Local LLM",status:"working",note:"huihui qwen2.5-abliterate 14b"},
   {name:"Docker",type:"Containers",status:"off",note:"Daemon disabled"},
   {name:"StarNet",type:"Agent Station",status:"off",note:"UI is roster source of truth"},
   {name:"Hermes Gateway",type:"Telegram",status:"off",note:"launchctl disabled"},
@@ -2327,32 +2324,6 @@ function renderFeed() {
   // home is intentionally minimal; full feed lives in pop-out
   const body = $('#feedBody');
   if (body) renderFeedBody();
-}
-
-function renderFeedBody() {
-  const body = $('#feedBody');
-  if (!body) return;
-  const items = state.liveFeed.slice(0, 60);
-  if (!items.length) {
-    body.innerHTML = '<div class="feed-empty">No events yet. Actions here appear in this feed.</div>';
-    return;
-  }
-  body.innerHTML = items.map(item => {
-    const time = new Date(item.time).toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
-    const important = item.type === 'important';
-    return `<div class="ticker ${important ? 'type-important' : 'type-' + (item.type||'sync')}" ${important ? 'onclick="toggleImportant(this)" style="border-left-color:var(--danger);background:#2a1c1c"' : ''}>
-      <span class="time">${time}</span><span class="type">${(item.type||'').toUpperCase()}</span>${esc(item.message)}
-      ${important && item.meta ? `<div class="fi-more" style="display:none">${esc(item.meta)}</div>` : ''}
-    </div>`;
-  }).join('');
-  // wire important clicks
-  body.querySelectorAll('.ticker.type-important').forEach(el => {
-    el.onclick = () => {
-      const more = el.querySelector('.fi-more');
-      if (more) more.style.display = more.style.display === 'block' ? 'none' : 'block';
-      el.classList.toggle('open');
-    };
-  });
 }
 
 // ---------- tab switching ----------
@@ -3098,19 +3069,23 @@ async function chatSend() {
   const projectId = $('#chatProject').value;
   const status = $('#chatStatus');
 
-  // load project messages if any
-  let history = (state.chat.messages || []).slice(-12).map(m => ({ role: m.role, content: m.content }));
+  // The thread is either the global one OR the selected project's — never both.
+  // If a project is selected, its messages are the conversation; the global
+  // list is untouched so switching projects can't mix threads.
+  let threadKey = projectId ? ('proj:' + projectId) : 'global';
+  let history;
   if (projectId) {
     const proj = (state.chat.projects || []).find(p => p.id === projectId);
-    if (proj && proj.messages) history = proj.messages.slice(-12).map(m => ({ role: m.role, content: m.content }));
+    history = (proj && proj.messages ? proj.messages : []).slice(-20).map(m => ({ role: m.role, content: m.content }));
+  } else {
+    history = (state.chat.messages || []).slice(-20).map(m => ({ role: m.role, content: m.content }));
   }
-  // Ask the abliterated model to reply in English (it otherwise often defaults to another language)
-    if (!history.some(m => m.role === 'system')) {
-      history.unshift({ role: 'system', content: 'You are a helpful assistant. Always reply in English. Keep answers concise unless the user asks for detail.' });
-    }
-    history.push({ role: 'user', content: msg });
+  // Keep the model on English; it otherwise drifts to another language.
+  if (!history.some(m => m.role === 'system')) {
+    history.unshift({ role: 'system', content: 'You are a helpful assistant. Always reply in English. Keep answers concise unless the user asks for detail.' });
+  }
+  history.push({ role: 'user', content: msg });
 
-  state.chat.messages = history;
   input.value = '';
   status.textContent = 'Waiting for the model…';
   status.className = 'chat-status';
@@ -3123,39 +3098,37 @@ async function chatSend() {
     const res = await fetch(CHAT_PROXY + '/v1/chat/completions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model,
-        messages: history,
-        stream: false
-      })
+      body: JSON.stringify({ model, messages: history, stream: false })
     });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    const msg = data.choices?.[0]?.message || {};
-    let reply = msg.content || '';
+    const m = data.choices?.[0]?.message || {};
+    let reply = m.content || '';
     if (!reply.trim()) reply = '(no reply — try again, or switch the model in Settings.)';
-    const replyText = document.createTextNode(reply);
-    bubble.appendChild(replyText);
-    state.chat.messages[state.chat.messages.length - 1] = { role: 'assistant', content: reply };
+
+    // write the exchange back to whichever thread it belongs to
+    const pair = [
+      { role: 'user', content: msg },
+      { role: 'assistant', content: reply },
+    ];
     if (projectId) {
-      const proj = state.chat.projects.find(p => p.id === projectId);
-      if (proj) {
-        proj.messages = (proj.messages || []).concat([
-          { role: 'user', content: msg },
-          { role: 'assistant', content: reply },
-        ]);
-      }
+      const proj = (state.chat.projects || []).find(p => p.id === projectId);
+      if (proj) proj.messages = (proj.messages || []).concat(pair);
+    } else {
+      state.chat.messages = (state.chat.messages || []).concat(pair);
     }
-    status.textContent = 'Done. (local model via search proxy — web replies take ~1-3 min while the model reads sources)';
+
+    bubble.textContent = reply;
+    status.textContent = 'Done. (local model on your Mac)';
     status.className = 'chat-status ok';
     saveState();
+    renderChat();
   } catch (e) {
-    bubble.textContent = '⚠ Could not reach the local model: ' + e.message + '\n\nMake sure Ollama is running on your computer (ollama serve).';
+    bubble.textContent = '⚠ Could not reach the local model: ' + e.message + '\n\nMake sure Ollama is running on your computer (ollama serve) and the proxy is up (./start_all.sh).';
     status.textContent = 'Error: ' + e.message;
     status.className = 'chat-status err';
   }
 }
-
 function appendBubble(role, text) {
   const box = $('#chatMessages');
   const d = document.createElement('div');
@@ -3168,7 +3141,7 @@ function appendBubble(role, text) {
 }
 
 function renderChat() {
-  // populate model select & project select (only if present)
+  // populate model select & project select
   const ms = $('#chatModel');
   if (ms) ms.value = state.chat.model || 'huihui_ai/qwen2.5-abliterate:14b';
   const ps = $('#chatProject');
@@ -3176,18 +3149,25 @@ function renderChat() {
     ps.innerHTML = '<option value="">— no project —</option>' +
       (state.chat.projects || []).map(p => `<option value="${p.id}" ${p.id === state.chat.currentProject ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
   }
-  // render history into chat if it's the active tab
+  // Show the SELECTED THREAD. A project owns its messages; the global list is
+  // only shown when no project is selected. They never overwrite each other.
   if ($('#chatMessages')) {
     const box = $('#chatMessages');
-    if (!state.chat.messages || !state.chat.messages.length) {
+    let thread = [];
+    if (state.chat.currentProject) {
+      const p = (state.chat.projects || []).find(x => x.id === state.chat.currentProject);
+      thread = (p && p.messages) || [];
+    } else {
+      thread = state.chat.messages || [];
+    }
+    if (!thread.length) {
       box.innerHTML = '<div class="feed-empty">No messages yet. Ask the local model something below.</div>';
     } else {
       box.innerHTML = '';
-      state.chat.messages.forEach(m => appendBubble(m.role, m.content));
+      thread.forEach(m => appendBubble(m.role, m.content));
     }
   }
 }
-
 // ---------- wiring ----------
 $('#addQuestBtn').addEventListener('click', () => {
   const title = $('#newQuestTitle').value.trim();
@@ -3252,13 +3232,15 @@ $('#chatInput').addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); chatSend(); }
 });
 $('#chatClear').addEventListener('click', () => {
-  state.chat.messages = [];
   const pid = $('#chatProject').value;
   if (pid) {
-    const p = state.chat.projects.find(x => x.id === pid);
+    // Clear only the active project's thread.
+    const p = state.chat.projects.find(x => x.id === parseInt(pid));
     if (p) p.messages = [];
+  } else {
+    state.chat.messages = [];
   }
-  saveState(); renderChat(); showToast('Chat cleared', 'info');
+  saveState(); renderChat(); showToast('Thread cleared', 'info');
 });
 $('#chatNewProject').addEventListener('click', () => {
   const name = prompt('Project name:');
@@ -3266,16 +3248,13 @@ $('#chatNewProject').addEventListener('click', () => {
   const p = { id: Date.now(), name, messages: [], createdAt: new Date().toISOString() };
   state.chat.projects.push(p);
   state.chat.currentProject = p.id;
-  saveState(); renderChat(); renderChat(); showToast('Project created', 'success');
+  saveState(); renderChat(); showToast('Project created — it is now the active thread.', 'success');
 });
 $('#chatProject').addEventListener('change', e => {
   state.chat.currentProject = e.target.value ? parseInt(e.target.value) : null;
-  // load project messages into view
-  if (state.chat.currentProject) {
-    const p = state.chat.projects.find(x => x.id === state.chat.currentProject);
-    if (p) { state.chat.messages = p.messages || []; }
-  } else state.chat.messages = state.chat.messages || [];
-  saveState(); renderChat();
+  // Switch the visible thread WITHOUT overwriting the global one.
+  renderChat();
+  saveState();
 });
 $('#chatModel').addEventListener('change', e => { state.chat.model = e.target.value; saveState(); });
 
