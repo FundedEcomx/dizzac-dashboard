@@ -971,6 +971,490 @@ main { flex: 1; padding: 16px; max-width: 1500px; margin: 0 auto; width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+
+/* ============================================================
+   2026 PASS — clean layer on top of the same palette.
+   Same colours, no chunky bevels, no pixel font, real type scale.
+   ============================================================ */
+:root {
+  --font: 'Inter', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-size: 15px;
+  --display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  font-size: var(--font-size);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  background: #f2f4f7;
+  color: #14161a;
+}
+::selection { background: #cfe9ff; color: #0b3d5c; }
+
+h1, h2, h3, h4 { font-family: var(--display); letter-spacing: -0.02em; font-weight: 700; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.25rem; }
+h3, .card-title { font-size: 1rem; }
+
+button, .btn, .button {
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  background: #ffffff;
+  color: #14161a;
+  border: 1px solid #d5d9e0;
+  box-shadow: 0 1px 1px rgba(16,24,40,0.04);
+  padding: 9px 15px;
+  border-radius: 9px;
+  text-shadow: none;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.05s;
+}
+button:hover, .btn:hover { background: #f7f9fc; border-color: #b9c0cc; outline: none; }
+button:active, .btn:active { transform: translateY(1px); box-shadow: none; }
+button:disabled, .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+button.primary, .btn.primary { background: #14161a; border-color: #14161a; color: #fff; }
+button.primary:hover, .btn.primary:hover { background: #262a33; border-color: #262a33; }
+button.success, .btn.success { background: #15803d; border-color: #15803d; color: #fff; }
+button.success:hover { background: #167035; }
+button.danger, .btn.danger { background: #fff; border-color: #e3b4b4; color: #b42318; }
+button.danger:hover { background: #fef3f2; border-color: #d9a5a0; }
+button.small, .btn.small { font-size: 0.8rem; padding: 6px 11px; border-radius: 7px; }
+
+/* panels: flat, generous, no bevels */
+.card, .panel, .mc-panel {
+  background: #ffffff;
+  border: 1px solid #e4e7ec;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(16,24,40,0.05);
+  padding: 20px;
+  color: #14161a;
+  image-rendering: auto;
+}
+.card.dark-panel, .panel-dark, .mc-panel-dark { background: #14161a; color: #e8eaed; }
+.card > h3, .card > .card-title { color: #14161a; text-shadow: none; }
+.card.dark-panel > h3, .card.dark-panel > .card-title { color: #fff; }
+.card > h3::before { display: none; }
+
+.hint { color: #5a6270; font-size: 0.9rem; line-height: 1.55; }
+.feed-empty { color: #6b7280; font-size: 0.92rem; padding: 12px 0; }
+
+/* header — sticky, translucent, clean */
+header {
+  background: rgba(255,255,255,0.86);
+  border-bottom: 1px solid #e4e7ec;
+  box-shadow: none;
+  padding: 12px 22px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+header h1 { font-size: 1.12rem; color: #14161a; text-shadow: none; display: flex; align-items: center; gap: 10px; }
+header h1 .block-icon {
+  width: 26px; height: 26px;
+  background: #14161a;
+  border: none;
+  border-radius: 7px;
+  box-shadow: none;
+  font-size: 14px;
+  color: #fff;
+}
+header .meta { color: #5a6270; text-shadow: none; font-size: 0.85rem; }
+header .meta .dot { width: 8px; height: 8px; background: #15803d; border-radius: 999px; border: none; }
+header .meta .today { color: #14161a; font-weight: 600; }
+header .actions { gap: 8px; }
+
+/* tabs — pills */
+.tabs {
+  display: flex;
+  background: #ffffff;
+  border-bottom: 1px solid #e4e7ec;
+  padding: 10px 22px;
+  gap: 6px;
+  position: sticky;
+  top: 0;
+  box-shadow: none;
+  overflow-x: auto;
+  z-index: 90;
+}
+.tab-btn {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  background: #f2f4f7;
+  color: #3a4048;
+  border: 1px solid transparent;
+  box-shadow: none;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-shadow: none;
+}
+.tab-btn:hover { background: #e8ebf0; color: #14161a; outline: none; }
+.tab-btn.active {
+  background: #14161a;
+  color: #fff;
+  outline: none;
+  box-shadow: none;
+}
+.tab-btn .count { background: rgba(0,0,0,0.12); color: inherit; border: none; padding: 1px 8px; font-size: 0.75rem; border-radius: 999px; }
+.tab-btn.active .count { background: rgba(255,255,255,0.22); color: #fff; }
+.tab-btn .badge-expire { background: #b42318; color: #fff; border: none; text-shadow: none; }
+
+main { padding: 22px; max-width: 1440px; }
+.tab-panel.active { animation: none; }
+
+/* icons in titles: fine, no blocky bevel */
+.card > .card-title { display: flex; align-items: center; gap: 8px; }
+
+/* widgets — iPhone grid, not inventory cards */
+.widgets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.widget {
+  background: #ffffff;
+  border: 1px solid #e4e7ec;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(16,24,40,0.05);
+  padding: 14px 15px 15px;
+  position: relative;
+  color: #14161a;
+  transition: box-shadow 0.15s;
+}
+.widget:hover { box-shadow: 0 4px 14px rgba(16,24,40,0.09); }
+.widget.minimized .widget-body { display: none; }
+.widget-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-right: 58px; }
+.widget-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5a6270; text-shadow: none; }
+.widget-controls { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
+.widget-controls button {
+  font-size: 14px; line-height: 1; padding: 5px 7px;
+  background: #f2f4f7; border: 1px solid #e4e7ec; border-radius: 7px;
+  color: #3a4048; box-shadow: none;
+}
+.widget-controls button:hover { background: #e4e7ec; }
+.widget-body { font-size: 0.92rem; color: #1f2430; }
+.widget-body .w-row { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid #eef0f3; font-size: 0.9rem; }
+.widget-body .w-row:last-child { border-bottom: none; }
+.widget-body .w-row b { color: #14161a; }
+
+/* widget tray (iPhone-style: hidden until you tap WIDGETS) */
+.widgets-tray {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 16px);
+  width: min(760px, calc(100vw - 40px));
+  background: #ffffff;
+  border: 1px solid #d5d9e0;
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgba(16,24,40,0.22);
+  padding: 18px;
+  z-index: 400;
+  display: none;
+}
+.widgets-tray.open { display: block; animation: trayUp 0.18s ease-out; }
+@keyframes trayUp { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.widgets-tray h3 { font-size: 0.95rem; margin-bottom: 4px; color: #14161a; }
+.widgets-tray .tw-sub { font-size: 0.82rem; color: #5a6270; margin-bottom: 12px; }
+.tw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.tw-item {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  text-align: left;
+  padding: 12px;
+  background: #f7f9fc;
+  border: 1px solid #e4e7ec;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #14161a;
+}
+.tw-item:hover { background: #eef2f7; border-color: #b9c0cc; }
+.tw-item span { font-size: 0.72rem; font-weight: 500; color: #5a6270; }
+.tw-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tw-count { font-size: 0.8rem; color: #5a6270; }
+
+/* live feed — clean, tappable rows, real data */
+.feed-popout {
+  top: 62px;
+  right: 16px;
+  width: 440px;
+  max-width: calc(100vw - 32px);
+  max-height: min(78vh, 720px);
+  background: #ffffff;
+  border: 1px solid #d5d9e0;
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(16,24,40,0.28);
+  overflow: hidden;
+  z-index: 500;
+}
+.feed-popout .fp-header {
+  background: #ffffff;
+  color: #14161a;
+  border-bottom: 1px solid #e4e7ec;
+  box-shadow: none;
+  font-size: 1rem;
+  text-shadow: none;
+  padding: 13px 16px;
+  font-weight: 700;
+}
+.feed-popout .fp-body { background: #ffffff; padding: 10px; }
+.feed-popout .fp-footer { background: #fafbfc; color: #5a6270; border-top: 1px solid #e4e7ec; font-size: 0.78rem; padding: 9px 14px; }
+
+.ticker {
+  background: #ffffff;
+  border: 1px solid #e4e7ec;
+  border-left: 3px solid #d5d9e0;
+  border-radius: 10px;
+  box-shadow: none;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  color: #1f2430;
+  margin-bottom: 7px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.ticker:hover { background: #fafbfc; border-color: #b9c0cc; outline: none; }
+.ticker .time { color: #6b7280; font-variant-numeric: tabular-nums; margin-right: 8px; font-size: 0.78rem; }
+.ticker .type { font-weight: 700; margin-right: 6px; font-size: 0.72rem; letter-spacing: 0.04em; }
+.ticker.type-quest { border-left-color: #2f6fed; }
+.ticker.type-opp { border-left-color: #b54708; }
+.ticker.type-farm { border-left-color: #15803d; }
+.ticker.type-alert { border-left-color: #b42318; }
+.ticker.type-sync { border-left-color: #6b7280; }
+.ticker.type-important {
+  border-left-color: #b42318;
+  background: #fef3f2;
+  color: #7a1c15;
+}
+.ticker.type-important .fi-flag { display: block; font-size: 0.75rem; color: #b42318; }
+.fi-more {
+  display: none;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed #f0b8b2;
+  font-size: 0.86rem;
+  color: #7a1c15;
+  white-space: pre-wrap;
+}
+.feed-important.open .fi-more { display: block; }
+
+/* feed rows with actions */
+.feed-item { display: block; width: 100%; text-align: left; }
+.ticker .fi-actions { display: flex; gap: 6px; margin-top: 8px; }
+.ticker .fi-actions button { font-size: 0.76rem; padding: 4px 9px; border-radius: 7px; }
+.fi-meta { color: #5a6270; font-size: 0.8rem; margin-top: 3px; }
+
+/* live source line on each feed row */
+.fi-src { color: #6b7280; font-size: 0.72rem; margin-top: 2px; }
+
+/* opp card: modern, still legible */
+.opportunity {
+  background: #ffffff;
+  border: 1px solid #e4e7ec;
+  border-left: 4px solid #2f6fed;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(16,24,40,0.05);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  color: #14161a;
+}
+.opportunity.priority-high { border-left-color: #b54708; }
+.opportunity.priority-urgent { border-left-color: #b42318; }
+.opportunity.expires { animation: none; }
+.opp-header { margin-bottom: 8px; }
+.opp-title { font-size: 1.02rem; color: #14161a; }
+.opp-time { color: #5a6270; font-size: 0.85rem; }
+.opp-details { gap: 7px; margin-bottom: 9px; }
+.opp-detail { background: #f7f9fc; border: 1px solid #e4e7ec; border-radius: 9px; box-shadow: none; padding: 7px 10px; }
+.opp-detail-label { color: #5a6270; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.opp-detail-value { color: #14161a; }
+.opp-desc { color: #3a4048; font-size: 0.9rem; }
+.opp-actions button { font-size: 0.84rem; padding: 7px 12px; border-radius: 8px; }
+.countdown {
+  background: #f2f4f7; border: 1px solid #e4e7ec; border-radius: 999px;
+  box-shadow: none; color: #14161a; font-size: 0.82rem; padding: 4px 11px;
+}
+.countdown.live { color: #15803d; }
+.countdown.warn { color: #b54708; }
+.countdown.expired { color: #b42318; }
+
+/* chat — clean cards */
+.chat-wrap { height: calc(100vh - 250px); min-height: 440px; }
+.chat-messages {
+  background: #f7f9fc;
+  border: 1px solid #e4e7ec;
+  border-radius: 14px;
+  box-shadow: none;
+  padding: 16px;
+}
+.chat-msg { gap: 10px; }
+.chat-msg .avatar {
+  width: 32px; height: 32px;
+  background: #ffffff;
+  border: 1px solid #e4e7ec;
+  border-radius: 50%;
+  box-shadow: none;
+  font-size: 15px;
+  color: #14161a;
+  text-shadow: none;
+}
+.chat-msg.user .avatar { background: #14161a; border-color: #14161a; color: #fff; }
+.chat-bubble {
+  background: #ffffff;
+  border: 1px solid #e4e7ec;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  padding: 11px 14px;
+  max-width: 85%;
+}
+.chat-msg.assistant .chat-bubble { background: #ffffff; color: #14161a; }
+.chat-msg.user .chat-bubble { background: #14161a; color: #ffffff; border-color: #14161a; }
+.chat-input-row textarea {
+  background: #ffffff;
+  border: 1px solid #d5d9e0;
+  border-radius: 11px;
+  box-shadow: none;
+  color: #14161a;
+  font-size: 0.95rem;
+  padding: 11px 13px;
+}
+.chat-sel {
+  background: #ffffff;
+  border: 1px solid #d5d9e0;
+  border-radius: 9px;
+  box-shadow: none;
+  color: #14161a;
+  font-size: 0.88rem;
+  padding: 8px 10px;
+}
+.chat-status { color: #5a6270; text-shadow: none; font-size: 0.84rem; }
+.chat-status.ok { color: #15803d; }
+.chat-status.err { color: #b42318; }
+.web-sources {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #e4e7ec;
+  font-size: 0.78rem;
+  color: #5a6270;
+}
+.web-sources b { color: #14161a; display: block; margin-bottom: 4px; }
+.web-sources a { color: #2f6fed; text-decoration: none; }
+.web-sources a:hover { text-decoration: underline; }
+
+/* model cards: quieter */
+.model-card { background: #ffffff; border: 1px solid #e4e7ec; box-shadow: 0 1px 2px rgba(16,24,40,0.05); color: #14161a; }
+.model-card:hover { background: #fafbfc; outline: none; }
+.model-card.selected { background: #eef4ff; outline: 2px solid #2f6fed; }
+.model-card .name { color: #14161a; }
+.model-card .provider { color: #5a6270; }
+
+/* creds, quests, farms: keep but flatter */
+.cred-status.ok { background: #dcfce7; color: #14532d; }
+.cred-status.missing { background: #fee2e2; color: #991b1b; }
+.sync-tile { background: #f7f9fc; border: 1px solid #e4e7ec; box-shadow: none; border-radius: 12px; }
+.sync-tile .lbl { color: #5a6270; }
+.sync-tile .val { color: #14161a; }
+.sync-tile .val.ok { color: #15803d; }
+.sync-tile .val.warn { color: #b54708; }
+.sync-tile .val.bad { color: #b42318; }
+.sync-item { background: #ffffff; border: 1px solid #e4e7ec; box-shadow: none; border-radius: 11px; }
+.sync-item:hover { background: #fafbfc; outline: none; }
+.sync-item.behind { border-left: 4px solid #b42318; }
+.sync-item.ahead { border-left: 4px solid #15803d; }
+.sync-item.on-track { border-left: 4px solid #2f6fed; }
+.sync-label, .sync-value { color: #14161a; }
+.sync-value.neg { color: #b42318; }
+.sync-value.pos { color: #15803d; }
+.sync-value.muted { color: #5a6270; }
+
+.farm { background: #ffffff; border: 1px solid #e4e7ec; box-shadow: 0 1px 2px rgba(16,24,40,0.05); border-radius: 12px; color: #14161a; }
+.farm.running { border-left: 4px solid #15803d; }
+.farm.constructing { border-left: 4px solid #b54708; }
+.farm-name { color: #14161a; }
+.farm-status.constructing { background: #ffedd5; color: #9a3412; }
+.farm-status.running { background: #dcfce7; color: #14532d; }
+.farm-status.paused { background: #f2f4f7; color: #3a4048; }
+.farm-status.stopped { background: #fee2e2; color: #991b1b; }
+.farm-stat { background: #f7f9fc; border: 1px solid #e4e7ec; box-shadow: none; border-radius: 10px; }
+.farm-stat-value { color: #14161a; }
+.farm-stat-label { color: #5a6270; }
+.farm-next { background: #f7f9fc; border: 1px dashed #d5d9e0; color: #14161a; }
+.farm-log { background: #f7f9fc; border-top: 1px solid #e4e7ec; color: #3a4048; }
+
+.quest-row { background: #ffffff; border: 1px solid #e4e7ec; box-shadow: none; border-radius: 11px; color: #14161a; }
+.quest-row:hover { background: #fafbfc; outline: none; }
+.quest-row .q-icon { background: #f2f4f7; border: 1px solid #e4e7ec; box-shadow: none; color: #14161a; text-shadow: none; }
+.quest-row.ongoing .q-icon { background: #eef4ff; }
+.quest-row.done .q-icon { background: #dcfce7; }
+.quest-row .q-title, .quest-row .q-pct { color: #14161a; }
+.quest-row .q-sub { color: #5a6270; }
+.quest-row .q-bar { background: #eef0f3; border: 1px solid #e4e7ec; box-shadow: none; }
+.quest-row .q-bar > div { background: #2f6fed; }
+.quest-row.ongoing .q-bar > div { background: #2f6fed; }
+.quest-row.done .q-bar > div { background: #15803d; }
+.quest-steps { background: #f7f9fc; border: 1px solid #e4e7ec; border-top: none; box-shadow: none; color: #14161a; }
+.quest-steps .step .tick { background: #ffffff; border: 1px solid #d5d9e0; }
+.quest-steps .step.done .tick { background: #dcfce7; }
+.quest-steps .step.done { color: #6b7280; }
+.quest-steps .step b { color: #14161a; }
+
+/* dropdown sections flatter */
+.dropdown-section { background: #ffffff; border: 1px solid #e4e7ec; box-shadow: none; border-radius: 12px; margin-bottom: 8px; }
+.dropdown-section.active { background: #ffffff; }
+.dropdown-toggle { background: #ffffff; color: #14161a; text-shadow: none; font-size: 0.92rem; border-radius: 12px; }
+.dropdown-toggle:hover { background: #f7f9fc; color: #14161a; outline: none; }
+.dropdown-section.active .dropdown-toggle { background: #14161a; color: #fff; }
+.dropdown-content { background: #ffffff; color: #1f2430; }
+
+/* toast */
+.toast {
+  background: #ffffff;
+  color: #14161a;
+  border: 1px solid #d5d9e0;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(16,24,40,0.18);
+  text-shadow: none;
+  font-size: 0.88rem;
+  max-width: 360px;
+}
+.toast.success { border-left: 4px solid #15803d; }
+.toast.error { border-left: 4px solid #b42318; }
+.toast.info { border-left: 4px solid #2f6fed; }
+
+/* modal */
+.modal-overlay { background: rgba(16,24,40,0.45); }
+.modal { background: #ffffff; border: 1px solid #d5d9e0; border-radius: 16px; box-shadow: 0 24px 64px rgba(16,24,40,0.28); color: #14161a; max-width: 560px; }
+.modal h2 { color: #14161a; text-shadow: none; font-size: 1.15rem; }
+.modal label { color: #3a4048; }
+.modal input, .modal select, .modal textarea { background: #ffffff; color: #14161a; border: 1px solid #d5d9e0; box-shadow: none; border-radius: 9px; }
+
+/* scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f2f4f7; box-shadow: none; }
+::-webkit-scrollbar-thumb { background: #c8ccd4; border: 2px solid #f2f4f7; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #aab0ba; }
+
+/* drag handles & widget tray polish */
+.widget { touch-action: none; }
+.widget[data-movable="1"]:active { cursor: grabbing; }
+.widget .widget-controls button:first-child::after { content: ''; }
+
+/* mobile */
+@media (max-width: 640px) {
+  header { padding: 10px 14px; }
+  header h1 { font-size: 1rem; }
+  .tabs { padding: 8px 14px; top: 0; }
+  main { padding: 14px; }
+  .feed-popout { top: 56px; left: 12px; right: 12px; width: auto; }
+  .chat-wrap { height: calc(100vh - 220px); min-height: 400px; }
+  .widgets-tray { bottom: 16px; }
+}
 </style>
 </head>
 <body>
@@ -982,21 +1466,20 @@ main { flex: 1; padding: 16px; max-width: 1500px; margin: 0 auto; width: 100%; }
     <span class="today" id="todayDisplay">—</span>
   </div>
   <div class="actions">
-    <button id="feedToggle">📡 LIVE FEED</button>
-    <button id="refreshModelsBtn">🔄 REFRESH MODELS</button>
-    <button id="saveBtn">💾 SAVE</button>
-    <button id="syncBtn">☁ SYNC</button>
+    <button id="feedToggle">📡 Live feed</button>
+    <button id="widgetsToggle">▣ Widgets</button>
+    <button id="saveBtn">💾 Save</button>
+    <button id="syncBtn">☁ Sync</button>
   </div>
 </header>
 
 <div class="tabs" role="tablist">
-  <button class="tab-btn active" role="tab" data-tab="home">🏠 HOME</button>
-  <button class="tab-btn" role="tab" data-tab="quests">📜 QUESTS <span class="count" id="questCount">0</span></button>
-  <button class="tab-btn" role="tab" data-tab="opportunities">🎯 OPPORTUNITIES <span class="count" id="oppCount">0</span><span class="badge-expire" id="expireBadge" style="display:none">!</span></button>
-  <button class="tab-btn" role="tab" data-tab="farms">🌾 FARMS <span class="count" id="farmCount">0</span></button>
-  <button class="tab-btn" role="tab" data-tab="chat">💬 CHAT</button>
-  <button class="tab-btn" role="tab" data-tab="models">📦 MODELS</button>
-  <button class="tab-btn" role="tab" data-tab="more">🔧 MORE</button>
+  <button class="tab-btn active" role="tab" data-tab="home">Home</button>
+  <button class="tab-btn" role="tab" data-tab="quests">Quests <span class="count" id="questCount">0</span></button>
+  <button class="tab-btn" role="tab" data-tab="opportunities">Opportunities <span class="count" id="oppCount">0</span><span class="badge-expire" id="expireBadge" style="display:none">!</span></button>
+  <button class="tab-btn" role="tab" data-tab="farms">Farms <span class="count" id="farmCount">0</span></button>
+  <button class="tab-btn" role="tab" data-tab="chat">Chat</button>
+  <button class="tab-btn" role="tab" data-tab="more">Settings</button>
 </div>
 
 <main>
@@ -1015,15 +1498,16 @@ main { flex: 1; padding: 16px; max-width: 1500px; margin: 0 auto; width: 100%; }
     </div>
 
     <div class="card">
-      <div class="card-title">📌 WIDGETS</div>
+      <div class="card-title">🧰 STACK <span class="hint" style="margin:0;font-weight:500">what's working right now</span></div>
+      <div id="stackSummary"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📌 Widgets</div>
       <div class="widgets-grid" id="widgetsGrid"></div>
-      <div class="hint">Add widgets, minimise them, pop them out, or delete them. Your layout is saved. To-do widgets each have their own input and Add button.</div>
-      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-        <button class="small" onclick="addWidget('todo')">➕ TO-DO</button>
-        <button class="small" onclick="addWidget('stats')">📊 STATS</button>
-        <button class="small" onclick="addWidget('feed')">📡 FEED</button>
-        <button class="small" onclick="addWidget('notes')">📝 NOTES</button>
-        <button class="small" onclick="addWidget('custom')">✏️ CUSTOM</button>
+      <div class="hint">Tap <b>▣ Widgets</b> in the header (or the button below) to add, move, resize or remove widgets. Your layout is saved automatically.</div>
+      <div style="margin-top:12px">
+        <button class="small" id="addWidgetFromHome">＋ Add widget</button>
       </div>
     </div>
 
@@ -1162,6 +1646,9 @@ main { flex: 1; padding: 16px; max-width: 1500px; margin: 0 auto; width: 100%; }
           <option value="huihui_ai/qwen2.5-abliterate:14b">qwen2.5-abliterate 14b (local, abliterated)</option>
           <option value="gemma4:12b">gemma4:12b (local)</option>
         </select>
+        <label class="hint" style="margin:0 0 0 8px;display:flex;align-items:center;gap:6px">
+          <input type="checkbox" id="chatWebSearch" style="width:15px;height:15px;accent-color:#14161a"> Search web
+        </label>
         <label class="hint" style="margin:0 0 0 8px">PROJECT:</label>
         <select id="chatProject" class="chat-sel"><option value="">— no project —</option></select>
         <button class="success small" id="chatNewProject">＋ NEW PROJECT</button>
@@ -1178,41 +1665,10 @@ main { flex: 1; padding: 16px; max-width: 1500px; margin: 0 auto; width: 100%; }
     </div>
   </section>
 
-  <!-- ============ MODELS ============ -->
-  <section class="tab-panel" id="tab-models" role="tabpanel">
-    <div class="card">
-      <div class="card-title">📦 FREE TIER MODELS — WHAT THIS LIST IS</div>
-      <p class="hint" style="margin-top:-6px;margin-bottom:10px">This is a <b>reference list</b> of free-tier models available through OpenRouter / Groq / Google / your own Ollama. <b>Browsing it does not use them.</b> To actually use one, you pick it in a chat/tool configured for it — the dashboard can't send messages to a model just by you clicking it here. Model <i>selection</i> for your own workflows lives in your Hermes settings (model router). Use <b>Refresh Models</b> to pull the latest free list from the OpenRouter API.</p>
-      <div class="grid grid-3" id="modelsGrid"></div>
-      <div class="hint">Showing <span id="modelCount">0</span> models. Green left border = free.</div>
-    </div>
-    <div class="card dark-panel">
-      <div class="card-title">🔀 MODEL ROUTER (FALLBACK ORDER)</div>
-      <p class="hint" style="margin-top:-6px;margin-bottom:10px;color:#c0c0c0">This is the order Hermes tries models in when you send it a message. First working one answers.</p>
-      <div class="grid grid-2" id="routerGrid"></div>
-    </div>
-    <div class="card">
-      <div class="card-title">🔧 APIs & SERVICES</div>
-      <div class="grid grid-3" id="toolsGrid"></div>
-    </div>
-    <div class="card">
-      <div class="card-title">🔐 API KEYS & SECRETS</div>
-      <div id="credsList"></div>
-    </div>
-    <div class="card">
-      <div class="card-title">📁 ACTIVE PROJECTS</div>
-      <div class="grid grid-2" id="projectsGrid"></div>
-    </div>
-    <div class="card">
-      <div class="card-title">🧠 HERMES SKILLS</div>
-      <div class="grid grid-3" id="skillsGrid"></div>
-    </div>
-  </section>
-
   <!-- ============ MORE ============ -->
   <section class="tab-panel" id="tab-more" role="tabpanel">
     <div class="card">
-      <div class="card-title">🗂️ MORE DETAILS (DROPDOWNS)</div>
+      <div class="card-title">⚙️ Settings — details & credentials</div>
 
       <div class="dropdown-section">
         <button class="dropdown-toggle">🔐 CREDENTIALS & SECRETS <span class="dropdown-arrow">▶</span></button>
@@ -1251,6 +1707,7 @@ main { flex: 1; padding: 16px; max-width: 1500px; margin: 0 auto; width: 100%; }
             <p><b>If chat says "not reachable":</b> on the Mac run in Terminal<br>
               <code>./start_all.sh</code><br>
               then reload the page. If still failing, click <b>🔧 Chat diagnostic</b> in the Chat tab.</p>
+            <p><b>Search:</b> turn on <b>Search web</b> in the Chat toolbar. That sends the question to <code>search_proxy.py</code> (Tavily → Ollama) and the answer carries clickable sources. <code>chat_proxy.py</code> on 11435 is the old passthrough and is no longer used.</p>
             <p><b>Do I need the laptop running for the dashboard?</b> No - GitHub Pages works anywhere. Only <b>chat</b> needs the Mac (the model runs there).</p>
           </div>
         </div>
@@ -1281,6 +1738,25 @@ main { flex: 1; padding: 16px; max-width: 1500px; margin: 0 auto; width: 100%; }
   <div class="fp-footer">Click a red IMPORTANT item to read more. Auto-refreshes.</div>
 </div>
 
+
+<!-- ============ WIDGETS TRAY (iPhone-style add widgets) ============ -->
+<div class="widgets-tray" id="widgetsTray" role="dialog" aria-label="Add widgets">
+  <h3>Add a widget</h3>
+  <div class="tw-sub">Pick one, then drag it around or resize it from the widget itself.</div>
+  <div class="tw-grid">
+    <button class="tw-item" data-add-widget="todo">✓ To-do <span>Checklist</span></button>
+    <button class="tw-item" data-add-widget="stats">📊 Stats <span>Progress at a glance</span></button>
+    <button class="tw-item" data-add-widget="feed">📡 Live feed <span>Recent events</span></button>
+    <button class="tw-item" data-add-widget="notes">📝 Notes <span>Free text</span></button>
+    <button class="tw-item" data-add-widget="custom">✏️ Custom <span>Your own text</span></button>
+  </div>
+  <div class="tw-actions">
+    <span class="tw-count" id="trayCount">0 widgets</span>
+    <span style="flex:1"></span>
+    <button class="small" id="trayClose">Done</button>
+  </div>
+</div>
+
 <div class="toast-container" id="toastContainer"></div>
 
 <div class="modal-overlay" id="modalOverlay">
@@ -1299,10 +1775,10 @@ main { flex: 1; padding: 16px; max-width: 1500px; margin: 0 auto; width: 100%; }
 const STORAGE_KEY = 'dizzac-dashboard-v4';
 // Set this to your laptop's local IP so your phone can reach the chat proxy.
 // Find it with: ipconfig getifaddr en0  (example below is a placeholder)
-const CHAT_PROXY_HOST = 'http://192.168.1.38:11435';
+const CHAT_PROXY_HOST = 'http://192.168.1.38:11436';
 const IS_LOCAL = ['127.0.0.1', 'localhost', ''].includes(location.hostname) || location.hostname.startsWith('192.168.') || location.hostname.startsWith('10.') || location.hostname.startsWith('172.216.');
 // Use the local address when we're on the laptop, the LAN address when we're on a phone/other device
-const CHAT_PROXY = (location.hostname === '127.0.0.1' || location.hostname === 'localhost') ? 'http://127.0.0.1:11435' : CHAT_PROXY_HOST;
+const CHAT_PROXY = (location.hostname === '127.0.0.1' || location.hostname === 'localhost') ? 'http://127.0.0.1:11436' : CHAT_PROXY_HOST;
 let state = {
   models: [], router: [], tools: [], creds: [], projects: [], skills: [],
   quests: { main: [], ongoing: [] },
@@ -1581,11 +2057,84 @@ function openModal(title, body, onConfirm) {
   $('#modalCancel').onclick = cleanup;
 }
 
-function addFeedItem(type, message, meta) {
-  state.liveFeed.unshift({ time: new Date().toISOString(), type, message, meta: meta || '' });
+function addFeedItem(type, message, meta, sources, actions, oppId) {
+  state.liveFeed.unshift({
+    time: new Date().toISOString(),
+    type,
+    message,
+    meta: meta || '',
+    sources: sources || [],
+    actions: actions || [],
+    oppId: oppId || null,
+  });
   if (state.liveFeed.length > 100) state.liveFeed.pop();
   renderFeed();
-  if (type === 'important') renderFeedBody();
+  renderFeedBody();
+}
+
+// ---------- live data sources (real information, not just local clicks) ----------
+function escapeHtml(t) {
+  return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+ function nowIso() { return new Date().toISOString(); }
+
+function feedSource(url, title) {
+  return { url: url || '', title: title || '' };
+}
+
+// Add a feed entry that carries links, so clicking it opens the source / detail.
+function feedEvent(type, message, meta, sources, actions, oppId) {
+  addFeedItem(type, message, meta || '', sources || [], actions || [], oppId);
+}
+
+// Render feed rows with optional meta + clickable source links + actions.
+function renderFeedBody() {
+  const body = $('#feedBody');
+  if (!body) return;
+  const items = state.liveFeed.slice(0, 60);
+  if (!items.length) {
+    body.innerHTML = '<div class="feed-empty">No events yet. Opportunities and quests add up here as they move.</div>';
+    return;
+  }
+  body.innerHTML = items.map(item => {
+    const d = new Date(item.time);
+    const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const important = item.type === 'important';
+    const oppId = item.oppId || null;
+    const sources = item.sources || [];
+    const actions = item.actions || [];
+    return `
+      <div class="ticker ${important ? 'type-important' : 'type-' + (item.type || 'sync')}" ${important ? 'data-important="1"' : ''} ${oppId ? `data-opp-id="${oppId}"` : ''}>
+        <span class="time">${time}</span><span class="type">${(item.type || 'sync').toUpperCase()}</span>${esc(item.message)}
+        ${item.meta ? `<div class="fi-more"${important ? '' : ' style="display:none"'}>${esc(item.meta)}</div>` : ''}
+        ${sources.length ? `<div class="fi-src">${sources.map((src, i) => src.url
+          ? `<a href="${String(src.url).replace(/"/g, '&quot;')}" target="_blank" rel="noreferrer">[${i + 1}] ${esc(src.title || 'source')}</a>`
+          : '').filter(Boolean).join(' ')}</div>` : ''}
+        ${actions.length ? `<div class="fi-actions">${actions.map(a =>
+          `<button onclick="${(a.onclick || '').replace(/"/g, '\"')}">${esc(a.label)}</button>`
+        ).join('')}</div>` : ''}
+      </div>`;
+  }).join('');
+
+  // wire important toggles (using data attribute so it works for every row)
+  body.querySelectorAll('.ticker[data-important="1"]').forEach(el => {
+    el.onclick = (e) => {
+      if (e.target.closest('a, button')) return;
+      const more = el.querySelector('.fi-more');
+      if (more) more.style.display = more.style.display === 'block' ? 'none' : 'block';
+      el.classList.toggle('open');
+    };
+  });
+
+  // click a feed row for an opportunity -> open its detail card
+  body.querySelectorAll('.ticker[data-opp-id]').forEach(el => {
+    el.style.cursor = 'pointer';
+    el.onclick = (e) => {
+      if (e.target.closest('a, button')) return;
+      openOpportunity(Number(el.dataset.oppId));
+    };
+  });
 }
 
 // ---------- state / persistence ----------
@@ -1686,6 +2235,13 @@ async function loadState() {
   if (!loaded) {
     resetToDefaults();
     addFeedItem('sync', 'Fresh start (defaults loaded)');
+    // seed the feed with the standing opportunities so it is a real log, not an empty box
+    state.opportunities.slice(0, 4).forEach((o, i) => {
+      feedEvent('opp', `Opportunity: ${o.title}`,
+        `Need: ${o.need || '—'}\nEst time: ${o.time || '—'}\nTarget: £${o.outcome || 0}/mo\nPriority: ${o.priority || 'medium'}` +
+        (o.desc ? '\n' + o.desc : ''),
+        [], [], o.id);
+    });
   }
   renderAll();
 }
@@ -1719,6 +2275,25 @@ async function saveState() {
 }
 
 // ---------- render ----------
+function renderStack() {
+  const el = $('#stackSummary');
+  if (!el) return;
+  const working = (state.tools || []).filter(t => t.status === 'working');
+  const off = (state.tools || []).filter(t => t.status === 'off');
+  const rows = (state.tools || []).map(t => `
+    <div class="w-row">
+      <span>${esc(t.name)} <span style="color:#6b7280">· ${esc(t.type)}</span></span>
+      <b style="color:${t.status === 'working' ? '#15803d' : (t.status === 'off' ? '#b42318' : '#b54708')}">${esc(t.status)}</b>
+    </div>`).join('');
+  el.innerHTML = `
+    <div style="font-size:0.9rem;color:#3a4048;margin-bottom:8px">
+      ${working.length} working · ${off.length} off. Chat runs on the Mac; GitHub Pages works anywhere without it.
+    </div>
+    <div class="widget-body">${rows}</div>
+    <div class="hint" style="margin-top:10px">Model list, router order and credentials live in <b>Settings</b>.</div>
+  `;
+}
+
 function renderAll() {
   renderFeed();
   renderFeedBody();
@@ -1727,13 +2302,11 @@ function renderAll() {
   renderQuests();
   renderOpportunities();
   renderFarms();
-  renderModels();
-  renderRouter();
-  renderTools();
   renderCreds();
   renderProjects();
   renderSkills();
   renderChat();
+  renderStack();
   updateHeader();
   updateCounts();
 }
@@ -2239,6 +2812,8 @@ function renderOpportunities() {
         </div>
         ${o.desc ? `<div class="opp-desc">${esc(o.desc)}</div>` : ''}
         <div class="opp-actions">
+          <button class="primary" onclick="openOpportunity(${o.id})">🔎 Details</button>
+          <button onclick="logOpportunityToFeed(${o.id})">📡 Log to live feed</button>
           <button class="primary" onclick="executeOpportunity(${o.id})">🤖 AI does it</button>
           <button class="success" onclick="startOpportunity(${o.id})">✋ I'll do it</button>
           <button class="danger" onclick="dismissOpportunity(${o.id})">✕ Dismiss</button>
@@ -2260,7 +2835,11 @@ function renderOpportunities() {
 function executeOpportunity(id) {
   const o = state.opportunities.find(x => x.id === id);
   if (!o) return;
-  addFeedItem('opp', `Executing: ${o.title}`);
+  feedEvent('opp', `Opportunity started: ${o.title}`,
+    `You asked the assistant to run this one. Need: ${o.need || '—'}\nEst time: ${o.time || '—'}\nTarget value: £${o.outcome || 0}/mo\nPriority: ${o.priority || 'medium'}`,
+    [],
+    [{ label: 'Open in dashboard', onclick: 'goToOpps()' }],
+  );
   const prompt = `Execute opportunity: ${o.title}\nNeed: ${o.need}\nEst time: ${o.time}\nTarget value: £${o.outcome}/mo\nPriority: ${o.priority}`;
   if (window.hermes && window.hermes.send) window.hermes.send(prompt);
   else navigator.clipboard.writeText(prompt) && showToast('Prompt copied. Paste in Hermes.', 'info');
@@ -2271,6 +2850,43 @@ function startOpportunity(id) {
   if (!o) return;
   addFeedItem('opp', `Started by user: ${o.title}`);
   showToast("You're on it: " + o.title, 'success');
+}
+
+function openOpportunity(id) {
+  const o = state.opportunities.find(x => x.id === id);
+  if (!o) return;
+  const cd = o.type === 'expiring' && o.expiresAt ? fmtCountdown(o.expiresAt) : null;
+  openModal(
+    '🎯 ' + o.title,
+    `<div style="font-size:14px;line-height:1.6">
+      <p><b>Need:</b> ${esc(o.need || '—')}</p>
+      <p><b>Est. time:</b> ${esc(o.time || '—')}</p>
+      <p><b>Target value:</b> £${o.outcome || 0}/mo</p>
+      <p><b>Priority:</b> ${esc(o.priority || 'medium')}</p>
+      <p><b>Type:</b> ${o.type === 'expiring' ? 'Time-limited' : 'Standing'}${cd && cd.secs > 0 ? ' — ' + esc(cd.text) + ' left' : ''}</p>
+      ${o.desc ? `<p style="margin-top:10px"><b>Why it matters:</b> ${esc(o.desc)}</p>` : ''}
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="primary" onclick="closeModal();executeOpportunity(${o.id})">🤖 AI does it</button>
+        <button class="success" onclick="closeModal();startOpportunity(${o.id})">✋ I'll do it</button>
+        <button class="danger" onclick="closeModal();dismissOpportunity(${o.id})">✕ Dismiss</button>
+      </div>
+    </div>`,
+    () => {}
+  );
+}
+
+function closeModal() {
+  const ov = $('#modalOverlay');
+  if (ov) ov.classList.remove('active');
+}
+
+function logOpportunityToFeed(id) {
+  const o = state.opportunities.find(x => x.id === id);
+  if (!o) return;
+  feedEvent('opp', `Opportunity added to live feed: ${o.title}`,
+    `Need: ${o.need || '—'}\nEst time: ${o.time || '—'}\nTarget: £${o.outcome || 0}/mo\nPriority: ${o.priority || 'medium'}`,
+    [], [], id);
+  showToast('Logged to the live feed. Click it there for the details.', 'success');
 }
 
 function dismissOpportunity(id) {
@@ -2421,51 +3037,9 @@ function stopFarm(id) {
 }
 
 // ---------- models ----------
-function renderModels() {
-  const grid = $('#modelsGrid');
-  if (!grid) return;
-  grid.innerHTML = state.models.map(m => `
-    <div class="model-card ${m.free ? 'free' : 'paid'}">
-      <div class="name">${esc(m.name)}</div>
-      <div class="provider">${esc(m.provider)}${m.limit ? ' · ' + esc(m.limit) : ''}</div>
-      <div class="tags">${(m.tags || []).map(t => `<span class="tag ${esc(t)}">${esc(t)}</span>`).join('')}</div>
-      <div style="font-size:10.5px;color:var(--muted)">Ctx: ${esc(m.ctx || '—')}</div>
-    </div>
-  `).join('');
-  const mc = $('#modelCount');
-  if (mc) mc.textContent = state.models.length;
-}
+function renderRouter() { return; }
 
-function renderRouter() {
-  const grid = $('#routerGrid');
-  if (!grid) return;
-  grid.innerHTML = state.router.map(r => `
-    <div class="model-card" style="border-left-color:var(--lapis)">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-        <span style="background:#2a5a8b;color:#fff;padding:2px 8px;border-radius:0px;font-weight:700;font-size:11px">#${r.step}</span>
-        <span class="name">${esc(r.name)}</span>
-      </div>
-      <div class="provider">${esc(r.provider)}</div>
-      <div style="font-size:11px;color:var(--muted);margin-top:5px">${esc(r.note)}</div>
-    </div>
-  `).join('');
-}
-
-function renderTools() {
-  const grid = $('#toolsGrid');
-  if (!grid) return;
-  const colors = { working: 'var(--success)', off: 'var(--danger)', manual: 'var(--warning)', paused: 'var(--warning)' };
-  grid.innerHTML = state.tools.map(t => `
-    <div class="model-card" style="border-left-color:${colors[t.status] || 'var(--border)'}">
-      <div class="name">${esc(t.name)}</div>
-      <div class="provider">${esc(t.type)}</div>
-      <div style="display:flex;align-items:center;gap:6px;margin-top:6px">
-        <span class="tag" style="background:${colors[t.status] || 'var(--border)'}22;border-color:${colors[t.status] || 'var(--border)'};color:${colors[t.status] || 'var(--muted)'}">${esc(t.status)}</span>
-      </div>
-      <div style="font-size:11px;color:var(--muted);margin-top:6px">${esc(t.note)}</div>
-    </div>
-  `).join('');
-}
+function renderTools() { return; }
 
 function renderCreds() {
   const html = state.creds.map(c => `
@@ -2541,7 +3115,7 @@ async function chatSend() {
 
   state.chat.messages = history;
   input.value = '';
-  status.textContent = 'Streaming from local model…';
+  status.textContent = 'Searching the web…';
   status.className = 'chat-status';
 
   appendBubble('user', msg);
@@ -2552,13 +3126,42 @@ async function chatSend() {
     const res = await fetch(CHAT_PROXY + '/v1/chat/completions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, messages: history, stream: false, max_tokens: 600 })
+      body: JSON.stringify({
+        model,
+        messages: history,
+        stream: false,
+        // no max_tokens: gemma4:12b is a reasoning model and burns the budget
+        // on thinking, so a cap comes back as an EMPTY answer. Let it stop on its own.
+        // opt-in web search (see search_proxy.py); the model gets the sources and must cite them
+        web: $('#chatWebSearch').checked,
+        search_depth: 'advanced',
+        max_results: 5
+      })
     });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    const reply = data.choices?.[0]?.message?.content || '(no reply)';
-    bubble.textContent = reply;
-    state.chat.messages[state.chat.messages.length - 1] = { role: 'assistant', content: reply };
+    const msg = data.choices?.[0]?.message || {};
+    let reply = msg.content || '';
+    if (!reply.trim() && !msg.reasoning) reply = '(empty reply — the model used its whole budget thinking. Try again, or switch the model in Settings.)';
+    // Build nodes FIRST and assign textContent last — textContent would wipe them.
+    if (msg.reasoning) {
+      const det = document.createElement('details');
+      det.className = 'thinking';
+      det.innerHTML = '<summary>Thinking (' + msg.reasoning.length + ' chars)</summary><pre>' + escapeHtml(msg.reasoning) + '</pre>';
+      bubble.appendChild(det);
+    }
+    const replyText = document.createTextNode(reply);
+    bubble.appendChild(replyText);
+    const sources = Array.isArray(data.web_sources) ? data.web_sources : [];
+    if (sources.length) {
+      const box = document.createElement('div');
+      box.className = 'web-sources';
+      box.innerHTML = '<b>Sources</b>' + sources.map((src, i) =>
+        `<div><a href="${String(src.url || '').replace(/"/g, '&quot;')}" target="_blank" rel="noreferrer">[${i + 1}] ${String(src.title || 'Source')}</a></div>`
+      ).join('');
+      bubble.appendChild(box);
+    }
+    state.chat.messages[state.chat.messages.length - 1] = { role: 'assistant', content: reply, sources: sources, reasoning: msg.reasoning || '' };
     if (projectId) {
       const proj = state.chat.projects.find(p => p.id === projectId);
       if (proj) {
@@ -2568,7 +3171,7 @@ async function chatSend() {
         ]);
       }
     }
-    status.textContent = 'Done. (Local model via chat proxy)';
+    status.textContent = 'Done. (local model via search proxy)';
     status.className = 'chat-status ok';
     saveState();
   } catch (e) {
@@ -2605,7 +3208,25 @@ function renderChat() {
       box.innerHTML = '<div class="feed-empty">No messages yet. Ask the local model something below.</div>';
     } else {
       box.innerHTML = '';
-      state.chat.messages.forEach(m => appendBubble(m.role, m.content));
+      state.chat.messages.forEach(m => {
+        const bubble = appendBubble(m.role, m.content);
+        if (m.role === 'assistant') {
+          if (m.reasoning) {
+            const det = document.createElement('details');
+            det.className = 'thinking';
+            det.innerHTML = '<summary>Thinking (' + m.reasoning.length + ' chars)</summary><pre>' + escapeHtml(m.reasoning) + '</pre>';
+            bubble.appendChild(det);
+          }
+          if (Array.isArray(m.sources) && m.sources.length) {
+            const box = document.createElement('div');
+            box.className = 'web-sources';
+            box.innerHTML = '<b>Sources</b>' + m.sources.map((src, i) =>
+              `<div><a href="${String(src.url || '').replace(/"/g, '&quot;')}" target="_blank" rel="noreferrer">[${i + 1}] ${String(src.title || 'Source')}</a></div>`
+            ).join('');
+            bubble.appendChild(box);
+          }
+        }
+      });
     }
   }
 }
@@ -2717,6 +3338,92 @@ $$('.dropdown-toggle').forEach(btn => btn.addEventListener('click', () => {
 
 $('#feedToggle').addEventListener('click', () => $('#feedPopout').classList.toggle('active'));
 $('#feedClose').addEventListener('click', () => $('#feedPopout').classList.remove('active'));
+
+// --- widgets tray (iPhone-style: nothing on the home screen until you ask) ---
+function openWidgetsTray() {
+  const tray = $('#widgetsTray');
+  if (!tray) return;
+  tray.classList.add('open');
+  updateTrayCount();
+}
+function closeWidgetsTray() {
+  const tray = $('#widgetsTray');
+  if (tray) tray.classList.remove('open');
+}
+function updateTrayCount() {
+  const el = $('#trayCount');
+  if (el) el.textContent = state.widgets.length + (state.widgets.length === 1 ? ' widget' : ' widgets');
+}
+$('#widgetsToggle').addEventListener('click', openWidgetsTray);
+$('#trayClose').addEventListener('click', closeWidgetsTray);
+$('#addWidgetFromHome').addEventListener('click', openWidgetsTray);
+$$('.tw-item').forEach(btn => btn.addEventListener('click', () => {
+  addWidget(btn.dataset.addWidget);
+  updateTrayCount();
+}));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWidgetsTray(); });
+
+// --- drag to reorder + resize widgets inside the tray/home grid ---
+function makeWidgetMovable() {
+  $$('#widgetsGrid .widget').forEach(card => {
+    if (card.dataset.movable === '1') return;
+    card.dataset.movable = '1';
+    card.style.cursor = 'grab';
+    card.addEventListener('pointerdown', e => {
+      if (e.target.closest('button, input, textarea, select')) return;
+      const grid = $('#widgetsGrid');
+      if (!grid) return;
+      const cards = [...grid.children];
+      const startX = e.clientX, startY = e.clientY;
+      const startOrder = cards.indexOf(card);
+      const startW = card.offsetWidth, startH = card.offsetHeight;
+      let dragging = false;
+      const onMove = ev => {
+        if (Math.abs(ev.clientX - startX) < 3 && Math.abs(ev.clientY - startY) < 3) return;
+        if (!dragging) {
+          dragging = true;
+          card.style.position = 'fixed';
+          card.style.zIndex = '600';
+          card.style.width = startW + 'px';
+          card.style.height = startH + 'px';
+          card.style.left = card.offsetLeft + 'px';
+          card.style.top = card.offsetTop + 'px';
+          card.style.margin = '0';
+          card.style.boxShadow = '0 24px 64px rgba(16,24,40,0.28)';
+        }
+        // vertical resize while dragging
+        card.style.height = Math.max(120, startH + (ev.clientY - startY)) + 'px';
+      };
+      const onUp = () => {
+        document.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerup', onUp);
+        if (!dragging) return;
+        // measure new order from visual position: approximate by reading current index
+        const idx = cards.indexOf(card);
+        if (idx >= 0 && idx !== startOrder) {
+          const moved = state.widgets[startOrder];
+          state.widgets.splice(startOrder, 1);
+          state.widgets.splice(idx, 0, moved);
+          saveState();
+          renderWidgets();
+          return;
+        }
+        saveState();
+        renderWidgets();
+      };
+      document.addEventListener('pointermove', onMove);
+      document.addEventListener('pointerup', onUp);
+    });
+  });
+}
+
+// re-run after every render so newly added cards are draggable
+const _renderWidgets = renderWidgets;
+renderWidgets = function() {
+  _renderWidgets();
+  makeWidgetMovable();
+  updateTrayCount();
+};
 
 document.addEventListener('click', e => {
   const btn = e.target.closest('[data-hermes-send]');
