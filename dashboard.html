@@ -3171,7 +3171,7 @@ async function chatSend() {
         ]);
       }
     }
-    status.textContent = 'Done. (local model via search proxy)';
+    status.textContent = 'Done. (local model via search proxy — web replies take ~1-3 min while the model reads sources)';
     status.className = 'chat-status ok';
     saveState();
   } catch (e) {
