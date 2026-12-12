@@ -2133,7 +2133,7 @@ function renderFeedBody() {
 
 // ---------- state / persistence ----------
 const SUPABASE_URL = 'https://zyvunguuskhygeopuaog.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dnVuZ3V1c2toeWdlb3B1YW9nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NTcwODUsImV4cCI6MjExMjQzMzA4NX0.pyR_tLOSvV5KssGjSxSixjOXv3B7zcZWRcto3HOWIck';
+const SUPABASE_ANON_KEY = 'sb_publishable_4VFDzgPiTqwd--cdULxYCw_qgXcPK_v';
 const SAVE_DEBOUNCE_MS = 400;
 let saveTimer = null;
 
@@ -3200,28 +3200,6 @@ $('#addOppBtn').addEventListener('click', () => {
   $('#newOppTitle').value = '';
 });
 
-$('#refreshModelsBtn').addEventListener('click', async () => {
-  showToast('Fetching live model data...', 'info');
-  try {
-    const res = await fetch('https://openrouter.ai/api/v1/models');
-    if (!res.ok) throw new Error('API error: ' + res.status);
-    const data = await res.json();
-    const free = (data.data || []).filter(m => m.pricing && m.pricing.prompt === '0' && m.pricing.completion === '0')
-      .slice(0, 20).map(m => ({
-        name: m.name, provider: 'OpenRouter',
-        ctx: Math.round((m.context_length || 0) / 1000) + 'K',
-        tags: ['free', (m.context_length || 0) > 100000 ? 'longctx' : '', m.architecture?.modality === 'vision' ? 'vision' : ''].filter(Boolean),
-        free: true,
-      }));
-    if (free.length) {
-      state.models = [...DEFAULT_MODELS.filter(m => m.provider !== 'OpenRouter'), ...free];
-      saveState(); renderModels();
-      showToast(`Updated: ${free.length} free models from OpenRouter`, 'success');
-    } else showToast('No free models in response', 'error');
-  } catch (e) {
-    showToast('Fetch failed: ' + e.message, 'error');
-  }
-});
 
 $('#saveBtn').addEventListener('click', async () => { await saveState(); showToast('Saved (cloud + local)', 'success'); });
 $('#syncBtn').addEventListener('click', () => { state.sync.lastSync = new Date().toISOString(); saveState(); renderToday(); showToast('Synced', 'success'); });
