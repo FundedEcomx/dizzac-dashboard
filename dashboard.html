@@ -1470,8 +1470,22 @@ main { padding: 22px; max-width: 1440px; }
     <button id="widgetsToggle">▣ Widgets</button>
     <button id="saveBtn">💾 Save</button>
     <button id="syncBtn">☁ Sync</button>
+    <button id="logoutBtn" style="display:none">Log out</button>
   </div>
 </header>
+
+<style>
+  body.logged-out header, body.logged-out .tabs, body.logged-out main { display: none !important; }
+</style>
+<div id="loginOverlay" style="position:fixed;inset:0;background:#0b0d10;color:#e8eaed;display:flex;align-items:center;justify-content:center;z-index:9999;font-family:system-ui,-apple-system,sans-serif">
+  <div style="background:#15181c;border:1px solid #2a2f36;border-radius:12px;padding:22px;width:min(360px,90vw)">
+    <h2 style="margin:0 0 14px;font-size:18px">Log in</h2>
+    <input id="loginEmail" type="email" placeholder="Email" autocomplete="username" style="width:100%;box-sizing:border-box;padding:9px;margin-bottom:8px;background:#0e1116;border:1px solid #2a2f36;color:#e8eaed;border-radius:8px">
+    <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:9px;margin-bottom:10px;background:#0e1116;border:1px solid #2a2f36;color:#e8eaed;border-radius:8px">
+    <button id="loginBtn" style="width:100%;padding:10px;background:#2f6fed;color:#fff;border:0;border-radius:8px;font-size:14px;cursor:pointer">Log in</button>
+    <div id="loginError" style="color:#ff9a9a;font-size:13px;margin-top:10px;min-height:16px"></div>
+  </div>
+</div>
 
 <div class="tabs" role="tablist">
   <button class="tab-btn active" role="tab" data-tab="home">Home</button>
@@ -1633,7 +1647,7 @@ main { padding: 22px; max-width: 1440px; }
       <div class="card-title">💬 LOCAL CHAT — YOUR OWN MODEL</div>
       <p class="hint" style="margin-top:-6px;margin-bottom:10px">This runs on <b>your Mac</b> via Ollama (model: <b>huihui_ai/qwen2.5-abliterate:14b</b>).<br>
       <b>1) The laptop must be on and awake</b> with Ollama + the proxy running (run <code>./start_all.sh</code>) — the phone talks to your Mac, not the cloud.<br>
-      <b>2) Same Wi-Fi:</b> open the dashboard from your Mac's local address (e.g. <code>http://192.168.1.38:8931/dashboard.html</code>) on the phone.<br>
+      <b>2) Same Wi-Fi:</b> open the dashboard from your Mac on the same Wi-Fi.<br>
       Conversations and projects save to this dashboard.</p>
       <div id="chatModelStatus" class="chat-status" style="margin-bottom:8px">Checking local model…</div>
       <div style="margin-top:6px">
@@ -1697,7 +1711,7 @@ main { padding: 22px; max-width: 1440px; }
               Cloud version - quests, opportunities, farms, widgets sync.<br>
               <b>Chat does NOT work here</b> - your browser cannot reach your Mac's private network from the internet.</p>
             <p>• <b>With chat (same Wi-Fi as the Mac):</b><br>
-              http://192.168.1.38:8931/dashboard.html<br>
+              Open the dashboard running on your Mac.<br>
               Dashboard running on your Mac. Chat works because it can reach the local model proxy.<br>
               Keep the Mac awake and on the same Wi-Fi.</p>
             <p><b>If chat says "not reachable":</b> on the Mac run in Terminal<br>
@@ -1771,7 +1785,7 @@ main { padding: 22px; max-width: 1440px; }
 const STORAGE_KEY = 'dizzac-dashboard-v4';
 // Set this to your laptop's local IP so your phone can reach the chat proxy.
 // Find it with: ipconfig getifaddr en0  (example below is a placeholder)
-const CHAT_PROXY_HOST = 'http://192.168.1.38:11435';
+const CHAT_PROXY_HOST = 'http://127.0.0.1:11435';
 const IS_LOCAL = ['127.0.0.1', 'localhost', ''].includes(location.hostname) || location.hostname.startsWith('192.168.') || location.hostname.startsWith('10.') || location.hostname.startsWith('172.216.');
 // Use the local address when we're on the laptop, the LAN address when we're on a phone/other device
 const CHAT_PROXY = (location.hostname === '127.0.0.1' || location.hostname === 'localhost') ? 'http://127.0.0.1:11435' : CHAT_PROXY_HOST;
@@ -1997,21 +2011,111 @@ function renderFeedBody() {
 }
 
 // ---------- state / persistence ----------
-const SUPABASE_URL = '';
-const SUPABASE_ANON_KEY = '';
+const SUPABASE_URL = 'https://zyvunguuskhygeopuaog.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_4VFDzgPiTqwd--cdULxYCw_qgXcPK_v';
 const SUPABASE_READY = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
 const SAVE_DEBOUNCE_MS = 400;
 let saveTimer = null;
 
+const SESSION_KEY = 'dizzac-session';
+function getSession() { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { return null; } }
+function setSession(s) { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); }
+function clearSession() { localStorage.removeItem(SESSION_KEY); }
+function sessionExpired(s) { return !s || !s.expires_at || Date.now() >= s.expires_at * 1000; }
+
+async function authRequest(body, grantType) {
+  const res = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=' + grantType, {
+    method: 'POST',
+    headers: { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) throw Object.assign(new Error('AUTH_' + res.status), { status: res.status });
+  return res.json();
+}
+
+async function refreshSession() {
+  const s = getSession();
+  if (!s || !s.refresh_token) { clearSession(); return 'rejected'; }
+  try {
+    const d = await authRequest({ refresh_token: s.refresh_token }, 'refresh_token');
+    setSession({
+      access_token: d.access_token,
+      refresh_token: d.refresh_token || s.refresh_token,
+      expires_at: Math.floor(Date.now() / 1000) + (d.expires_in || 3600),
+      user_id: (d.user && d.user.id) || s.user_id
+    });
+    return 'ok';
+  } catch (e) {
+    if (e && (e.status === 400 || e.status === 401)) {
+      clearSession();
+      return 'rejected';
+    }
+    return 'transient';
+  }
+}
+
+async function login(email, password) {
+  const d = await authRequest({ email: email, password: password }, 'password');
+  setSession({
+    access_token: d.access_token,
+    refresh_token: d.refresh_token,
+    expires_at: Math.floor(Date.now() / 1000) + (d.expires_in || 3600),
+    user_id: d.user && d.user.id
+  });
+  return true;
+}
+
 async function apiFetch(path, options = {}) {
   if (!SUPABASE_READY) throw new Error('Supabase not configured');
+  const s = getSession();
+  if (!s) throw Object.assign(new Error('NO_SESSION'), { status: 401 });
+  const doFetch = async (token) => fetch(SUPABASE_URL + '/rest/v1/' + path, {
+    ...options,
+    headers: {
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/json',
+      ...(options.headers || {})
+    }
+  });
+  let res = await doFetch(s.access_token);
+  if (res.status === 401) {
+    const r = await refreshSession();
+    if (r === 'ok') res = await doFetch(getSession().access_token);
+    else if (r === 'rejected') throw Object.assign(new Error('SESSION_EXPIRED'), { status: 401 });
+    else throw Object.assign(new Error('OFFLINE'), { status: 0 });
+  }
+  return res;
+}
+
+async function pushState(token) {
+  const body = { data: state, updated_at: new Date().toISOString() };
   const headers = {
     'apikey': SUPABASE_ANON_KEY,
-    'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+    'Authorization': 'Bearer ' + token,
+    'Content-Type': 'application/json',
     'Accept': 'application/json',
-    ...(options.headers || {})
+    'Prefer': 'return=representation'
   };
-  return fetch(SUPABASE_URL + '/rest/v1/' + path, { ...options, headers });
+  const res = await fetch(SUPABASE_URL + '/rest/v1/dashboard_state?id=eq.main', {
+    method: 'PATCH',
+    headers: headers,
+    body: JSON.stringify(body)
+  });
+  if (res.status === 401) return { ok: false, status: 401 };
+  if (res.ok) {
+    let rows = [];
+    try { rows = await res.json(); } catch (e) { rows = []; }
+    if (res.status === 204) return { ok: true, status: 204 };
+    if (rows && rows.length) return { ok: true, status: 200 };
+    const ins = await fetch(SUPABASE_URL + '/rest/v1/dashboard_state', {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify({ id: 'main', data: state, updated_at: body.updated_at, user_id: getSession().user_id })
+    });
+    return ins.ok ? { ok: true, status: ins.status } : { ok: false, status: ins.status };
+  }
+  return { ok: false, status: res.status };
 }
 
 function normalizeState(remote) {
@@ -2071,7 +2175,8 @@ function resetToDefaults() {
 }
 
 async function loadState() {
-  if (!SUPABASE_READY) showToast('Login not set up yet', 'info');
+  const s = getSession();
+  if (!s) { showLogin(); return; }
   let loaded = false;
   try {
     const res = await apiFetch('dashboard_state?select=data&id=eq.main');
@@ -2082,8 +2187,14 @@ async function loadState() {
         loaded = true;
         addFeedItem('sync', 'Synced from cloud');
       }
+    } else if (res.status === 401) {
+      showLogin();
+      return;
     }
-  } catch (e) { console.warn('Remote load failed:', e); }
+  } catch (e) {
+    if (e && e.status === 401) { showLogin(); return; }
+    console.warn('Remote load failed:', e);
+  }
   if (!loaded) {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -2097,7 +2208,6 @@ async function loadState() {
   if (!loaded) {
     resetToDefaults();
     addFeedItem('sync', 'Fresh start (defaults loaded)');
-    // seed the feed with the standing opportunities so it is a real log, not an empty box
     state.opportunities.slice(0, 4).forEach((o, i) => {
       feedEvent('opp', `Opportunity: ${o.title}`,
         `Need: ${o.need || '—'}\nEst time: ${o.time || '—'}\nTarget: £${o.outcome || 0}/mo\nPriority: ${o.priority || 'medium'}` +
@@ -2112,33 +2222,102 @@ async function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   if (saveTimer) clearTimeout(saveTimer);
   saveTimer = setTimeout(async () => {
+    const s = getSession();
+    if (!s) { showLogin(); return; }
     try {
-      if (!SUPABASE_READY) {
-        showToast('Login not set up yet — saved locally', 'info');
-        return;
+      let r = await pushState(s.access_token);
+      if (r.status === 401) {
+        const rr = await refreshSession();
+        if (rr === 'ok') r = await pushState(getSession().access_token);
+        else if (rr === 'rejected') { showLogin(); return; }
+        else { showToast('Offline — saved locally only', 'info'); return; }
       }
-      const res = await fetch(SUPABASE_URL + '/rest/v1/dashboard_state?id=eq.main', {
-        method: 'PUT',
-        headers: {
-          'apikey': SUPABASE_ANON_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'Prefer': 'return=representation'
-        },
-        body: JSON.stringify({ id: 'main', data: state, updated_at: new Date().toISOString() })
-      });
-      if (res.ok) {
+      if (r.ok) {
         showToast('Saved to cloud', 'success');
         addFeedItem('sync', 'State saved to cloud');
       } else {
-        showToast('Cloud save failed (' + res.status + ') — saved locally', 'error');
+        showToast('Cloud save failed (' + r.status + ') — saved locally', 'error');
       }
     } catch (e) {
       showToast('Offline — saved locally only', 'info');
     }
   }, SAVE_DEBOUNCE_MS);
 }
+
+function showLogin() {
+  document.body.classList.add('logged-out');
+  const o = $('#loginOverlay');
+  if (o) o.style.display = 'flex';
+  const lb = $('#loginBtn');
+  if (lb) { lb.disabled = false; lb.textContent = 'Log in'; }
+  const er = $('#loginError');
+  if (er) er.textContent = '';
+  const out = $('#logoutBtn');
+  if (out) out.style.display = 'none';
+}
+
+function showDashboard() {
+  document.body.classList.remove('logged-out');
+  const o = $('#loginOverlay');
+  if (o) o.style.display = 'none';
+  const out = $('#logoutBtn');
+  if (out) out.style.display = 'inline-block';
+}
+
+async function bootApp() {
+  const s = getSession();
+  if (!s) { showLogin(); return; }
+  if (!sessionExpired(s)) { showDashboard(); await loadState(); return; }
+  const r = await refreshSession();
+  if (r === 'ok') { showDashboard(); await loadState(); return; }
+  if (r === 'rejected') { showLogin(); return; }
+  showDashboard();
+  await loadState();
+}
+
+$('#loginBtn').addEventListener('click', async () => {
+  const err = $('#loginError');
+  const email = $('#loginEmail').value.trim();
+  const pass = $('#loginPassword').value;
+  err.textContent = '';
+  if (!email || !pass) { err.textContent = 'Enter email and password'; return; }
+  const btn = $('#loginBtn');
+  btn.disabled = true;
+  btn.textContent = 'Signing in…';
+  try {
+    await login(email, pass);
+    $('#loginPassword').value = '';
+    showDashboard();
+    await loadState();
+  } catch (e) {
+    const status = e && e.status;
+    if (status === 400 || status === 401) err.textContent = 'Wrong email or password';
+    else if (status === 429) err.textContent = 'Too many attempts, wait a minute';
+    else if (status === undefined) err.textContent = 'Network problem';
+    else err.textContent = 'Login problem, try again';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Log in';
+  }
+});
+
+$('#loginPassword').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#loginBtn').click(); });
+
+$('#logoutBtn').addEventListener('click', async () => {
+  const s = getSession();
+  if (s && s.access_token) {
+    try {
+      await fetch(SUPABASE_URL + '/auth/v1/logout', {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + s.access_token },
+        signal: AbortSignal.timeout(2000)
+      });
+    } catch (e) {}
+  }
+  clearSession();
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  location.reload();
+});
 
 // ---------- render ----------
 function renderStack() {
@@ -3234,7 +3413,7 @@ async function checkModelStatus() {
     el.textContent = has ? '● Proxy online — qwen2.5-abliterate ready' : '● Proxy online (model not found)';
   } catch (e) {
     el.className = 'chat-status err';
-    el.textContent = '● Chat not reachable — the local model runs on the Mac. On the dashboard URL from GitHub Pages this is expected; open the LAN address (http://192.168.1.38:8931/dashboard.html) on the same Wi-Fi to chat. Start it with ./start_all.sh';
+    el.textContent = '● Chat not reachable — the local model runs on the Mac. On the dashboard URL from GitHub Pages this is expected; open the dashboard on your Mac on the same Wi-Fi to chat. Start it with ./start_all.sh';
   }
 }
 checkModelStatus();
@@ -3264,7 +3443,7 @@ $('#chatDiag').addEventListener('click', () => {
       lines.push('FAIL - Cannot reach ' + CHAT_PROXY + ' - ' + e);
       lines.push('');
       lines.push('FIX (on the Mac): run  ./start_all.sh  in the Dizzac-Workspace folder.');
-      lines.push('Then, from a phone: open http://192.168.1.38:8931/dashboard.html (same Wi-Fi).');
+      lines.push('Then, from a phone: open the dashboard on your Mac (same Wi-Fi).');
       lines.push('From GitHub Pages: chat needs the Mac on; the public URL cannot reach it.');
     })
     .finally(() => {
@@ -3273,7 +3452,7 @@ $('#chatDiag').addEventListener('click', () => {
 });
 
 // boot
-loadState().catch(e => console.error('Load failed:', e));
+bootApp().catch(e => { console.error('Boot failed:', e); showLogin(); });
 
 </script>
 </body>
