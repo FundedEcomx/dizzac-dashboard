@@ -26,19 +26,129 @@ function renderDailyIntel() {
 
 // ---------- chat with local model ----------
 // ---------- wiring ----------
-$('#addQuestBtn').addEventListener('click', () => {
-  const title = $('#newQuestTitle').value.trim();
-  const type = $('#newQuestType').value;
-  const target = parseInt($('#newQuestTarget').value) || 1;
-  const progress = parseInt($('#newQuestProgress').value) || 0;
-  if (!title) { showToast('Enter a title.', 'error'); return; }
-  const q = { id: Date.now(), title, kind: type, progress: Math.min(progress, target), target, deadline: 'ongoing', unit: type === 'ongoing' ? 'done' : 'units', steps: [] };
-  if (type === 'main') state.quests.main.push(q); else state.quests.ongoing.push(q);
-  saveState(); renderQuests(); renderToday();
-  addFeedItem('quest', `Quest added: ${title}`);
-  showToast('Quest added. Open it to add steps.', 'success');
-  $('#newQuestTitle').value = '';
-});
+const GOAL_COLOURS = [
+  { name: 'Default', value: '' },
+  { name: 'Green', value: '#176B45' },
+  { name: 'Blue', value: '#2F6FED' },
+  { name: 'Purple', value: '#7C4DFF' },
+  { name: 'Orange', value: '#EA580C' },
+  { name: 'Red', value: '#B42332' },
+  { name: 'Teal', value: '#0F766E' },
+  { name: 'Pink', value: '#DB2777' },
+  { name: 'Slate', value: '#475569' }
+];
+
+function cleanQuestColour(c) {
+  return (typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c)) ? c : '';
+}
+
+function goalSwatchHtml(current) {
+  const currentColour = current || '';
+  return GOAL_COLOURS.map((c) => {
+    const active = currentColour === c.value;
+    return `<button type="button" class="swatch${active ? ' active' : ''}" data-colour="${esc(c.value)}" style="--swatch:${esc(c.value) || 'var(--accent)'}" title="${esc(c.name)}" aria-label="${esc(c.name)}"></button>`;
+  }).join('');
+}
+
+function goalColourBlock(prefix, current) {
+  const currentColour = cleanQuestColour(current);
+  return `
+    <div class="goal-full">
+      <span class="goal-label">Colour</span>
+      <div class="swatch-row" id="${prefix}Swatches">${goalSwatchHtml(currentColour)}</div>
+      <div class="goal-color-footer">
+        <label class="goal-color-picker">Custom <input id="${prefix}ColourPicker" type="color" value="${currentColour || '#176B45'}"></label>
+        <input id="${prefix}Colour" type="hidden" value="${esc(currentColour)}">
+      </div>
+      <div class="goal-color-preview">
+        <span class="goal-color-preview-bar" id="${prefix}ColourPreview"></span>
+        <span id="${prefix}ColourLabel">${currentColour || 'Default'}</span>
+      </div>
+    </div>
+  `;
+}
+
+function wireGoalColour(prefix) {
+  const root = document.getElementById(prefix + 'Swatches');
+  const hidden = document.getElementById(prefix + 'Colour');
+  const picker = document.getElementById(prefix + 'ColourPicker');
+  const preview = document.getElementById(prefix + 'ColourPreview');
+  const label = document.getElementById(prefix + 'ColourLabel');
+  if (!root || !hidden || !picker || !preview || !label) return;
+  const sync = () => {
+    const v = hidden.value || '';
+    preview.style.setProperty('--swatch', v || 'var(--accent)');
+    label.textContent = v || 'Default';
+    root.querySelectorAll('.swatch').forEach((b) => {
+      b.classList.toggle('active', (b.getAttribute('data-colour') || '') === v);
+    });
+  };
+  root.addEventListener('click', (e) => {
+    const btn = e.target.closest('.swatch');
+    if (!btn) return;
+    hidden.value = btn.getAttribute('data-colour') || '';
+    picker.value = hidden.value || '#176B45';
+    sync();
+  });
+  picker.addEventListener('input', (e) => {
+    hidden.value = e.target.value;
+    sync();
+  });
+  sync();
+}
+
+function openGoalModal() {
+  $('#modalCancel').textContent = 'CANCEL';
+  $('#modalConfirm').textContent = 'ADD GOAL';
+  const body = `
+    <div class="goal-form">
+      <label class="goal-full">Title
+        <input id="goalTitle" placeholder="e.g. Level 3 PT Qualification — Unit 7" autocomplete="off">
+      </label>
+      <div class="goal-row">
+        <label>Type
+          <select id="goalType">
+            <option value="main">Main goal</option>
+            <option value="ongoing">Ongoing goal</option>
+          </select>
+        </label>
+        <label>Target
+          <input id="goalTarget" type="number" min="1" value="12" inputmode="numeric">
+        </label>
+        <label>Done so far
+          <input id="goalProgress" type="number" min="0" value="0" inputmode="numeric">
+        </label>
+      </div>
+      <label class="goal-full">Deadline (date or "ongoing")
+        <input id="goalDeadline" value="ongoing" placeholder="ongoing or YYYY-MM-DD">
+      </label>
+      ${goalColourBlock('goal', '')}
+      <label class="goal-full">Steps (one per line)
+        <textarea id="goalSteps" rows="4" placeholder="One step per line"></textarea>
+      </label>
+    </div>
+  `;
+  openModal('Add goal', body, () => {
+    const title = $('#goalTitle').value.trim();
+    const type = $('#goalType').value;
+    const target = parseInt($('#goalTarget').value, 10) || 1;
+    const progress = Math.min(Math.max(parseInt($('#goalProgress').value, 10) || 0, 0), target);
+    const deadline = $('#goalDeadline').value.trim() || 'ongoing';
+    const steps = $('#goalSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
+    const colour = cleanQuestColour($('#goalColour').value);
+    if (!title) { showToast('Enter a title.', 'error'); return false; }
+    if (target < 1) { showToast('Target must be at least 1.', 'error'); return false; }
+    const q = { id: Date.now(), title, kind: type, progress, target, deadline, unit: type === 'ongoing' ? 'done' : 'units', steps, colour };
+    if (type === 'main') state.quests.main.push(q); else state.quests.ongoing.push(q);
+    saveState(); renderQuests(); renderToday();
+    addFeedItem('quest', `Quest added: ${title}`);
+    showToast('Goal added. Open it to add steps.', 'success');
+  }, { goalModal: true });
+
+  wireGoalColour('goal');
+}
+
+$('#addQuestBtn').addEventListener('click', () => openGoalModal());
 
 $('#addOppBtn').addEventListener('click', () => {
   const title = $('#newOppTitle').value.trim();

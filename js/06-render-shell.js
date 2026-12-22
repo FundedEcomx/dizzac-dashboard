@@ -99,7 +99,7 @@ function updateBadges() {
   document.querySelectorAll('[data-badge-for="feed"]').forEach(el => setBadge(el, newFeed.length, feedLabel));
 
   const runningFarms = (state.farms || []).filter(f => f.status === 'running').length;
-  setCount(document.getElementById('drawerFarmCount'), runningFarms, runningFarms + ' running farm' + (runningFarms === 1 ? '' : 's'));
+  setCount(document.getElementById('drawerFarmCount'), runningFarms, runningFarms + ' running automation' + (runningFarms === 1 ? '' : 's'));
   setCount(document.getElementById('drawerSettingsCount'), (state.tools || []).length, (state.tools || []).length + ' tools');
 }
 
@@ -264,7 +264,7 @@ function renderToday() {
     <div class="sync-tile"><div class="lbl">Overdue</div><div class="val ${overdue.length ? 'bad' : 'ok'}">${overdue.length}</div></div>
     <div class="sync-tile"><div class="lbl">Due this week</div><div class="val ${dueSoon.length ? 'warn' : 'ok'}">${dueSoon.length}</div></div>
     <div class="sync-tile"><div class="lbl">Expiring offers</div><div class="val ${expiring.length ? 'warn' : 'ok'}">${expiring.length}</div></div>
-    <div class="sync-tile"><div class="lbl">Farms live / building</div><div class="val ${runningFarms ? 'ok' : 'warn'}">${runningFarms} / ${constructingFarms}</div></div>
+    <div class="sync-tile"><div class="lbl">Automations live / building</div><div class="val ${runningFarms ? 'ok' : 'warn'}">${runningFarms} / ${constructingFarms}</div></div>
   `;
 
   let html = '';
@@ -285,7 +285,7 @@ function renderToday() {
   }
   if (constructingFarms.length) {
     html += `<div class="sync-item on-track" onclick="goToFarms()">
-      <span class="sync-label">🌾 Farms under construction — click to build</span>
+      <span class="sync-label">🤖 Automations under construction — click to build</span>
       <span class="sync-value muted">${constructingFarms} building</span></div>`;
   }
   if (!html) {

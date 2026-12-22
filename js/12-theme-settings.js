@@ -32,6 +32,7 @@ function buildDebug(){
   const goals = (state.quests && state.quests.main ? state.quests.main.length : 0) + (state.quests && state.quests.ongoing ? state.quests.ongoing.length : 0);
   return [
     'Version: ' + APP_VERSION,
+    'Build date: ' + APP_BUILD_DATE,
     'Last sync: ' + lastSync,
     'Online: ' + (navigator.onLine ? 'yes' : 'no'),
     'Storage: ' + (s ? 'local + cloud' : 'local only'),
@@ -39,7 +40,7 @@ function buildDebug(){
     'Showing: ' + (effectiveTheme() === 'dark' ? 'dark' : 'light'),
     'Goals: ' + goals,
     'Opportunities: ' + (state.opportunities ? state.opportunities.length : 0),
-    'Farms: ' + (state.farms ? state.farms.length : 0),
+    'Automations: ' + (state.farms ? state.farms.length : 0),
     'Projects: ' + (state.projects ? state.projects.length : 0)
   ].join('\n');
 }
@@ -72,7 +73,7 @@ const copyDebug = $('#copyDebug'); if (copyDebug) copyDebug.addEventListener('cl
     .catch(function(){ showToast('Copy failed', 'error'); });
 });
 document.addEventListener('click', function(e){
-  if (e.target.closest('[data-tab="more"]')) setTimeout(refreshSettings, 0);
+  if (e.target.closest('[data-tab="more"], [data-drawer-tab="more"]')) setTimeout(refreshSettings, 0);
 });
 const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 if (mq) {

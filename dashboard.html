@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23707070%22/><rect x=%2220%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22%23a8a8a8%22/><rect x=%2260%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22%23373737%22/><rect x=%2220%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22%23373737%22/><rect x=%2260%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22%235ee1e6%22/></svg>">
-<link rel="stylesheet" href="styles.css?v=split1">
+<link rel="stylesheet" href="styles.css?v=ux1">
 </head>
 <body>
 <div id="app">
@@ -60,8 +60,8 @@
       <span class="badge-red" data-badge-for="oppExpiring" role="status" hidden>0</span>
     </button>
     <button class="drawer-item" type="button" data-drawer-tab="farms">
-      <span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c0-4 3-7 7-7 0 4-3 7-7 7zM12 13c0-4-3-7-7-7 0 4 3 7 7 7z"/></svg></span>
-      <span class="drawer-label">Farms</span>
+      <span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M12 7V4M9 4h6M8 11h2M14 11h2M9 14h6"/></svg></span>
+      <span class="drawer-label">Automations</span>
       <span class="count" id="drawerFarmCount">0</span>
     </button>
     <button class="drawer-item" type="button" data-drawer-tab="more">
@@ -134,11 +134,11 @@
     <span class="badge-red" id="oppExpiringBadge" role="status" hidden>0</span>
   </button>
   <button class="tab-btn" role="tab" data-tab="farms">
-    <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-8M12 13c0-4 3-7 7-7 0 4-3 7-7 7zM12 13c0-4-3-7-7-7 0 4 3 7 7 7z"/></svg></span>
-    <span class="tab-label">Farms</span>
+    <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M12 7V4M9 4h6M8 11h2M14 11h2M9 14h6"/></svg></span>
+    <span class="tab-label">Automations</span>
     <span class="count" id="farmCount">0</span>
   </button>
-  <button class="tab-btn" role="tab" data-tab="more">
+  <button class="tab-btn" role="tab" data-tab="more" hidden>
     <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>
     <span class="tab-label">Settings</span>
   </button>
@@ -311,42 +311,27 @@
   </section>
 
 <!-- ============ QUESTS ============ -->
-  <section class="tab-panel" id="tab-quests" role="tabpanel">
-    <div class="card">
-      <div class="card-title">📜 MAIN GOALS — THINGS THAT MATTER</div>
-      <p class="hint" style="margin-top:-6px;margin-bottom:10px">Tap a row to expand it and see the steps. <b>+1</b> moves the bar. When a main goal finishes you get a 🏆 notification.</p>
-      <div id="mainQuestsTab"></div>
-    </div>
-    <div class="card">
-      <div class="card-title">🔁 ONGOING GOALS — TRACK OVER TIME</div>
-      <p class="hint" style="margin-top:-6px;margin-bottom:10px">These run continuously (like the Bristol CRM). You track the numbers; progress updates when you tell it.</p>
-      <div id="ongoingQuestsTab"></div>
-    </div>
-    <div class="card">
-      <div class="card-title">➕ ADD GOAL</div>
-      <div class="grid grid-2">
-        <div>
-          <label class="hint" style="display:block;margin-bottom:4px">TITLE</label>
-          <input id="newQuestTitle" placeholder="e.g. Level 3 PT Qualification — Unit 7">
-        </div>
-        <div>
-          <label class="hint" style="display:block;margin-bottom:4px">TYPE</label>
-          <select id="newQuestType">
-            <option value="main">Main</option>
-            <option value="ongoing">Ongoing</option>
-          </select>
-        </div>
-        <div>
-          <label class="hint" style="display:block;margin-bottom:4px">TARGET (NUMBER)</label>
-          <input id="newQuestTarget" type="number" min="1" value="12">
-        </div>
-        <div>
-          <label class="hint" style="display:block;margin-bottom:4px">DONE SO FAR</label>
-          <input id="newQuestProgress" type="number" min="0" value="0">
+  <section class="tab-panel" id="tab-quests" role="tabpanel" data-goals-density="comfortable">
+    <div class="goals-toolbar">
+      <div class="goals-density-bar">
+        <span class="hint">Density</span>
+        <div class="segmented" role="group" aria-label="Goals density">
+          <button type="button" data-goals-density-choice="comfortable" class="active">Comfortable</button>
+          <button type="button" data-goals-density-choice="compact">Compact</button>
         </div>
       </div>
-      <div style="margin-top:11px">
-        <button class="primary" id="addQuestBtn">➕ ADD GOAL</button>
+      <button class="primary add-goal-btn" id="addQuestBtn" type="button">➕ Add goal</button>
+    </div>
+    <div class="goals-columns">
+      <div class="card">
+        <div class="card-title">📜 MAIN GOALS — THINGS THAT MATTER</div>
+        <p class="hint" style="margin-top:-6px;margin-bottom:10px">Tap a row to expand it and see the steps. <b>+1</b> moves the bar. When a main goal finishes you get a 🏆 notification.</p>
+        <div id="mainQuestsTab"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">🔁 ONGOING GOALS — TRACK OVER TIME</div>
+        <p class="hint" style="margin-top:-6px;margin-bottom:10px">These run continuously (like the Bristol CRM). You track the numbers; progress updates when you tell it.</p>
+        <div id="ongoingQuestsTab"></div>
       </div>
     </div>
   </section>
@@ -404,13 +389,13 @@
   <!-- ============ FARMS ============ -->
   <section class="tab-panel" id="tab-farms" role="tabpanel">
     <div class="card">
-      <div class="card-title">🌾 FARMS</div>
-      <p class="hint" style="margin-top:-6px;margin-bottom:10px">Farms start in <b>CONSTRUCTION</b> — nothing runs until you finish the build steps. Each one tells you the next thing to do. You can <b>AFK IT</b> once it's live, or do the work yourself. Nothing is faked: if it isn't running, it isn't producing.</p>
+      <div class="card-title">🤖 AUTOMATIONS</div>
+      <p class="hint" style="margin-top:-6px;margin-bottom:10px">Automations start in <b>CONSTRUCTION</b> — nothing runs until you finish the build steps. Each one tells you the next thing to do. You can <b>AFK IT</b> once it's live, or do the work yourself. Nothing is faked: if it isn't running, it isn't producing.</p>
       <div id="farmsListTab"></div>
     </div>
     <div class="card">
-      <div class="card-title">🚜 DEPLOY NEW FARM</div>
-      <button class="primary" data-hermes-send="Deploy a new AFK farm - specify type (lead gen, crypto scanner, content pipeline), expected yield, and setup steps">🚜 DEPLOY FARM (HAND TO HERMES)</button>
+      <div class="card-title">🤖 DEPLOY NEW AUTOMATION</div>
+      <button class="primary" data-hermes-send="Deploy a new AFK automation - specify type (lead gen, crypto scanner, content pipeline), expected yield, and setup steps">🤖 DEPLOY AUTOMATION (HAND TO HERMES)</button>
     </div>
   </section>
 
@@ -521,6 +506,6 @@
 
 
 
-<script src="js/01-core.js?v=split1"></script><script src="js/02-focus-income.js?v=split1"></script><script src="js/03-streak.js?v=split1"></script><script src="js/04-feed-ui.js?v=split1"></script><script src="js/05-auth.js?v=split1"></script><script src="js/06-render-shell.js?v=split1"></script><script src="js/07-todo-totals.js?v=split1"></script><script src="js/08-widgets-quests-opps.js?v=split1"></script><script src="js/09-lists-stubs.js?v=split1"></script><script src="js/10-drawer-tray.js?v=split1"></script><script src="js/11-pomodoro.js?v=split1"></script><script src="js/12-theme-settings.js?v=split1"></script>
+<script src="js/01-core.js?v=ux1"></script><script src="js/02-focus-income.js?v=ux1"></script><script src="js/03-streak.js?v=ux1"></script><script src="js/04-feed-ui.js?v=ux1"></script><script src="js/05-auth.js?v=ux1"></script><script src="js/06-render-shell.js?v=ux1"></script><script src="js/07-todo-totals.js?v=ux1"></script><script src="js/08-widgets-quests-opps.js?v=ux1"></script><script src="js/09-lists-stubs.js?v=ux1"></script><script src="js/10-drawer-tray.js?v=ux1"></script><script src="js/11-pomodoro.js?v=ux1"></script><script src="js/12-theme-settings.js?v=ux1"></script>
 </body>
 </html>

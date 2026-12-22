@@ -1,6 +1,7 @@
 
 
-const APP_VERSION = '7B-3a';
+const APP_VERSION = '1.5-ux1';
+const APP_BUILD_DATE = '2026-12-22';
 const STORAGE_KEY = 'dizzac-dashboard-v4';
 let state = {
   models: [], router: [], tools: [], creds: [], projects: [], skills: [],

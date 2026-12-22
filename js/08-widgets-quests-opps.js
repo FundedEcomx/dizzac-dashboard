@@ -117,7 +117,7 @@ function widgetBody(w) {
     return `<div class="w-row"><span>Main quests</span><b>${state.quests.main.filter(q=>isQuestComplete(q)).length}/${state.quests.main.length}</b></div>
       <div class="w-row"><span>Ongoing</span><b>${state.quests.ongoing.filter(q=>isQuestComplete(q)).length}/${state.quests.ongoing.length}</b></div>
       <div class="w-row"><span>Overall</span><b>${pct}%</b></div>
-      <div class="w-row"><span>Farms live</span><b>${state.farms.filter(f=>f.status==='running').length}/${state.farms.length}</b></div>
+      <div class="w-row"><span>Automations live</span><b>${state.farms.filter(f=>f.status==='running').length}/${state.farms.length}</b></div>
       <div class="w-row"><span>Expiring offers</span><b>${state.opportunities.filter(o=>o.type==='expiring'&&o.expiresAt&&new Date(o.expiresAt)>new Date()).length}</b></div>`;
   }
   if (w.type === 'feed') {
@@ -197,24 +197,28 @@ function renderQuests() {
     if (done) dlText = 'Done ✓';
     const icon = done ? '✅' : (q.kind === 'ongoing' ? '🔁' : '🎯');
     const cls = [q.kind === 'ongoing' ? 'ongoing' : 'main-quest', done ? 'done' : '', daysLeft !== null && daysLeft < 0 && !done ? 'overdue' : ''].join(' ');
+    const accent = q.colour && /^#[0-9a-fA-F]{6}$/.test(q.colour) ? q.colour : (q.kind === 'ongoing' ? 'var(--mc-cyan)' : 'var(--accent)');
     return `
-      <div class="quest-row ${cls}" onclick="toggleSteps(${q.id})">
-        <div class="q-icon">${icon}</div>
-        <div class="q-body">
-          <div class="q-title">${esc(q.title)}</div>
-          <div class="q-sub">${esc(q.unit || '')} · ${q.progress}/${q.target}${q.deadline !== 'ongoing' && q.deadline ? ' · ' + esc(dlText) : ''}</div>
-          <div class="q-bar"><div style="width:${pct}%"></div></div>
+      <div class="quest-card ${done ? 'done' : ''}" style="--q-accent:${esc(accent)}">
+        <div class="quest-row ${cls}" onclick="toggleSteps(${q.id})">
+          <div class="q-icon">${icon}</div>
+          <div class="q-body">
+            <div class="q-title">${esc(q.title)}</div>
+            <div class="q-sub">${esc(q.unit || '')} · ${q.progress}/${q.target}${q.deadline !== 'ongoing' && q.deadline ? ' · ' + esc(dlText) : ''}</div>
+            <div class="q-bar"><div style="width:${pct}%"></div></div>
+          </div>
+          <div class="q-pct">${done ? '✓' : pct + '%'}</div>
+          <div class="q-arrow">${q._stepsOpen ? '▾' : '▸'}</div>
         </div>
-        <div class="q-pct">${done ? '✓' : pct + '%'}</div>
-        <div class="q-arrow">${q._stepsOpen ? '▾' : '▸'}</div>
-      </div>
-      <div class="quest-steps ${q._stepsOpen ? 'open' : ''}">
-        <div style="font-size:11px;color:var(--muted);margin-bottom:6px"><b>What to do to complete this:</b></div>
-        ${(q.steps && q.steps.length) ? q.steps.map((s, i) => `<div class="step ${done ? 'done' : ''}"><span class="tick">${done ? '✓' : ''}</span><span><b>Step ${i+1}:</b> ${esc(s)}</span></div>`).join('') : '<div class="step"><span class="tick"></span><span>No steps yet — use Edit to add them.</span></div>'}
-        <div style="display:flex;gap:6px;margin-top:8px">
-          <button class="success" onclick="event.stopPropagation();incrementQuest(${q.id})" ${done ? 'disabled' : ''}>+1 ${esc(q.unit || '')}</button>
-          <button onclick="event.stopPropagation();editQuest(${q.id})">Edit</button>
-          <button class="danger" onclick="event.stopPropagation();deleteQuest(${q.id})">✕ Delete</button>
+        <div class="quest-steps ${q._stepsOpen ? 'open' : ''}">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px"><b>What to do to complete this:</b></div>
+          ${(q.steps && q.steps.length) ? q.steps.map((s, i) => `<div class="step ${done ? 'done' : ''}"><span class="tick">${done ? '✓' : ''}</span><span class="step-text"><b>Step ${i+1}:</b> ${esc(s)}</span><button type="button" class="step-remove" onclick="event.stopPropagation();removeQuestStep(${q.id}, ${i})" aria-label="Remove step ${i+1} from ${esc(q.title)}">✕</button></div>`).join('') : '<div class="step"><span class="tick"></span><span class="step-text">No steps yet — use Edit to add them.</span></div>'}
+          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+            <button onclick="event.stopPropagation();decrementQuest(${q.id})" ${isQuestComplete(q) || Number(q.progress) <= 0 ? 'disabled' : ''} aria-label="Decrease progress for ${esc(q.title)}">-1</button>
+            <button class="success" onclick="event.stopPropagation();incrementQuest(${q.id})" ${done ? 'disabled' : ''}>+1 ${esc(q.unit || '')}</button>
+            <button onclick="event.stopPropagation();editQuest(${q.id})">Edit</button>
+            <button class="danger" onclick="event.stopPropagation();deleteQuest(${q.id})">✕ Delete</button>
+          </div>
         </div>
       </div>
     `;
@@ -233,6 +237,56 @@ function toggleSteps(id) {
   const q = [...state.quests.main, ...state.quests.ongoing].find(x => x.id === id);
   if (q) { q._stepsOpen = !q._stepsOpen; saveState(); renderQuests(); }
 }
+
+function removeQuestStep(id, index) {
+  const q = [...state.quests.main, ...state.quests.ongoing].find(x => x.id === id);
+  if (!q || !Array.isArray(q.steps)) return;
+  if (index < 0 || index >= q.steps.length) return;
+  const step = q.steps[index];
+  q.steps.splice(index, 1);
+  saveState();
+  renderQuests();
+  renderToday();
+  showToastWithUndo('Step removed', () => {
+    q.steps.splice(index, 0, step);
+    saveState();
+    renderQuests();
+    renderToday();
+  }, 'Undo');
+}
+
+function decrementQuest(id) {
+  const q = [...state.quests.main, ...state.quests.ongoing].find(x => x.id === id);
+  if (!q) return;
+  if (isQuestComplete(q)) {
+    showToast('This goal is finished; edit it to change progress', 'info');
+    return;
+  }
+  const p = Number(q.progress);
+  q.progress = Math.max(0, (isFinite(p) ? p : 0) - 1);
+  saveState();
+  renderQuests();
+  renderToday();
+}
+
+function initGoalsDensity() {
+  const root = document.getElementById('tab-quests');
+  if (!root) return;
+  let pref = 'comfortable';
+  try { pref = localStorage.getItem('dz_goals_density') || 'comfortable'; } catch (e) {}
+  if (pref !== 'compact') pref = 'comfortable';
+  root.dataset.goalsDensity = pref;
+  document.querySelectorAll('[data-goals-density-choice]').forEach((btn) => {
+    btn.classList.toggle('active', btn.getAttribute('data-goals-density-choice') === pref);
+    btn.addEventListener('click', function () {
+      pref = btn.getAttribute('data-goals-density-choice') || 'comfortable';
+      root.dataset.goalsDensity = pref;
+      try { localStorage.setItem('dz_goals_density', pref); } catch (e) {}
+      document.querySelectorAll('[data-goals-density-choice]').forEach((b) => b.classList.toggle('active', b === btn));
+    });
+  });
+}
+initGoalsDensity();
 
 function incrementQuest(id) {
   const q = [...state.quests.main, ...state.quests.ongoing].find(x => x.id === id);
@@ -253,24 +307,34 @@ function incrementQuest(id) {
 function editQuest(id) {
   const q = [...state.quests.main, ...state.quests.ongoing].find(x => x.id === id);
   if (!q) return;
+  $('#modalCancel').textContent = 'CANCEL';
+  $('#modalConfirm').textContent = 'SAVE';
   openModal(
     'Edit Quest',
-    `<div class="form-group"><label>Title</label><input id="editTitle" value="${esc(q.title)}"></div>
-     <div class="form-group"><label>Progress</label><input id="editProgress" type="number" min="0" value="${q.progress}"></div>
-     <div class="form-group"><label>Target</label><input id="editTarget" type="number" min="1" value="${q.target}"></div>
-     <div class="form-group"><label>Deadline (or "ongoing")</label><input id="editDeadline" value="${q.deadline}"></div>
-     <div class="form-group"><label>Steps (one per line)</label><textarea id="editSteps" rows="6">${esc((q.steps || []).join('\n'))}</textarea></div>`,
+    `<div class="goal-form">
+      <label class="goal-full">Title<input id="editTitle" value="${esc(q.title)}"></label>
+      <div class="goal-row">
+        <label>Progress<input id="editProgress" type="number" min="0" value="${q.progress}"></label>
+        <label>Target<input id="editTarget" type="number" min="1" value="${q.target}"></label>
+      </div>
+      <label class="goal-full">Deadline (or "ongoing")<input id="editDeadline" value="${esc(q.deadline)}"></label>
+      ${goalColourBlock('edit', cleanQuestColour(q.colour))}
+      <label class="goal-full">Steps (one per line)<textarea id="editSteps" rows="6">${esc((q.steps || []).join('\n'))}</textarea></label>
+    </div>`,
     () => {
       q.title = $('#editTitle').value.trim() || q.title;
       q.progress = parseInt($('#editProgress').value) || 0;
       q.target = parseInt($('#editTarget').value) || 1;
       q.deadline = $('#editDeadline').value.trim() || 'ongoing';
+      q.colour = cleanQuestColour($('#editColour').value);
       const steps = $('#editSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
       if (steps.length) q.steps = steps;
       saveState(); renderQuests(); renderToday();
       showToast('Quest updated', 'success');
-    }
+    },
+    { goalModal: true }
   );
+  wireGoalColour('edit');
 }
 
 function deleteQuest(id) {
@@ -461,11 +525,11 @@ function renderFarms() {
     `;
   };
 
-  const html = state.farms.map(renderFarm).join('') || '<div class="feed-empty">No farms.</div>';
+  const html = state.farms.map(renderFarm).join('') || '<div class="feed-empty">No automations.</div>';
   if ($('#farmsListTab')) $('#farmsListTab').innerHTML = html;
   if ($('#homeFarms')) {
     const live = state.farms.filter(f => f.status === 'running');
-    $('#homeFarms').innerHTML = live.length ? live.map(renderFarm).join('') : '<div class="feed-empty">No farms running. All farms are under construction — build one on the Farms tab.</div>';
+    $('#homeFarms').innerHTML = live.length ? live.map(renderFarm).join('') : '<div class="feed-empty">No automations running. All automations are under construction — build one on the Automations tab.</div>';
   }
 }
 
@@ -498,7 +562,7 @@ function afkFarm(id) {
   const f = state.farms.find(x => x.id === id);
   if (!f) return;
   if (f.status !== 'paused') {
-    showToast('Build this farm first before AFK.', 'error');
+    showToast('Build this automation first before AFK.', 'error');
     return;
   }
   f.status = 'running';

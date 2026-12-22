@@ -27,7 +27,9 @@ function showToastWithUndo(msg, undoFn, undoLabel='Undo') {
   setTimeout(() => t.remove(), 8000);
 }
 
-function openModal(title, body, onConfirm) {
+function openModal(title, body, onConfirm, opts = {}) {
+  const modal = $('#modal');
+  if (modal) modal.classList.toggle('goal-modal', !!(opts && opts.goalModal));
   $('#modalTitle').textContent = title;
   $('#modalBody').innerHTML = body;
   $('#modalOverlay').classList.add('active');
@@ -35,8 +37,14 @@ function openModal(title, body, onConfirm) {
     $('#modalOverlay').classList.remove('active');
     $('#modalConfirm').onclick = null;
     $('#modalCancel').onclick = null;
+    if (modal) modal.classList.remove('goal-modal');
   };
-  $('#modalConfirm').onclick = () => { try { onConfirm(); } catch(e) { showToast('Error: ' + e.message, 'error'); } cleanup(); };
+  $('#modalConfirm').onclick = () => {
+    try {
+      if (onConfirm() === false) return;
+    } catch (e) { showToast('Error: ' + e.message, 'error'); return; }
+    cleanup();
+  };
   $('#modalCancel').onclick = cleanup;
 }
 
