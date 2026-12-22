@@ -19,7 +19,7 @@ function renderProjects() {
 function renderDailyIntel() {
   const content = state.dailyIntel?.content;
   const updated = state.dailyIntel?.lastUpdated;
-  const html = content ? content.replace(/\n/g, '<br>') : '<span style="color:var(--muted)">No daily intel yet.</span>';
+  const html = content ? esc(content).replace(/\n/g, '<br>') : '<span style="color:var(--muted)">No daily intel yet.</span>';
   if ($('#dailyIntelContentMore')) $('#dailyIntelContentMore').innerHTML = html;
   if ($('#intelUpdatedMore')) $('#intelUpdatedMore').textContent = updated ? new Date(updated).toLocaleString() : 'Never';
 }
@@ -150,22 +150,110 @@ function openGoalModal() {
 
 $('#addQuestBtn').addEventListener('click', () => openGoalModal());
 
-$('#addOppBtn').addEventListener('click', () => {
+$('#addOppBtn').addEventListener('click', (e) => openOpportunityModal(e));
+
+function addOpportunityFromPopout() {
   const title = $('#newOppTitle').value.trim();
   const type = $('#newOppType').value;
   const time = $('#newOppTime').value.trim() || '—';
-  const value = parseInt($('#newOppValue').value) || 0;
+  const value = parseInt($('#newOppValue').value, 10) || 0;
   const priority = $('#newOppPriority').value;
   const expiry = $('#newOppExpiry').value;
-  if (!title) { showToast('Enter a title.', 'error'); return; }
-  if (type === 'expiring' && !expiry) { showToast('Pick an expiry for a time-limited opportunity.', 'error'); return; }
-  const o = { id: Date.now(), title, type, time, outcome: value, priority, need: '—', desc: '', expiresAt: type === 'expiring' ? new Date(expiry).toISOString() : null };
+  const colour = cleanQuestColour($('#oppColour').value || '');
+  if (!title) { showToast('Enter a title.', 'error'); return false; }
+  if (type === 'expiring' && !expiry) { showToast('Pick an expiry for a time-limited opportunity.', 'error'); return false; }
+  const o = { id: Date.now(), title, type, time, outcome: value, priority, need: '—', desc: '', expiresAt: type === 'expiring' ? new Date(expiry).toISOString() : null, colour };
   state.opportunities.push(o);
   saveState(); renderOpportunities();
   addFeedItem('opp', `Opportunity added: ${title}`);
   showToast('Opportunity added.', 'success');
   $('#newOppTitle').value = '';
-});
+  return true;
+}
+
+function openOpportunityModal(openingEvent = null) {
+  const opener = document.activeElement;
+  openModal('➕ ADD OPPORTUNITY', `
+    <div class="goal-form opp-form">
+      <div class="goal-row">
+        <div>
+          <label class="goal-label" for="newOppTitle">TITLE</label>
+          <input id="newOppTitle" placeholder="e.g. Seedance API trial">
+        </div>
+        <div>
+          <label class="goal-label" for="newOppType">TYPE</label>
+          <select id="newOppType">
+            <option value="standing">Always there (standing)</option>
+            <option value="expiring">Expiring (time window)</option>
+          </select>
+        </div>
+        <div>
+          <label class="goal-label" for="newOppTime">EST. TIME</label>
+          <input id="newOppTime" placeholder="e.g. 45 min">
+        </div>
+      </div>
+      <div class="goal-row">
+        <div>
+          <label class="goal-label" for="newOppValue">VALUE (£/MO)</label>
+          <input id="newOppValue" type="number" min="0" value="0">
+        </div>
+        <div>
+          <label class="goal-label" for="newOppExpiry">EXPIRY (EXPIRING ONLY)</label>
+          <input id="newOppExpiry" type="datetime-local">
+        </div>
+        <div>
+          <label class="goal-label" for="newOppPriority">PRIORITY</label>
+          <select id="newOppPriority">
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+      </div>
+      ${goalColourBlock('opp', '')}
+    </div>
+  `, () => false, { goalModal: true });
+  wireGoalColour('opp');
+  const title = $('#newOppTitle');
+  if (title && title.focus) title.focus();
+
+  const onKey = (e) => {
+    if (!$('#modalOverlay') || !$('#modalOverlay').classList.contains('active')) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+    } else if (e.key === 'Enter' && e.target && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      const c = $('#modalConfirm');
+      if (c && c.onclick) c.onclick();
+    }
+  };
+  const onOutside = (e) => {
+    if (openingEvent && e === openingEvent) return;
+    if (!$('#modalOverlay') || !$('#modalOverlay').classList.contains('active')) return;
+    const modal = e.target && e.target.closest ? e.target.closest('#modalOverlay .modal') : null;
+    if (modal) return;
+    e.preventDefault();
+    close();
+  };
+  const close = () => {
+    document.removeEventListener('keydown', onKey);
+    document.removeEventListener('click', onOutside);
+    const ov = $('#modalOverlay');
+    if (ov) ov.classList.remove('active');
+    $('#modalConfirm').onclick = null;
+    $('#modalCancel').onclick = null;
+    const modal = $('#modal');
+    if (modal) modal.classList.remove('goal-modal');
+    const back = opener && opener.focus ? opener : $('#addOppBtn');
+    if (back && back.focus) back.focus();
+  };
+  $('#modalConfirm').onclick = () => { if (addOpportunityFromPopout() !== false) close(); };
+  $('#modalCancel').onclick = close;
+  document.addEventListener('keydown', onKey);
+  document.addEventListener('click', onOutside);
+}
 
 
 $('#saveBtn').addEventListener('click', async () => { await saveState(); showToast('Saved (cloud + local)', 'success'); });

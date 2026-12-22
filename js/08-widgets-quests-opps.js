@@ -370,13 +370,35 @@ function renderOpportunities() {
   const renderOpp = (o) => {
     const cd = o.type === 'expiring' && o.expiresAt ? fmtCountdown(o.expiresAt) : null;
     const isExpired = cd && cd.secs <= 0;
-    const cls = o.priority === 'urgent' ? 'priority-urgent' : (o.priority === 'high' ? 'priority-high' : '');
+    const expiringSoon = !!cd && cd.secs > 0 && cd.secs < 86400000;
+    const status = isExpired
+      ? { text: 'EXPIRED', cls: 'muted' }
+      : expiringSoon
+        ? { text: 'EXPIRING SOON', cls: 'warn' }
+        : o.type === 'standing'
+          ? { text: 'ALWAYS', cls: 'neutral' }
+          : { text: 'ACTIVE', cls: 'neutral' };
+    const priority = o.priority === 'urgent'
+      ? { text: 'URGENT', cls: 'danger' }
+      : o.priority === 'high'
+        ? { text: 'HIGH', cls: 'accent' }
+        : { text: 'NORMAL', cls: 'neutral' };
+    const priorityCls = o.priority === 'urgent' ? 'priority-urgent' : (o.priority === 'high' ? 'priority-high' : '');
+    const statusCls = isExpired ? 'expired' : (expiringSoon ? 'soon' : '');
+    const oppAccent = cleanQuestColour(o.colour) || 'var(--accent)';
     return `
-      <div class="opportunity ${cls} ${isExpired ? 'expires' : ''}">
+      <div class="opportunity ${priorityCls} ${statusCls}" style="--opp-accent:${esc(oppAccent)}">
         <div class="opp-header">
           <div>
-            <div class="opp-title">${esc(o.title)}</div>
+            <div class="opp-title-row">
+              <span class="opp-colour-dot" title="${esc(o.colour ? 'Colour: ' + o.colour : 'Default colour')}" aria-label="${esc(o.colour ? 'Colour ' + o.colour : 'Default colour')}"></span>
+              <div class="opp-title">${esc(o.title)}</div>
+            </div>
             <div class="opp-time">${esc(o.time || '—')} est. · ${esc(o.need || '')}</div>
+            <div class="opp-badges">
+              <span class="opp-badge ${status.cls}"><span class="opp-dot"></span>${status.text}</span>
+              <span class="opp-badge ${priority.cls}"><span class="opp-dot"></span>${priority.text}</span>
+            </div>
           </div>
           ${cd ? `<span class="countdown ${cd.cls}">${isExpired ? '⏱ ' + cd.text : '⏱ ' + cd.text}</span>` : `<span class="countdown live">∞ always there</span>`}
         </div>
