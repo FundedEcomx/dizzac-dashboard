@@ -190,7 +190,7 @@ function renderQuests() {
     const pct = q.target ? Math.min(100, Math.round(q.progress / q.target * 100)) : 0;
     const done = isQuestComplete(q);
     const daysLeft = q.deadline && q.deadline !== 'ongoing' ? daysBetween(new Date(), new Date(q.deadline)) : null;
-    let dlText = q.deadline === 'ongoing' ? 'Ongoing' : q.deadline;
+    let dlText = q.deadline === 'ongoing' ? (q.kind === 'main' ? 'No deadline' : 'Ongoing') : q.deadline;
     if (daysLeft !== null && !done) {
       dlText += daysLeft < 0 ? ` (${-daysLeft}d overdue)` : ` (${daysLeft}d)`;
     }
@@ -216,7 +216,7 @@ function renderQuests() {
           <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
             <button onclick="event.stopPropagation();decrementQuest(${q.id})" ${isQuestComplete(q) || Number(q.progress) <= 0 ? 'disabled' : ''} aria-label="Decrease progress for ${esc(q.title)}">-1</button>
             <button class="success" onclick="event.stopPropagation();incrementQuest(${q.id})" ${done ? 'disabled' : ''}>+1 ${esc(q.unit || '')}</button>
-            <button onclick="event.stopPropagation();editQuest(${q.id})">Edit</button>
+            <button onclick="event.stopPropagation();editQuest(${q.id}, event)">Edit</button>
             <button class="danger" onclick="event.stopPropagation();deleteQuest(${q.id})">✕ Delete</button>
           </div>
         </div>
@@ -304,37 +304,135 @@ function incrementQuest(id) {
   }
 }
 
-function editQuest(id) {
+function isYYYYMMDD(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const d = new Date(value + 'T00:00:00Z');
+  return !isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
+}
+
+function saveEditQuest(q, oldKind, oldDeadline) {
+  const type = $('#editType').value;
+  const newDeadline = $('#editDeadline').value;
+  const target = parseInt($('#editTarget').value, 10) || 1;
+  if (target < 1) { showToast('Target must be at least 1.', 'error'); return false; }
+  const title = $('#editTitle').value.trim() || q.title;
+  const progress = parseInt($('#editProgress').value, 10) || 0;
+  const colour = cleanQuestColour($('#editColour').value);
+  const steps = $('#editSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
+  q.kind = type;
+  q.unit = type === 'ongoing' ? 'done' : 'units';
+  q.deadline = type === 'ongoing'
+    ? 'ongoing'
+    : (newDeadline || (oldDeadline && !isYYYYMMDD(oldDeadline) ? oldDeadline : 'ongoing'));
+  q.title = title;
+  q.progress = progress;
+  q.target = target;
+  q.colour = colour;
+  if (steps.length) q.steps = steps;
+  if (type !== oldKind) {
+    const oldList = state.quests[oldKind] || [];
+    const idx = oldList.findIndex(x => x.id === q.id);
+    if (idx >= 0) oldList.splice(idx, 1);
+    (state.quests[type] || (state.quests[type] = [])).push(q);
+  }
+  saveState(); renderQuests(); renderToday();
+  showToast('Quest updated', 'success');
+  return true;
+}
+
+function editQuest(id, openingEvent = null) {
   const q = [...state.quests.main, ...state.quests.ongoing].find(x => x.id === id);
   if (!q) return;
+  const opener = document.activeElement;
+  const oldKind = q.kind;
+  const oldDeadline = q.deadline;
+  const validDeadline = isYYYYMMDD(q.deadline);
+  const deadlineValue = validDeadline ? q.deadline : '';
+  const deadlineNote = (!validDeadline && q.kind === 'main')
+    ? `Stored deadline: ${esc(q.deadline)} (not a date; kept unless you pick a new date).`
+    : '';
   $('#modalCancel').textContent = 'CANCEL';
   $('#modalConfirm').textContent = 'SAVE';
   openModal(
     'Edit Quest',
     `<div class="goal-form">
+      <label class="goal-full">Type
+        <select id="editType">
+          <option value="main"${q.kind === 'main' ? ' selected' : ''}>Main goal</option>
+          <option value="ongoing"${q.kind === 'ongoing' ? ' selected' : ''}>Ongoing goal</option>
+        </select>
+      </label>
       <label class="goal-full">Title<input id="editTitle" value="${esc(q.title)}"></label>
       <div class="goal-row">
         <label>Progress<input id="editProgress" type="number" min="0" value="${q.progress}"></label>
         <label>Target<input id="editTarget" type="number" min="1" value="${q.target}"></label>
       </div>
-      <label class="goal-full">Deadline (or "ongoing")<input id="editDeadline" value="${esc(q.deadline)}"></label>
+      <div class="goal-full deadline-row" id="editDeadlineRow">
+        <label for="editDeadline">Deadline (Main only)
+          <input id="editDeadline" type="date" value="${deadlineValue}">
+        </label>
+        <p class="deadline-note" id="editDeadlineNote"${deadlineNote ? '' : ' hidden'}>${deadlineNote}</p>
+      </div>
       ${goalColourBlock('edit', cleanQuestColour(q.colour))}
       <label class="goal-full">Steps (one per line)<textarea id="editSteps" rows="6">${esc((q.steps || []).join('\n'))}</textarea></label>
     </div>`,
-    () => {
-      q.title = $('#editTitle').value.trim() || q.title;
-      q.progress = parseInt($('#editProgress').value) || 0;
-      q.target = parseInt($('#editTarget').value) || 1;
-      q.deadline = $('#editDeadline').value.trim() || 'ongoing';
-      q.colour = cleanQuestColour($('#editColour').value);
-      const steps = $('#editSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
-      if (steps.length) q.steps = steps;
-      saveState(); renderQuests(); renderToday();
-      showToast('Quest updated', 'success');
-    },
+    () => saveEditQuest(q, oldKind, oldDeadline),
     { goalModal: true }
   );
   wireGoalColour('edit');
+  const type = $('#editType');
+  if (type) type.value = q.kind;
+  const row = $('#editDeadlineRow');
+  const note = $('#editDeadlineNote');
+  const syncEditDeadline = () => {
+    const isMain = type.value === 'main';
+    if (row) row.hidden = !isMain;
+    if (note) {
+      if (isMain && !isYYYYMMDD(q.deadline) && !$('#editDeadline').value) {
+        note.hidden = false;
+        note.textContent = `Stored deadline: ${esc(q.deadline)} (not a date; kept unless you pick a new date).`;
+      } else {
+        note.hidden = true;
+        note.textContent = '';
+      }
+    }
+  };
+  if (type) type.addEventListener('change', syncEditDeadline);
+  syncEditDeadline();
+  const onKey = (e) => {
+    if (!$('#modalOverlay') || !$('#modalOverlay').classList.contains('active')) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+    } else if (e.key === 'Enter' && e.target && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      const c = $('#modalConfirm');
+      if (c && c.onclick) c.onclick();
+    }
+  };
+  const onOutside = (e) => {
+    if (openingEvent && e === openingEvent) return;
+    if (!$('#modalOverlay') || !$('#modalOverlay').classList.contains('active')) return;
+    const modal = e.target && e.target.closest ? e.target.closest('#modalOverlay .modal') : null;
+    if (modal) return;
+    e.preventDefault();
+    close();
+  };
+  const close = () => {
+    document.removeEventListener('keydown', onKey);
+    document.removeEventListener('click', onOutside);
+    const ov = $('#modalOverlay');
+    if (ov) ov.classList.remove('active');
+    $('#modalConfirm').onclick = null;
+    $('#modalCancel').onclick = null;
+    const modal = $('#modal');
+    if (modal) modal.classList.remove('goal-modal');
+    if (opener && opener.focus) opener.focus();
+  };
+  $('#modalConfirm').onclick = () => { if (saveEditQuest(q, oldKind, oldDeadline) !== false) close(); };
+  $('#modalCancel').onclick = close;
+  document.addEventListener('keydown', onKey);
+  document.addEventListener('click', onOutside);
 }
 
 function deleteQuest(id) {

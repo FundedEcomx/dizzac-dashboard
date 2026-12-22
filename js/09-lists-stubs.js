@@ -97,21 +97,50 @@ function wireGoalColour(prefix) {
   sync();
 }
 
-function openGoalModal() {
+function goalDeadlineValue(type, raw) {
+  if (type === 'ongoing') return 'ongoing';
+  const v = (raw || '').trim();
+  return v || 'ongoing';
+}
+
+function addGoalFromPopout() {
+  const title = $('#goalTitle').value.trim();
+  const type = $('#goalType').value;
+  const target = parseInt($('#goalTarget').value, 10) || 1;
+  const progress = Math.min(Math.max(parseInt($('#goalProgress').value, 10) || 0, 0), target);
+  const deadline = goalDeadlineValue(type, $('#goalDeadline').value);
+  const steps = $('#goalSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const colour = cleanQuestColour($('#goalColour').value);
+  if (!title) { showToast('Enter a title.', 'error'); return false; }
+  if (target < 1) { showToast('Target must be at least 1.', 'error'); return false; }
+  const q = { id: Date.now(), title, kind: type, progress, target, deadline, unit: type === 'ongoing' ? 'done' : 'units', steps, colour };
+  if (type === 'main') state.quests.main.push(q); else state.quests.ongoing.push(q);
+  saveState(); renderQuests(); renderToday();
+  if (type === 'ongoing') {
+    const ongoing = $('#ongoingQuestsTab');
+    if (ongoing && ongoing.scrollIntoView) ongoing.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  addFeedItem('quest', `Quest added: ${title}`);
+  showToast('Goal added. Open it to add steps.', 'success');
+  return true;
+}
+
+function openGoalModal(openingEvent = null) {
+  const opener = document.activeElement;
   $('#modalCancel').textContent = 'CANCEL';
   $('#modalConfirm').textContent = 'ADD GOAL';
   const body = `
     <div class="goal-form">
+      <label class="goal-full">Type
+        <select id="goalType">
+          <option value="main">Main goal</option>
+          <option value="ongoing">Ongoing goal</option>
+        </select>
+      </label>
       <label class="goal-full">Title
         <input id="goalTitle" placeholder="e.g. Level 3 PT Qualification — Unit 7" autocomplete="off">
       </label>
       <div class="goal-row">
-        <label>Type
-          <select id="goalType">
-            <option value="main">Main goal</option>
-            <option value="ongoing">Ongoing goal</option>
-          </select>
-        </label>
         <label>Target
           <input id="goalTarget" type="number" min="1" value="12" inputmode="numeric">
         </label>
@@ -119,36 +148,62 @@ function openGoalModal() {
           <input id="goalProgress" type="number" min="0" value="0" inputmode="numeric">
         </label>
       </div>
-      <label class="goal-full">Deadline (date or "ongoing")
-        <input id="goalDeadline" value="ongoing" placeholder="ongoing or YYYY-MM-DD">
-      </label>
+      <div class="goal-full deadline-row" id="goalDeadlineRow">
+        <label for="goalDeadline">Deadline (Main only)
+          <input id="goalDeadline" type="date">
+        </label>
+        <p class="deadline-note" id="goalDeadlineNote" hidden></p>
+      </div>
       ${goalColourBlock('goal', '')}
       <label class="goal-full">Steps (one per line)
         <textarea id="goalSteps" rows="4" placeholder="One step per line"></textarea>
       </label>
     </div>
   `;
-  openModal('Add goal', body, () => {
-    const title = $('#goalTitle').value.trim();
-    const type = $('#goalType').value;
-    const target = parseInt($('#goalTarget').value, 10) || 1;
-    const progress = Math.min(Math.max(parseInt($('#goalProgress').value, 10) || 0, 0), target);
-    const deadline = $('#goalDeadline').value.trim() || 'ongoing';
-    const steps = $('#goalSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
-    const colour = cleanQuestColour($('#goalColour').value);
-    if (!title) { showToast('Enter a title.', 'error'); return false; }
-    if (target < 1) { showToast('Target must be at least 1.', 'error'); return false; }
-    const q = { id: Date.now(), title, kind: type, progress, target, deadline, unit: type === 'ongoing' ? 'done' : 'units', steps, colour };
-    if (type === 'main') state.quests.main.push(q); else state.quests.ongoing.push(q);
-    saveState(); renderQuests(); renderToday();
-    addFeedItem('quest', `Quest added: ${title}`);
-    showToast('Goal added. Open it to add steps.', 'success');
-  }, { goalModal: true });
-
+  openModal('Add goal', body, () => addGoalFromPopout(), { goalModal: true });
   wireGoalColour('goal');
+  const type = $('#goalType');
+  const row = $('#goalDeadlineRow');
+  const toggleGoalDeadline = () => { if (row) row.hidden = type.value !== 'main'; };
+  if (type) type.addEventListener('change', toggleGoalDeadline);
+  toggleGoalDeadline();
+  const onKey = (e) => {
+    if (!$('#modalOverlay') || !$('#modalOverlay').classList.contains('active')) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+    } else if (e.key === 'Enter' && e.target && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      const c = $('#modalConfirm');
+      if (c && c.onclick) c.onclick();
+    }
+  };
+  const onOutside = (e) => {
+    if (openingEvent && e === openingEvent) return;
+    if (!$('#modalOverlay') || !$('#modalOverlay').classList.contains('active')) return;
+    const modal = e.target && e.target.closest ? e.target.closest('#modalOverlay .modal') : null;
+    if (modal) return;
+    e.preventDefault();
+    close();
+  };
+  const close = () => {
+    document.removeEventListener('keydown', onKey);
+    document.removeEventListener('click', onOutside);
+    const ov = $('#modalOverlay');
+    if (ov) ov.classList.remove('active');
+    $('#modalConfirm').onclick = null;
+    $('#modalCancel').onclick = null;
+    const modal = $('#modal');
+    if (modal) modal.classList.remove('goal-modal');
+    if (opener && opener.focus) opener.focus();
+  };
+  $('#modalConfirm').onclick = () => { if (addGoalFromPopout() !== false) close(); };
+  $('#modalCancel').onclick = close;
+  document.addEventListener('keydown', onKey);
+  document.addEventListener('click', onOutside);
 }
 
-$('#addQuestBtn').addEventListener('click', () => openGoalModal());
+$('#addQuestBtn').addEventListener('click', (e) => openGoalModal(e));
 
 $('#addOppBtn').addEventListener('click', (e) => openOpportunityModal(e));
 

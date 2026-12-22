@@ -2587,3 +2587,28 @@ html[data-theme="dark"] .theme-btn .icon-sun { display: none !important; }
   display: none;
 }
 #tab-quests[data-goals-density="compact"] .goals-columns { gap: 10px; }
+
+/* Goal popout: date picker, Type move, deadline note. */
+.goal-form input,
+.goal-form select,
+.goal-form textarea {
+  min-height: 44px;
+}
+.goal-form input[type="date"] {
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.deadline-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.deadline-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.goal-form [hidden] {
+  display: none !important;
+}
