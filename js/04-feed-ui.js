@@ -147,7 +147,11 @@ function feedEvent(type, message, meta, sources, actions, oppId, extra = {}) {
 function renderFeedBody() {
   const body = $('#feedBody');
   if (!body) return;
-  const items = state.liveFeed.slice(0, 60);
+  // Remote rows are merged in by 14-live-feed.js when the table is available.
+  // If that module is absent or the table is missing, this is the old local list.
+  const items = (typeof window.getLiveFeedItems === 'function'
+    ? window.getLiveFeedItems()
+    : state.liveFeed).slice(0, 60);
   const scrollTop = body.scrollTop || 0;
   if (!items.length) {
     body.innerHTML = '<div class="feed-empty">No stories yet</div>';

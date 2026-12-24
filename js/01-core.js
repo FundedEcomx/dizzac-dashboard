@@ -1,6 +1,6 @@
 
 
-const APP_VERSION = '1.5-ux5';
+const APP_VERSION = '1.5-ux6';
 const APP_BUILD_DATE = '2026-12-22';
 const STORAGE_KEY = 'dizzac-dashboard-v4';
 let state = {
