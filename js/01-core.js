@@ -1,6 +1,6 @@
 
 
-const APP_VERSION = '1.5-ux4';
+const APP_VERSION = '1.5-ux5';
 const APP_BUILD_DATE = '2026-12-22';
 const STORAGE_KEY = 'dizzac-dashboard-v4';
 let state = {
@@ -14,6 +14,7 @@ let state = {
   widgets: [],        // [{id, type, title, minimized, collapsed, custom}]
   tasks: [],           // 7B-5a living to-do: [{id, title, due, priority, done, doneAt, doing, startedAt, createdAt}]
   activity: { days: [] }, // 7B-5b local activity days (YYYY-MM-DD, max 400)
+  activityLog: [],        // what Dylan has done, newest first, max 200
   focusLog: [],        // 7B-5b focus sessions: [{id, taskId, title, start, end}, max 500]
   income: [],          // 7B-5b income entries: [{id, month, amount, source, note, createdAt}, max 500]
   chat: { messages: [], projects: [], currentProject: null, model: 'huihui_ai/qwen2.5-abliterate:14b' },
@@ -254,6 +255,46 @@ function normalizeActivityDays(value) {
 function normalizeActivity(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return { days: [] };
   return { days: normalizeActivityDays(value.days) };
+}
+
+const ACTIVITY_LOG_MAX = 200;
+function normalizeActivityLog(value) {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const raw of value) {
+    if (!raw || typeof raw !== 'object') continue;
+    const at = (typeof raw.at === 'string' && isIsoString(raw.at)) ? raw.at
+      : (typeof raw.time === 'string' && isIsoString(raw.time) ? raw.time : '');
+    if (!at) continue;
+    const id = (typeof raw.id === 'string' && raw.id) ? raw.id : ('act_' + Math.random().toString(36).slice(2, 10));
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const type = typeof raw.type === 'string' ? raw.type.slice(0, 40) : 'note';
+    const title = typeof raw.title === 'string' ? raw.title.trim().slice(0, 200) : '';
+    if (!title) continue;
+    const detail = typeof raw.detail === 'string' ? raw.detail.slice(0, 500) : '';
+    out.push({ id, at, type, title, detail });
+  }
+  out.sort((a, b) => new Date(b.at) - new Date(a.at));
+  return out.slice(0, ACTIVITY_LOG_MAX);
+}
+function addActivityLog(type, title, detail = '') {
+  if (!Array.isArray(state.activityLog)) state.activityLog = [];
+  const entry = {
+    id: 'act_' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10),
+    at: new Date().toISOString(),
+    type: String(type || 'note').slice(0, 40),
+    title: String(title || '').slice(0, 200),
+    detail: String(detail || '').slice(0, 500)
+  };
+  state.activityLog.unshift(entry);
+  if (state.activityLog.length > ACTIVITY_LOG_MAX) state.activityLog.length = ACTIVITY_LOG_MAX;
+  if (typeof renderActivityLog === 'function') renderActivityLog();
+  return entry;
+}
+function logActivity(type, title, detail = '') {
+  return addActivityLog(type, title, detail);
 }
 
 function normalizeFocusEntry(raw) {

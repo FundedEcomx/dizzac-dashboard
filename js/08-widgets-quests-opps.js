@@ -84,7 +84,7 @@ function renderWidgets() {
   const grid = $('#widgetsGrid');
   if (!grid) return;
   if (!state.widgets.length) {
-    grid.innerHTML = '<div class="feed-empty">No widgets yet. Add one above (to-do, stats, feed, notes, custom).</div>';
+    grid.innerHTML = '<div class="feed-empty">No widgets yet. Add one above (to-do, stats, notes, custom).</div>';
     return;
   }
   grid.innerHTML = state.widgets.map(w => `
@@ -121,11 +121,7 @@ function widgetBody(w) {
       <div class="w-row"><span>Expiring offers</span><b>${state.opportunities.filter(o=>o.type==='expiring'&&o.expiresAt&&new Date(o.expiresAt)>new Date()).length}</b></div>`;
   }
   if (w.type === 'feed') {
-    const items = state.liveFeed.slice(0, 6);
-    return items.length ? items.map(i => {
-      const t = new Date(i.time).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
-      return `<div class="w-row" style="align-items:flex-start;gap:8px"><span style="min-width:42px;color:var(--dim)">${t}</span><span>${esc(i.message)}</span></div>`;
-    }).join('') : '<div class="feed-empty">Feed empty.</div>';
+    return '<div class="feed-empty">Live feed is on Home.</div>';
   }
   if (w.type === 'notes') {
     return `<textarea id="wNotes_${w.id}" data-wid="${w.id}" placeholder="Write notes..." style="width:100%;min-height:110px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;color:var(--text);font-family:inherit;font-size:11.5px;padding:7px">${esc(w.custom||'')}</textarea>
@@ -293,15 +289,11 @@ function incrementQuest(id) {
   if (!q || isQuestComplete(q)) return;
   q.progress = Math.min(q.target, q.progress + 1);
   const wasDone = isQuestComplete(q);
+  if (wasDone) addActivityLog('goal', 'Goal finished: ' + q.title, 'Finished: ' + q.progress + '/' + q.target);
+  else addActivityLog('goal', 'Goal updated: ' + q.title, q.progress + '/' + q.target);
   saveState();
   renderQuests();
   renderToday();
-  if (wasDone) {
-    addFeedItem('important', `🏆 QUEST COMPLETE: ${q.title}`, `You finished: ${q.title}\nTarget: ${q.target} ${q.unit || ''}\nThis is one of your main goals. Keep the momentum.`);
-    showToast(`🏆 Quest complete: ${q.title}`, 'success');
-  } else {
-    addFeedItem('quest', `Progress: ${q.title} → ${q.progress}/${q.target}`);
-  }
 }
 
 function isYYYYMMDD(value) {
@@ -335,8 +327,8 @@ function saveEditQuest(q, oldKind, oldDeadline) {
     if (idx >= 0) oldList.splice(idx, 1);
     (state.quests[type] || (state.quests[type] = [])).push(q);
   }
+  addActivityLog('goal', 'Goal updated: ' + q.title, 'Progress ' + q.progress + '/' + q.target);
   saveState(); renderQuests(); renderToday();
-  showToast('Quest updated', 'success');
   return true;
 }
 
@@ -531,14 +523,13 @@ function executeOpportunity(id) {
   );
   const prompt = `Execute opportunity: ${o.title}\nNeed: ${o.need}\nEst time: ${o.time}\nTarget value: £${o.outcome}/mo\nPriority: ${o.priority}`;
   if (window.hermes && window.hermes.send) window.hermes.send(prompt);
-  else navigator.clipboard.writeText(prompt) && showToast('Prompt copied. Paste in Hermes.', 'info');
+  else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(prompt);
 }
 
 function startOpportunity(id) {
   const o = state.opportunities.find(x => x.id === id);
   if (!o) return;
   addFeedItem('opp', `Started by user: ${o.title}`);
-  showToast("You're on it: " + o.title, 'success');
 }
 
 function openOpportunity(id) {
@@ -582,14 +573,9 @@ function dismissOpportunity(id) {
   const o = state.opportunities.find(x => x.id === id);
   if (!o) return;
   const idx = state.opportunities.findIndex(x => x.id === id);
+  addActivityLog('opportunity', 'Opportunity dismissed: ' + o.title, 'Removed from opportunities');
   state.opportunities = state.opportunities.filter(x => x.id !== id);
   saveState(); renderOpportunities();
-  addFeedItem('opp', `Dismissed: ${o.title}`);
-  showToastWithUndo(`Opportunity dismissed: ${o.title}`, () => {
-    if (idx >= 0) state.opportunities.splice(idx, 0, o);
-    else state.opportunities.push(o);
-    saveState(); renderOpportunities();
-  }, 'Undo');
 }
 
 // ---------- farms ----------

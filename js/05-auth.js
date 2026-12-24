@@ -170,6 +170,8 @@ function normalizeState(remote) {
   state.tasks = normalizeTasks(state.tasks);
   const hasKey = key => Object.prototype.hasOwnProperty.call(remote, key);
   state.activity = hasKey('activity') ? normalizeActivity(state.activity) : { days: [] };
+  if (hasKey('activityLog')) state.activityLog = normalizeActivityLog(state.activityLog);
+  else if (!Array.isArray(state.activityLog)) state.activityLog = [];
   state.focusLog = hasKey('focusLog') ? normalizeFocusLog(state.focusLog) : [];
   state.income = hasKey('income') ? normalizeIncome(state.income) : [];
 }
@@ -187,6 +189,7 @@ function resetToDefaults() {
   state.widgets = [];
   state.tasks = [];
   state.activity = { days: [] };
+  state.activityLog = [];
   state.focusLog = [];
   state.income = [];
   state.chat = { messages: [], projects: [], currentProject: null, model: 'huihui_ai/qwen2.5-abliterate:14b' };

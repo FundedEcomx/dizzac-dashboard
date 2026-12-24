@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23707070%22/><rect x=%2220%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22%23a8a8a8%22/><rect x=%2260%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22%23373737%22/><rect x=%2220%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22%23373737%22/><rect x=%2260%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22%235ee1e6%22/></svg>">
-<link rel="stylesheet" href="styles.css?v=ux4">
+<link rel="stylesheet" href="styles.css?v=ux5">
 </head>
 <body>
 <div id="app">
@@ -23,7 +23,7 @@
     <span id="syncStatus" class="sync-status" role="status" aria-live="polite">Saved</span>
   </div>
   <div class="actions">
-    <button id="feedToggle">📡 Live feed <span class="badge-red" id="feedBadge" role="status" hidden>0</span></button>
+    <button id="feedToggle" aria-label="Activity log">🕘 Activity</button>
     <button id="widgetsToggle">▣ Widgets</button>
     <button id="saveBtn">💾 Save</button>
     <button id="syncBtn">☁ Sync</button>
@@ -64,6 +64,7 @@
       <span class="drawer-label">Automations</span>
       <span class="count" id="drawerFarmCount">0</span>
     </button>
+    
     <button class="drawer-item" type="button" data-drawer-tab="more">
       <span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>
       <span class="drawer-label">Settings</span>
@@ -138,6 +139,7 @@
     <span class="tab-label">Automations</span>
     <span class="count" id="farmCount">0</span>
   </button>
+  
   <button class="tab-btn" role="tab" data-tab="more" hidden>
     <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>
     <span class="tab-label">Settings</span>
@@ -148,7 +150,17 @@
   <!-- ============ HOME ============ -->
   <section class="tab-panel active" id="tab-home" role="tabpanel">
 
-    <div class="card" id="homeTotals">
+    <div class="home-layout-bar" id="homeLayoutBar">
+      <button type="button" id="editLayoutBtn" class="btn primary small" aria-pressed="false">✏️ Edit layout</button>
+      <button type="button" id="resetLayoutBtn" class="btn small">Reset layout</button>
+      <span class="home-layout-hint" id="layoutHint">Drag boxes to move; drag a corner to resize.</span>
+    </div>
+
+    <div class="card" id="homeTotals" data-home-box="homeTotals">
+      <div class="home-layout-handles">
+        <button type="button" class="home-drag-handle" data-home-drag aria-label="Drag to move Totals" title="Drag to move">⠿</button>
+        <button type="button" class="home-resize-handle" data-home-resize aria-label="Resize Totals" title="Drag corner to resize">⛶</button>
+      </div>
       <div class="card-title">📊 TOTALS</div>
       <div class="totals-grid">
         <div class="total-box" id="totalTasksBox" role="group" aria-label="Tasks done today: 0">
@@ -226,19 +238,50 @@
           <button type="button" id="streakCloseBtn" class="small" aria-label="Close streak history">Close</button>
         </div>
       </div>
-    </div>
+    <div class="home-layout-controls" data-layout-controls>
+          <button type="button" class="layout-move-up" data-layout-move="up" aria-label="Move Totals up" title="Move up">↑</button>
+          <button type="button" class="layout-move-down" data-layout-move="down" aria-label="Move Totals down" title="Move down">↓</button>
+          <label class="layout-height-label">Height
+            <select class="layout-height" data-layout-height aria-label="Totals height">
+              <option value="auto">Auto</option>
+              <option value="180">Short</option>
+              <option value="300">Medium</option>
+              <option value="460">Tall</option>
+            </select>
+          </label>
+        </div>
+      </div>
 
-    <div class="card today-card">
+    <div class="card today-card" id="homeToday" data-home-box="homeToday">
+      <div class="home-layout-handles">
+        <button type="button" class="home-drag-handle" data-home-drag aria-label="Drag to move Today" title="Drag to move">⠿</button>
+        <button type="button" class="home-resize-handle" data-home-resize aria-label="Resize Today" title="Drag corner to resize">⛶</button>
+      </div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <div class="card-title">📊 TODAY</div>
         <button class="primary" data-hermes-send="Run daily research scan for free LLM APIs, OpenRouter free models, Seedance API, BytePlus ModelArk and save to docs/daily-intel.md">🔬 RUN DAILY INTEL SCAN</button>
       </div>
       <div class="sync-grid" id="todayTiles"></div>
       <div id="todayList"></div>
+      <div class="home-layout-controls" data-layout-controls>
+        <button type="button" class="layout-move-up" data-layout-move="up" aria-label="Move Today up" title="Move up">↑</button>
+        <button type="button" class="layout-move-down" data-layout-move="down" aria-label="Move Today down" title="Move down">↓</button>
+        <label class="layout-height-label">Height
+          <select class="layout-height" data-layout-height aria-label="Today height">
+            <option value="auto">Auto</option>
+            <option value="180">Short</option>
+            <option value="300">Medium</option>
+            <option value="460">Tall</option>
+          </select>
+        </label>
+      </div>
     </div>
-
-    <div class="home-duo">
-    <div class="card" id="homeTodo">
+      <div class="home-duo">
+    <div class="card" id="homeTodo" data-home-box="homeTodo">
+      <div class="home-layout-handles">
+        <button type="button" class="home-drag-handle" data-home-drag aria-label="Drag to move To do" title="Drag to move">⠿</button>
+        <button type="button" class="home-resize-handle" data-home-resize aria-label="Resize To do" title="Drag corner to resize">⛶</button>
+      </div>
       <div class="card-title">✅ TO DO</div>
       <div class="todo-quickadd">
         <input id="quickAddInput" type="text" placeholder="Add a task…  ! high · today/tomorrow" aria-label="New task" autocomplete="off">
@@ -253,9 +296,47 @@
         </div>
       </div>
       <div id="homeTodoList" class="todo-list"></div>
+      <div class="home-layout-controls" data-layout-controls>
+        <button type="button" class="layout-move-up" data-layout-move="up" aria-label="Move To do up" title="Move up">↑</button>
+        <button type="button" class="layout-move-down" data-layout-move="down" aria-label="Move To do down" title="Move down">↓</button>
+        <label class="layout-height-label">Height
+          <select class="layout-height" data-layout-height aria-label="To do height">
+            <option value="auto">Auto</option>
+            <option value="180">Short</option>
+            <option value="300">Medium</option>
+            <option value="460">Tall</option>
+          </select>
+        </label>
+      </div>
     </div>
 
-    <div class="card" id="pomodoroCard">
+    <div class="card home-feed-card" id="homeFeedCard" data-home-box="homeFeedCard">
+      <div class="home-layout-handles">
+        <button type="button" class="home-drag-handle" data-home-drag aria-label="Drag to move Live feed" title="Drag to move">⠿</button>
+        <button type="button" class="home-resize-handle" data-home-resize aria-label="Resize Live feed" title="Drag corner to resize">⛶</button>
+      </div>
+      <div class="card-title">📡 LIVE FEED</div>
+      <p class="hint" style="margin-top:-4px;margin-bottom:8px">Newest first. New stories and updates appear here automatically.</p>
+      <div id="feedBody" class="home-feed-body"></div>
+      <div class="home-layout-controls" data-layout-controls>
+        <button type="button" class="layout-move-up" data-layout-move="up" aria-label="Move Live feed up" title="Move up">↑</button>
+        <button type="button" class="layout-move-down" data-layout-move="down" aria-label="Move Live feed down" title="Move down">↓</button>
+        <label class="layout-height-label">Height
+          <select class="layout-height" data-layout-height aria-label="Live feed height">
+            <option value="auto">Auto</option>
+            <option value="180">Short</option>
+            <option value="300">Medium</option>
+            <option value="460">Tall</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="card" id="pomodoroCard" data-home-box="pomodoroCard">
+      <div class="home-layout-handles">
+        <button type="button" class="home-drag-handle" data-home-drag aria-label="Drag to move Focus timer" title="Drag to move">⠿</button>
+        <button type="button" class="home-resize-handle" data-home-resize aria-label="Resize Focus timer" title="Drag corner to resize">⛶</button>
+      </div>
       <div class="card-title">🎯 FOCUS TIMER</div>
       <div class="pomo-head">
         <div class="seg pomo-modes" role="group" aria-label="Timer mode">
@@ -291,20 +372,64 @@
         <span class="hint" id="pomodoroHint">Finished focus sessions are logged to Focus time. Segments under a minute are not counted.</span>
       </div>
       <div class="pomo-sr" id="pomodoroLive" aria-live="polite"></div>
+      <div class="home-layout-controls" data-layout-controls>
+        <button type="button" class="layout-move-up" data-layout-move="up" aria-label="Move Focus timer up" title="Move up">↑</button>
+        <button type="button" class="layout-move-down" data-layout-move="down" aria-label="Move Focus timer down" title="Move down">↓</button>
+        <label class="layout-height-label">Height
+          <select class="layout-height" data-layout-height aria-label="Focus timer height">
+            <option value="auto">Auto</option>
+            <option value="180">Short</option>
+            <option value="300">Medium</option>
+            <option value="460">Tall</option>
+          </select>
+        </label>
+      </div>
     </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="homeNextAction" data-home-box="homeNextAction">
+      <div class="home-layout-handles">
+        <button type="button" class="home-drag-handle" data-home-drag aria-label="Drag to move Next action" title="Drag to move">⠿</button>
+        <button type="button" class="home-resize-handle" data-home-resize aria-label="Resize Next action" title="Drag corner to resize">⛶</button>
+      </div>
       <div class="card-title">🎯 NEXT ACTION — WHAT TO DO RIGHT NOW</div>
       <div id="nextAction"></div>
+      <div class="home-layout-controls" data-layout-controls>
+        <button type="button" class="layout-move-up" data-layout-move="up" aria-label="Move Next action up" title="Move up">↑</button>
+        <button type="button" class="layout-move-down" data-layout-move="down" aria-label="Move Next action down" title="Move down">↓</button>
+        <label class="layout-height-label">Height
+          <select class="layout-height" data-layout-height aria-label="Next action height">
+            <option value="auto">Auto</option>
+            <option value="180">Short</option>
+            <option value="300">Medium</option>
+            <option value="460">Tall</option>
+          </select>
+        </label>
+      </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="homeWidgets" data-home-box="homeWidgets">
+      <div class="home-layout-handles">
+        <button type="button" class="home-drag-handle" data-home-drag aria-label="Drag to move Widgets" title="Drag to move">⠿</button>
+        <button type="button" class="home-resize-handle" data-home-resize aria-label="Resize Widgets" title="Drag corner to resize">⛶</button>
+      </div>
       <div class="card-title">📌 Widgets</div>
       <div class="widgets-grid" id="widgetsGrid"></div>
       <div class="hint">Tap <b>▣ Widgets</b> in the header (or the button below) to add, move, resize or remove widgets. Your layout is saved automatically.</div>
       <div style="margin-top:12px">
         <button class="small" id="addWidgetFromHome">＋ Add widget</button>
+      </div>
+      <div class="home-layout-controls" data-layout-controls>
+        <button type="button" class="layout-move-up" data-layout-move="up" aria-label="Move Widgets up" title="Move up">↑</button>
+        <button type="button" class="layout-move-down" data-layout-move="down" aria-label="Move Widgets down" title="Move down">↓</button>
+        <label class="layout-height-label">Height
+          <select class="layout-height" data-layout-height aria-label="Widgets height">
+            <option value="auto">Auto</option>
+            <option value="180">Short</option>
+            <option value="300">Medium</option>
+            <option value="460">Tall</option>
+          </select>
+        </label>
       </div>
     </div>
 
@@ -411,7 +536,7 @@
         <h3>Add-ons</h3>
         <p class="hint">Coming later</p>
         <ul class="addons-list">
-          <li>Live feed (prices and news)</li>
+          <li>Live feed on Home</li>
           <li>Projects on Home</li>
           <li>X/Twitter tracker</li>
         </ul>
@@ -421,16 +546,14 @@
 </main>
 </div>
 
-<!-- ============ LIVE FEED POP-OUT ============ -->
-<div class="feed-popout" id="feedPopout">
-  <div class="fp-header">
-    <span>📡 LIVE FEED</span>
-    <button id="feedClose" style="padding:2px 10px;font-size:1.1rem">✕</button>
+<!-- ============ ACTIVITY LOG SLIDE-OUT PANEL ============ -->
+<div class="activity-panel" id="activityPanel" role="dialog" aria-modal="true" aria-labelledby="activityPanelTitle" hidden>
+  <div class="activity-panel-head">
+    <h2 id="activityPanelTitle">🕘 Activity log</h2>
+    <button id="activityClose" type="button" class="activity-panel-close" aria-label="Close activity log">✕</button>
   </div>
-  <div class="fp-body" id="feedBody"></div>
-  <div class="fp-footer">Click a red IMPORTANT item to read more. Auto-refreshes.</div>
+  <div id="activityLogList" class="activity-log-list" aria-live="polite"></div>
 </div>
-
 
 <!-- ============ WIDGETS TRAY (iPhone-style add widgets) ============ -->
 <div class="widgets-tray" id="widgetsTray" role="dialog" aria-label="Add widgets">
@@ -439,7 +562,6 @@
   <div class="tw-grid">
     <button class="tw-item" data-add-widget="todo">✓ To-do <span>Checklist</span></button>
     <button class="tw-item" data-add-widget="stats">📊 Stats <span>Progress at a glance</span></button>
-    <button class="tw-item" data-add-widget="feed">📡 Live feed <span>Recent events</span></button>
     <button class="tw-item" data-add-widget="notes">📝 Notes <span>Free text</span></button>
     <button class="tw-item" data-add-widget="custom">✏️ Custom <span>Your own text</span></button>
   </div>
@@ -469,6 +591,6 @@
 
 
 
-<script src="js/01-core.js?v=ux4"></script><script src="js/02-focus-income.js?v=ux4"></script><script src="js/03-streak.js?v=ux4"></script><script src="js/04-feed-ui.js?v=ux4"></script><script src="js/05-auth.js?v=ux4"></script><script src="js/06-render-shell.js?v=ux4"></script><script src="js/07-todo-totals.js?v=ux4"></script><script src="js/08-widgets-quests-opps.js?v=ux4"></script><script src="js/09-lists-stubs.js?v=ux4"></script><script src="js/10-drawer-tray.js?v=ux4"></script><script src="js/11-pomodoro.js?v=ux4"></script><script src="js/12-theme-settings.js?v=ux4"></script>
+<script src="js/01-core.js?v=ux5"></script><script src="js/02-focus-income.js?v=ux5"></script><script src="js/03-streak.js?v=ux5"></script><script src="js/04-feed-ui.js?v=ux5"></script><script src="js/05-auth.js?v=ux5"></script><script src="js/06-render-shell.js?v=ux5"></script><script src="js/07-todo-totals.js?v=ux5"></script><script src="js/08-widgets-quests-opps.js?v=ux5"></script><script src="js/09-lists-stubs.js?v=ux5"></script><script src="js/10-drawer-tray.js?v=ux5"></script><script src="js/11-pomodoro.js?v=ux5"></script><script src="js/12-theme-settings.js?v=ux5"></script><script src="js/13-home-layout.js?v=ux5"></script>
 </body>
 </html>

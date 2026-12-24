@@ -120,8 +120,8 @@ function addGoalFromPopout() {
     const ongoing = $('#ongoingQuestsTab');
     if (ongoing && ongoing.scrollIntoView) ongoing.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
-  addFeedItem('quest', `Quest added: ${title}`);
-  showToast('Goal added. Open it to add steps.', 'success');
+  addActivityLog('goal', 'Goal added: ' + title, type === 'main' ? 'Main goal' : 'Ongoing goal');
+  saveState(); renderQuests(); renderToday();
   return true;
 }
 
@@ -219,8 +219,8 @@ function addOpportunityFromPopout() {
   if (type === 'expiring' && !expiry) { showToast('Pick an expiry for a time-limited opportunity.', 'error'); return false; }
   const o = { id: Date.now(), title, type, time, outcome: value, priority, need: '—', desc: '', expiresAt: type === 'expiring' ? new Date(expiry).toISOString() : null, colour };
   state.opportunities.push(o);
+  addActivityLog('opportunity', 'Opportunity added: ' + title, 'Need: ' + (o.need || '—') + ' · £' + (o.outcome || 0) + '/mo');
   saveState(); renderOpportunities();
-  addFeedItem('opp', `Opportunity added: ${title}`);
   showToast('Opportunity added.', 'success');
   $('#newOppTitle').value = '';
   return true;
@@ -389,27 +389,43 @@ if (streakGrid) streakGrid.addEventListener('keydown', e => {
   selectStreakDay(target, true);
 });
 
-// tabs / dropdowns / feed popout
+// tabs / dropdowns / activity slide-out
 $$('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
 $$('.dropdown-toggle').forEach(btn => btn.addEventListener('click', () => {
   btn.closest('.dropdown-section').classList.toggle('active');
 }));
 
+function openActivityPanel() {
+  const panel = $('#activityPanel');
+  if (!panel) return;
+  panel.hidden = false;
+  panel.classList.add('active');
+  renderActivityLog();
+}
+
+function closeActivityPanel() {
+  const panel = $('#activityPanel');
+  if (!panel) return;
+  panel.classList.remove('active');
+  panel.hidden = true;
+}
+
 $('#feedToggle').addEventListener('click', () => {
-  const pop = $('#feedPopout');
-  if (!pop) return;
-  const willOpen = !pop.classList.contains('active');
-  if (willOpen) {
-    pop.classList.add('active');
-    setFeedSeen();
-  } else {
-    pop.classList.remove('active');
-  }
-  updateBadges();
+  const panel = $('#activityPanel');
+  if (!panel) return;
+  if (panel.classList.contains('active')) closeActivityPanel();
+  else openActivityPanel();
 });
-$('#feedClose').addEventListener('click', () => {
-  $('#feedPopout').classList.remove('active');
-  updateBadges();
+$('#activityClose').addEventListener('click', closeActivityPanel);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeActivityPanel();
+});
+document.addEventListener('click', (e) => {
+  const panel = $('#activityPanel');
+  if (!panel || !panel.classList.contains('active')) return;
+  if (panel.contains(e.target)) return;
+  if (e.target.closest && e.target.closest('#feedToggle')) return;
+  closeActivityPanel();
 });
 

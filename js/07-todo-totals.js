@@ -256,10 +256,12 @@ function commitTaskView() {
 function setTaskDone(id, done) {
   const t = (Array.isArray(state.tasks) ? state.tasks : []).find(x => x.id === id);
   if (!t) return;
+  const wasDone = t.done;
   if (done === true && t.doing) logFocusSession(t);
   t.done = done === true;
   t.doneAt = t.done ? new Date().toISOString() : '';
   if (t.done) t.doing = false;
+  if (t.done && !wasDone) addActivityLog('todo', 'To-do ticked: ' + t.title, 'Done: ' + t.title);
   commitTaskView();
 }
 

@@ -2,6 +2,7 @@
 function renderAll() {
   renderFeed();
   renderFeedBody();
+  renderActivityLog();
   renderToday();
   renderHomeTodo();
   renderTotals();
@@ -95,7 +96,8 @@ function updateBadges() {
   const seen = getFeedSeen();
   const newFeed = seen ? feed.filter(i => new Date(i.time) > seen) : feed;
   const feedLabel = newFeed.length + ' new feed item' + (newFeed.length === 1 ? '' : 's');
-  setBadge(document.getElementById('feedBadge'), newFeed.length, feedLabel);
+  const feedBadge = document.getElementById('feedBadge');
+  if (feedBadge) setBadge(feedBadge, newFeed.length, feedLabel);
   document.querySelectorAll('[data-badge-for="feed"]').forEach(el => setBadge(el, newFeed.length, feedLabel));
 
   const runningFarms = (state.farms || []).filter(f => f.status === 'running').length;
@@ -155,6 +157,41 @@ function renderFeed() {
   // home is intentionally minimal; full feed lives in pop-out
   const body = $('#feedBody');
   if (body) renderFeedBody();
+}
+
+function activityTypeLabel(type) {
+  if (type === 'todo') return 'To-do';
+  if (type === 'goal') return 'Goal';
+  if (type === 'opportunity') return 'Opportunity';
+  return type ? String(type).charAt(0).toUpperCase() + String(type).slice(1) : 'Activity';
+}
+
+function renderActivityLog() {
+  const host = $('#activityLogList');
+  if (!host) return;
+  const entries = (Array.isArray(state.activityLog) ? state.activityLog : [])
+    .slice()
+    .sort((a, b) => new Date(b.at || b.time) - new Date(a.at || a.time));
+  if (!entries.length) {
+    host.innerHTML = '<div class="feed-empty">No activity yet. Tick a to-do, add/update/finish a goal, or add/dismiss an opportunity.</div>';
+    return;
+  }
+  host.innerHTML = entries.slice(0, ACTIVITY_LOG_MAX).map(e => {
+    const at = new Date(e.at || e.time);
+    const valid = !isNaN(at.getTime());
+    const date = valid ? at.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+    const time = valid ? at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
+    return `<div class="activity-log-row" data-activity-id="${esc(e.id)}">
+      <div class="activity-log-main">
+        <div class="activity-log-title">${esc(e.title)}</div>
+        ${e.detail ? `<div class="activity-log-detail">${esc(e.detail)}</div>` : ''}
+      </div>
+      <div class="activity-log-meta">
+        <span class="activity-log-type">${esc(activityTypeLabel(e.type))}</span>
+        <span class="activity-log-time">${esc(date)}${date && time ? ' · ' : ''}${esc(time)}</span>
+      </div>
+    </div>`;
+  }).join('');
 }
 
 // ---------- tab switching ----------
