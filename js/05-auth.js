@@ -5,6 +5,11 @@ const SUPABASE_READY = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
 const SAVE_DEBOUNCE_MS = 400;
 let saveTimer = null;
 let stateDirty = false;
+let saveInFlight = false;
+let remoteUpdatedAt = null;
+let hasRemoteRow = false;
+let hasBaseline = false;
+const UNSAVED_KEY = 'dizzac-dashboard-unsaved-v1';
 let statusTimer = null;
 
 const SESSION_KEY = 'dizzac-session';
@@ -79,6 +84,7 @@ async function apiFetch(path, options = {}) {
 }
 
 async function pushState(token) {
+  if (!hasBaseline) return { ok: false, status: 'unverified' };
   const body = { data: state, updated_at: new Date().toISOString() };
   const headers = {
     'apikey': SUPABASE_ANON_KEY,
@@ -87,25 +93,37 @@ async function pushState(token) {
     'Accept': 'application/json',
     'Prefer': 'return=representation'
   };
-  const res = await fetch(SUPABASE_URL + '/rest/v1/dashboard_state?id=eq.main', {
-    method: 'PATCH',
-    headers: headers,
-    body: JSON.stringify(body)
-  });
-  if (res.status === 401) return { ok: false, status: 401 };
-  if (res.ok) {
-    let rows = [];
-    try { rows = await res.json(); } catch (e) { rows = []; }
-    if (res.status === 204) return { ok: true, status: 204 };
-    if (rows && rows.length) return { ok: true, status: 200 };
-    const ins = await fetch(SUPABASE_URL + '/rest/v1/dashboard_state', {
+  const url = SUPABASE_URL + '/rest/v1/dashboard_state';
+  let res;
+  if (hasRemoteRow) {
+    if (!remoteUpdatedAt) return { ok: false, status: 409, mismatch: true };
+    res = await fetch(url + '?id=eq.main&updated_at=eq.' + encodeURIComponent(remoteUpdatedAt), {
+      method: 'PATCH',
+      headers: headers,
+      body: JSON.stringify(body)
+    });
+  } else {
+    res = await fetch(url, {
       method: 'POST',
       headers: headers,
       body: JSON.stringify({ id: 'main', data: state, updated_at: body.updated_at, user_id: getSession().user_id })
     });
-    return ins.ok ? { ok: true, status: ins.status } : { ok: false, status: ins.status };
   }
-  return { ok: false, status: res.status };
+  if (res.status === 401) return { ok: false, status: 401 };
+  if (!res.ok) {
+    if (res.status === 409) return { ok: false, status: 409, mismatch: true };
+    return { ok: false, status: res.status };
+  }
+  let rows = [];
+  try { rows = await res.json(); } catch (e) { rows = []; }
+  if (rows && rows.length) {
+    remoteUpdatedAt = rows[0].updated_at || body.updated_at;
+    hasRemoteRow = true;
+    hasBaseline = true;
+    return { ok: true, status: 200, updated_at: remoteUpdatedAt };
+  }
+  // Zero rows: a conflict, never an implicit insert/overwrite.
+  return { ok: false, status: 409, mismatch: true };
 }
 
 function normalizeState(remote) {
@@ -194,25 +212,41 @@ function ensureActivityToday() {
   renderTotals();
 }
 
-async function loadState() {
+async function loadState(opts) {
   const s = getSession();
-  if (!s) { showLogin(); return; }
+  if (!s) { showLogin(); return false; }
   let loaded = false;
+  let remoteUsable = false;
   try {
-    const res = await apiFetch('dashboard_state?select=data&id=eq.main');
+    const res = await apiFetch('dashboard_state?select=data,updated_at&id=eq.main');
     if (res.ok) {
       const rows = await res.json();
       if (rows && rows.length && rows[0].data) {
         normalizeState(rows[0].data);
+        remoteUpdatedAt = rows[0].updated_at || null;
+        hasRemoteRow = true;
+        hasBaseline = true;
         loaded = true;
+        remoteUsable = true;
         addFeedItem('sync', 'Synced from cloud');
+      } else if (rows && rows.length === 0) {
+        // Verified empty: the next save may insert, but never overwrite.
+        remoteUpdatedAt = null;
+        hasRemoteRow = false;
+        hasBaseline = true;
+        remoteUsable = true;
+      } else {
+        // Row exists but has no usable data: do not treat as a safe baseline.
+        hasBaseline = false;
+        hasRemoteRow = true;
+        remoteUpdatedAt = rows[0].updated_at || null;
       }
     } else if (res.status === 401) {
       showLogin();
-      return;
+      return false;
     }
   } catch (e) {
-    if (e && e.status === 401) { showLogin(); return; }
+    if (e && e.status === 401) { showLogin(); return false; }
     console.warn('Remote load failed:', e);
   }
   if (!loaded) {
@@ -239,6 +273,14 @@ async function loadState() {
   ensureActivityToday();
   if (typeof refreshSettings === 'function') refreshSettings();
   startStatusTimer();
+  let hasUnsavedCopy = false;
+  try { hasUnsavedCopy = !!localStorage.getItem(UNSAVED_KEY); } catch (e) {}
+  if (hasUnsavedCopy && !(opts && opts.skipUnsavedNotice)) {
+    showToast(remoteUsable
+      ? 'Local unsaved changes were found. Loaded the cloud version; your local copy is saved locally.'
+      : 'Could not load the cloud version. Your local unsaved copy is saved locally.', 'error');
+  }
+  return remoteUsable;
 }
 
 async function saveState() {
@@ -249,13 +291,35 @@ async function saveState() {
   saveTimer = setTimeout(async () => {
     const s = getSession();
     if (!s) { showLogin(); return; }
+    saveInFlight = true;
     try {
       let r = await pushState(s.access_token);
       if (r.status === 401) {
         const rr = await refreshSession();
         if (rr === 'ok') r = await pushState(getSession().access_token);
-        else if (rr === 'rejected') { showLogin(); return; }
-        else { showToast('Offline — saved locally only', 'info'); return; }
+        else if (rr === 'rejected') {
+          try { localStorage.setItem(UNSAVED_KEY, JSON.stringify(state)); } catch (e) {}
+          showLogin(); return;
+        }
+        else {
+          try { localStorage.setItem(UNSAVED_KEY, JSON.stringify(state)); } catch (e) {}
+          showToast('Offline — saved locally only. Your unsaved copy is saved locally.', 'info');
+          return;
+        }
+      }
+      if (r && r.mismatch) {
+        try { localStorage.setItem(UNSAVED_KEY, JSON.stringify(state)); } catch (e) {}
+        const ok = await loadState({ skipUnsavedNotice: true });
+        stateDirty = ok ? false : true;
+        showToast(ok
+          ? 'This tab has unsaved changes from a newer version. Your unsaved copy is saved locally; loaded the newer version.'
+          : 'Could not load the newer version. Your unsaved copy is saved locally; reconnect and try again.', 'error');
+        return;
+      }
+      if (r.status === 'unverified') {
+        try { localStorage.setItem(UNSAVED_KEY, JSON.stringify(state)); } catch (e) {}
+        showToast('Cloud not checked — saved locally only. Your unsaved copy is saved locally; reconnect to sync.', 'info');
+        return;
       }
       if (r.ok) {
         stateDirty = false;
@@ -263,12 +327,43 @@ async function saveState() {
         showToast('Saved to cloud', 'success');
         addFeedItem('sync', 'State saved to cloud');
       } else {
-        showToast('Cloud save failed (' + r.status + ') — saved locally', 'error');
+        try { localStorage.setItem(UNSAVED_KEY, JSON.stringify(state)); } catch (e) {}
+        showToast('Cloud save failed (' + r.status + ') — saved locally; unsaved copy saved.', 'error');
       }
     } catch (e) {
-      showToast('Offline — saved locally only', 'info');
+      try { localStorage.setItem(UNSAVED_KEY, JSON.stringify(state)); } catch (e) {}
+      showToast('Offline — saved locally only. Your unsaved copy is saved locally.', 'info');
+    } finally {
+      saveInFlight = false;
     }
   }, SAVE_DEBOUNCE_MS);
+}
+
+function isTypingInOpenPopout() {
+  const ov = $('#modalOverlay');
+  if (!ov || !ov.classList.contains('active')) return false;
+  const a = document.activeElement;
+  if (!a) return false;
+  if (a.isContentEditable) return true;
+  return /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  if (stateDirty || saveInFlight) return;
+  if (isTypingInOpenPopout()) return;
+  setTimeout(() => {
+    if (document.visibilityState !== 'visible') return;
+    if (stateDirty || saveInFlight) return;
+    if (isTypingInOpenPopout()) return;
+    loadState();
+  }, 250);
+});
+
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('online', () => {
+    if (stateDirty) saveState();
+  });
 }
 
 function showLogin() {
