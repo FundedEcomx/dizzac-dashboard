@@ -59,6 +59,38 @@ const MAX_AI_STORIES = 10;
 const AI_TIMEOUT_MS = 20000;
 const RUNS_PER_DAY_ASSUMED = 3;
 
+// Daily AI request counter (stored in scratch file, reset on new day)
+// Track AI requests per day to stay under 40/day cap
+const AI_DAILY_COUNTER_PATH = '/Users/dylanos/.hermes/cache/scratch/daily_ai_counter.json';
+let dailyAiRequestCount = 0;
+try {
+  const fs = require('fs');
+  const content = fs.readFileSync(AI_DAILY_COUNTER_PATH, 'utf8');
+  const data = JSON.parse(content);
+  const lastDay = data.lastDay;
+  const today = new Date().toISOString().slice(0, 10);
+  if (lastDay !== today) {
+    // New day - reset counter
+    dailyAiRequestCount = 0;
+  } else {
+    dailyAiRequestCount = data.count || 0;
+  }
+} catch (e) {
+  dailyAiRequestCount = 0;
+}
+
+// Increment counter after AI request
+function incrementDailyAiCounter() {
+  dailyAiRequestCount++;
+  try {
+    const fs = require('fs');
+    const data = { lastDay: new Date().toISOString().slice(0, 10), count: dailyAiRequestCount };
+    fs.writeFileSync(AI_DAILY_COUNTER_PATH, JSON.stringify(data));
+  } catch (e) {
+    // ignore write errors
+  }
+}
+
 // OpenRouter ":free" models (confirm exact slugs at openrouter.ai/models?filter=free).
 const OPENROUTER_FREE_MODELS = [
   'nvidia/nemotron-3-ultra-500b:free',
@@ -875,19 +907,24 @@ Deno.serve(async (req) => {
     const openrouterKey = Deno.env.get('OPENROUTER_API_KEY') || '';
     const nvidiaKey = Deno.env.get('NVIDIA_API_KEY') || '';
     if (newsOk && (openrouterKey || nvidiaKey)) {
-      try {
-        const existing = await fetchExistingNewsIds(key, ownerId);
-        const candidates = selectSummaryCandidates(newsRows, existing, MAX_AI_STORIES);
-        if (candidates.length) {
-          summaries = await summarizeStories(candidates, {
-            fetchImpl: fetch,
-            openrouterKey: openrouterKey || undefined,
-            nvidiaKey: nvidiaKey || undefined,
-          });
+      // Daily AI request cap: skip if already at 40 per day limit
+      if (dailyAiRequestCount >= 40) {
+        console.log('AI daily cap reached, skipping summary');
+      } else {
+        try {
+          const existing = await fetchExistingNewsIds(key, ownerId);
+          const candidates = selectSummaryCandidates(newsRows, existing, MAX_AI_STORIES);
+          if (candidates.length) {
+            summaries = await summarizeStories(candidates, {
+              fetchImpl: fetch,
+              openrouterKey: openrouterKey || undefined,
+              nvidiaKey: nvidiaKey || undefined,
+            });
+            incrementDailyAiCounter();
+          }
+        } catch (err) {
+          console.warn('ai summary skipped:', err);
         }
-      } catch (err) {
-        console.warn('ai summary skipped:', err);
-        summaries = {};
       }
     }
 

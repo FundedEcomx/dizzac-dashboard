@@ -5,11 +5,6 @@
 const CATCHUP_KEY = 'dz_catchup_seen';
 const CATCHUP_AGE_MS = 2 * 60 * 60 * 1000;
 const DEADLINE_WINDOW_DAYS = 7;
-const DEAL_SOURCES = [
-  { name: 'UK legislation — recent changes', source: 'legislation.gov.uk RSS', terms: 'Free subscription feed, no key', status: 'Build only' },
-  { name: 'UK legislation — bills and drafts', source: 'legislation.gov.uk RSS', terms: 'Free subscription feed, no key', status: 'Build only' },
-  { name: 'Companies House — company data', source: 'Companies House API', terms: 'Free key; 600 requests / 5 min per key', status: 'Build only' }
-];
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function importance(it) { return (typeof feedImportance === 'function') ? feedImportance(it) : (Number(it.importance) || 0); }
@@ -85,16 +80,7 @@ function ensureContainers() {
     if (home) home.insertBefore(row, home.firstChild);
     else document.body.appendChild(row);
   }
-  let deals = document.getElementById('dealsCard');
-  if (!deals) {
-    deals = document.createElement('div');
-    deals.id = 'dealsCard';
-    deals.className = 'feature-card deals-card';
-    const farms = document.getElementById('tab-farms');
-    if (farms) farms.insertBefore(deals, farms.firstChild);
-    else document.body.appendChild(deals);
-  }
-  return { row: row, deals: deals };
+  return { row: row };
 }
 function renderCatchUp() {
   const row = document.getElementById('homeFeatureRow');
@@ -175,21 +161,10 @@ function renderDeadlines() {
     }).join('');
   }
 }
-function renderDeals() {
-  const deals = document.getElementById('dealsCard');
-  if (!deals) return;
-  deals.innerHTML =
-    '<div class="feature-head"><div><div class="card-title">💼 DEALS WATCHLIST</div><div class="feature-sub">Free legal feeds · build only, no live fetch</div></div><span class="pill">Build only</span></div>' +
-    '<div class="deals-list">' + DEAL_SOURCES.map(function (s) {
-      return '<div class="deals-row"><span class="deals-name">' + esc(s.name) + '</span><span class="deals-src">' + esc(s.source) + '</span><span class="deals-terms">' + esc(s.terms) + '</span><span class="deals-status">' + esc(s.status) + '</span></div>';
-    }).join('') + '</div>' +
-    '<p class="deals-note">Source check: legislation.gov.uk publishes free subscription RSS/Atom feeds. Companies House API is free with a key (600 requests / 5 min per key). This build does not fetch or store live data.</p>';
-}
 function renderHomeFeatures() {
   ensureContainers();
   renderCatchUp();
   renderDeadlines();
-  renderDeals();
 }
 function setupCatchUpEvents() {
   const card = document.getElementById('catchUpCard');

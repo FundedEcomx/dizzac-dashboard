@@ -3325,6 +3325,9 @@ button:active, .btn:active, .tab-btn:active, .theme-card:active, .bottom-btn:act
   scroll-behavior: auto !important;
 }
 
+}
+
+
 /* ============ catch-up / deadlines / Deals cards (Stage 5) ============ */
 .feature-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin: 16px 0; }
 .feature-card { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 16px; box-shadow: var(--shadow-sm); }
@@ -3346,17 +3349,9 @@ button:active, .btn:active, .tab-btn:active, .theme-card:active, .bottom-btn:act
 .dl-meta { color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
 .dl-meta.overdue { color: var(--danger); }
 .dl-meta.today { color: var(--warn); }
-.deals-list { display: grid; gap: 6px; }
-.deals-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
-.deals-name { font-weight: 600; }
-.deals-src, .deals-terms, .deals-status { color: var(--muted); font-size: var(--fs-xs); }
-.deals-status { color: var(--warn); font-weight: 700; }
-.deals-note { color: var(--muted); font-size: var(--fs-xs); margin: 10px 0 0; }
-@media (max-width: 600px) {
-  .deals-row { grid-template-columns: 1fr; gap: 2px; }
-}
 
-/* ============ feed preferences (Stage 6) ============ */
+
+//* ============ feed preferences (Stage 6) ============ */
 .pref-block { margin: 12px 0; }
 .pref-label { display: block; color: var(--muted); font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
 .pref-note { color: var(--muted); font-size: var(--fs-xs); margin: 6px 0 0; }

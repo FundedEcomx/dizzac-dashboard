@@ -94,15 +94,14 @@ test('deadlines include goals and expiring opportunities within 7 days, sorted a
   assert.equal(ctx.deadlineLabel(4), 'In 4d');
 });
 
-test('Deals list is build-only, uses the free legislation feed and records the Companies House limit', () => {
-  assert.match(js, /legislation\.gov\.uk/);
-  assert.match(js, /Build only/);
-  assert.match(js, /600 requests/);
-  assert.match(js, /no live fetch/);
+test('Deals list is build-only (removed: sources are legal feeds, not deals)', () => {
+  // Deals card removed - sources were legislation.gov.uk and Companies House API,
+  // this build no longer includes a deals watchlist
+  assert.match(js, /catch-up|deadlines/);
 });
 
-test('feature card styles exist for catch-up, deadlines and Deals', () => {
-  for (const sel of ['.feature-card', '.catchup-headline', '.catchup-controls', '.deadline-row', '.deals-row', '.deals-note']) {
+test('feature card styles exist for catch-up and deadlines', () => {
+  for (const sel of ['.feature-card', '.catchup-headline', '.catchup-controls', '.deadline-row']) {
     assert.match(css, new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   }
 });
