@@ -3355,3 +3355,20 @@ button:active, .btn:active, .tab-btn:active, .theme-card:active, .bottom-btn:act
 @media (max-width: 600px) {
   .deals-row { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* ============ feed preferences (Stage 6) ============ */
+.pref-block { margin: 12px 0; }
+.pref-label { display: block; color: var(--muted); font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+.pref-note { color: var(--muted); font-size: var(--fs-xs); margin: 6px 0 0; }
+.pref-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+.pref-row label { color: var(--muted); font-size: var(--fs-sm); }
+.pref-row input[type=time] { width: 140px; }
+#watchlistInput { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font: inherit; }
+.topic-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.topic-chip {
+  padding: 6px 10px; min-height: var(--tap-min); border: 1px solid var(--line);
+  border-radius: var(--r-full); background: var(--surface-2); color: var(--muted);
+  font: inherit; font-size: var(--fs-xs); font-weight: 600;
+}
+.topic-chip.active { background: var(--accent-soft); color: var(--accent-strong); border-color: var(--accent); }
+.watch-pill { background: var(--warn-soft, var(--accent-soft)); color: var(--warn); }

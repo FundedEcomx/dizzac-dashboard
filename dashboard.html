@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23707070%22/><rect x=%2220%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22%23a8a8a8%22/><rect x=%2260%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22%23373737%22/><rect x=%2220%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22%23373737%22/><rect x=%2260%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22%235ee1e6%22/></svg>">
-<link rel="stylesheet" href="styles.css?v=ux10">
+<link rel="stylesheet" href="styles.css?v=ux11">
 </head>
 <body>
 <div id="app">
@@ -502,6 +502,49 @@
         <p class="theme-current" id="themeCurrentlyShowing">Currently showing: Light</p>
       </div>
       <div class="settings-card">
+        <h3>Feed &amp; preferences</h3>
+        <p class="hint">Motion, density, topics, watchlist and quiet hours. Stored in this browser.</p>
+        <div class="pref-block">
+          <div class="pref-label">Motion</div>
+          <div class="seg" role="group" aria-label="Motion level">
+            <button type="button" data-motion-choice="full" class="active">Full</button>
+            <button type="button" data-motion-choice="reduced">Reduced</button>
+            <button type="button" data-motion-choice="off">Off</button>
+          </div>
+        </div>
+        <div class="pref-block">
+          <div class="pref-label">Density</div>
+          <div class="seg" role="group" aria-label="Density">
+            <button type="button" data-density-choice="compact">Compact</button>
+            <button type="button" data-density-choice="comfortable" class="active">Comfortable</button>
+            <button type="button" data-density-choice="spacious">Spacious</button>
+          </div>
+        </div>
+        <div class="pref-block">
+          <div class="pref-label">Feed topics</div>
+          <div class="topic-picker" role="group" aria-label="Feed topics">
+            <button type="button" class="topic-chip active" data-topic="AI">AI</button>
+            <button type="button" class="topic-chip active" data-topic="Crypto">Crypto</button>
+            <button type="button" class="topic-chip active" data-topic="Companies">Companies</button>
+            <button type="button" class="topic-chip" data-topic="Video">Video</button>
+            <button type="button" class="topic-chip" data-topic="Bluesky">Bluesky</button>
+          </div>
+          <p class="pref-note">Topics filter the catch-up box when a subset is selected. All selected means all catch-up stories.</p>
+        </div>
+        <div class="pref-block">
+          <label for="watchlistInput" class="pref-label">Watchlist (keywords or sources)</label>
+          <input id="watchlistInput" type="text" maxlength="200" placeholder="e.g. Nvidia, Companies House" autocomplete="off">
+          <p class="pref-note">Catch-up stories matching these get a Watching mark.</p>
+        </div>
+        <div class="pref-row">
+          <label for="quietStart">Quiet hours start</label>
+          <input id="quietStart" type="time">
+          <label for="quietEnd">end</label>
+          <input id="quietEnd" type="time">
+        </div>
+        <p class="pref-note" id="prefNote" role="status">Preferences save as you change them.</p>
+      </div>
+      <div class="settings-card">
         <h3>Focus timer</h3>
         <p class="hint">Minutes 1-120. Stored in this browser only. While a phase is running, changes apply from the next phase.</p>
         <div class="pomo-settings">
@@ -596,8 +639,9 @@
 
 
 
-<script src="js/01-core.js?v=ux10"></script><script src="js/02-focus-income.js?v=ux10"></script><script src="js/03-streak.js?v=ux10"></script><script src="js/04-feed-ui.js?v=ux10"></script><script src="js/05-auth.js?v=ux10"></script><script src="js/06-render-shell.js?v=ux10"></script><script src="js/07-todo-totals.js?v=ux10"></script><script src="js/08-widgets-quests-opps.js?v=ux10"></script><script src="js/09-lists-stubs.js?v=ux10"></script><script src="js/10-drawer-tray.js?v=ux10"></script><script src="js/11-pomodoro.js?v=ux10"></script><script src="js/12-theme-settings.js?v=ux10"></script><script src="js/13-home-layout.js?v=ux10"></script><script src="js/14-live-feed.js?v=ux10"></script>
-<script src="js/15-motion.js?v=ux10"></script>
-<script src="js/16-home-features.js?v=ux10"></script>
+<script src="js/01-core.js?v=ux11"></script><script src="js/02-focus-income.js?v=ux11"></script><script src="js/03-streak.js?v=ux11"></script><script src="js/04-feed-ui.js?v=ux11"></script><script src="js/05-auth.js?v=ux11"></script><script src="js/06-render-shell.js?v=ux11"></script><script src="js/07-todo-totals.js?v=ux11"></script><script src="js/08-widgets-quests-opps.js?v=ux11"></script><script src="js/09-lists-stubs.js?v=ux11"></script><script src="js/10-drawer-tray.js?v=ux11"></script><script src="js/11-pomodoro.js?v=ux11"></script><script src="js/12-theme-settings.js?v=ux11"></script><script src="js/13-home-layout.js?v=ux11"></script><script src="js/14-live-feed.js?v=ux11"></script>
+<script src="js/15-motion.js?v=ux11"></script>
+<script src="js/17-settings-prefs.js?v=ux11"></script>
+<script src="js/16-home-features.js?v=ux11"></script>
 </body>
 </html>

@@ -38,6 +38,14 @@ function getCatchUpItems() {
     .filter(function (it) { return importance(it) > 0; })
     .filter(function (it) { const t = itemTime(it); return t > 0 && now - t >= CATCHUP_AGE_MS; })
     .filter(function (it) { return !seen[catchUpKey(it)]; })
+    .filter(function (it) {
+      if (typeof getTopics !== 'function') return true;
+      const topics = getTopics();
+      const all = ['AI', 'Crypto', 'Companies', 'Video', 'Bluesky'];
+      if (!topics.length || topics.length >= all.length) return true;
+      const text = String(it.headline || '') + ' ' + String(it.source || '') + ' ' + JSON.stringify(it.sources || []);
+      return typeof matchesAny === 'function' ? matchesAny(text, topics) : topics.some(function (t) { return text.toLowerCase().indexOf(String(t).toLowerCase()) !== -1; });
+    })
     .sort(function (a, b) { return itemTime(b) - itemTime(a); })
     .slice(0, 5);
 }
@@ -121,9 +129,11 @@ function renderCatchUp() {
   const d = new Date(itemTime(it));
   const time = isNaN(d.getTime()) ? '—' : d.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   const details = (typeof feedDetailHtml === 'function') ? feedDetailHtml(it) : '';
+  const watchText = String(it.headline || '') + ' ' + String(it.source || '') + ' ' + JSON.stringify(it.sources || []);
+  const watching = typeof getWatchlist === 'function' && typeof matchesAny === 'function' && matchesAny(watchText, getWatchlist().split(/[,\n]/));
   if (stage) {
     stage.innerHTML =
-      '<div class="catchup-kicker">Important story · ' + esc(time) + '</div>' +
+      '<div class="catchup-kicker">Important story · ' + esc(time) + (watching ? ' <span class="pill watch-pill">Watching</span>' : '') + '</div>' +
       '<div class="catchup-headline">' + esc(it.headline) + '</div>' +
       (details ? '<details class="catchup-details"><summary>Details</summary>' + details + '</details>' : '');
   }
@@ -227,6 +237,7 @@ function setupDeadlineEvents() {
   });
 }
 function maybeRemind() {
+  if (typeof isQuietNow === 'function' && isQuietNow()) return;
   const rows = getDeadlineItems();
   const soon = rows.filter(function (r) { return r.days <= 1; });
   if (!soon.length) return;
