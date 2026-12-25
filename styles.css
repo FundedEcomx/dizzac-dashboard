@@ -3324,3 +3324,34 @@ button:active, .btn:active, .tab-btn:active, .theme-card:active, .bottom-btn:act
   transition: none !important;
   scroll-behavior: auto !important;
 }
+
+/* ============ catch-up / deadlines / Deals cards (Stage 5) ============ */
+.feature-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin: 16px 0; }
+.feature-card { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 16px; box-shadow: var(--shadow-sm); }
+.feature-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.feature-head .card-title { margin: 0; }
+.feature-sub { color: var(--muted); font-size: var(--fs-sm); margin-top: 2px; }
+.pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: var(--r-full); background: var(--accent-soft); color: var(--accent-strong); font-size: var(--fs-xs); font-weight: 700; white-space: nowrap; }
+.catchup-stage { min-height: 92px; }
+.catchup-kicker { color: var(--muted); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .04em; }
+.catchup-headline { font-size: var(--fs-lg); font-weight: 700; line-height: 1.25; margin: 4px 0 6px; }
+.catchup-details { margin-top: 6px; color: var(--muted); font-size: var(--fs-sm); }
+.catchup-details summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.catchup-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.catchup-controls span { color: var(--muted); font-size: var(--fs-xs); }
+.deadline-list { display: grid; gap: 8px; }
+.deadline-row { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font: inherit; text-align: left; }
+.deadline-row:hover { border-color: var(--accent); }
+.dl-title { font-weight: 600; }
+.dl-meta { color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+.dl-meta.overdue { color: var(--danger); }
+.dl-meta.today { color: var(--warn); }
+.deals-list { display: grid; gap: 6px; }
+.deals-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+.deals-name { font-weight: 600; }
+.deals-src, .deals-terms, .deals-status { color: var(--muted); font-size: var(--fs-xs); }
+.deals-status { color: var(--warn); font-weight: 700; }
+.deals-note { color: var(--muted); font-size: var(--fs-xs); margin: 10px 0 0; }
+@media (max-width: 600px) {
+  .deals-row { grid-template-columns: 1fr; gap: 2px; }
+}
