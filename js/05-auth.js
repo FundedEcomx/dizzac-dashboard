@@ -327,7 +327,9 @@ async function saveState() {
       if (r.ok) {
         stateDirty = false;
         updateSyncStatus();
-        showToast('Saved to cloud', 'success');
+        // Routine success: no toast (that was the popup noise). The row is still
+        // recorded, but it is tagged system and hidden from the Home feed; it
+        // appears in the collapsed "System" section of the Activity pop-out.
         addFeedItem('sync', 'State saved to cloud');
       } else {
         try { localStorage.setItem(UNSAVED_KEY, JSON.stringify(state)); } catch (e) {}

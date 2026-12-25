@@ -2795,6 +2795,74 @@ html[data-theme="dark"] .theme-btn .icon-sun { display: none !important; }
   overscroll-behavior: contain;
   padding: 12px;
 }
+/* System messages: collapsed section in the Activity pop-out */
+.activity-system {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.activity-system summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.activity-system summary::-webkit-details-marker { display: none; }
+.activity-system summary::after {
+  content: '▸';
+  margin-left: auto;
+  font-size: 0.7rem;
+}
+.activity-system[open] summary::after { content: '▾'; }
+.activity-system-count {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.activity-system-list {
+  max-height: 240px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.activity-system-empty {
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 0 0 8px;
+}
+.activity-system-row {
+  display: grid;
+  grid-template-columns: 62px 54px 1fr;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  align-items: baseline;
+}
+.activity-system-time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.activity-system-type {
+  color: var(--accent);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.activity-system-msg {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 @media (max-width: 700px) {
   .home-feed-body { height: 260px; }
   .activity-panel {

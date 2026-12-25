@@ -92,7 +92,8 @@ function updateBadges() {
   document.querySelectorAll('[data-badge-for="oppExpiring"]').forEach(el => setBadge(el, expiring.length, oppLabel));
   document.querySelectorAll('[data-badge-for="summary"]').forEach(el => setBadge(el, summaryCount, summaryLabel));
 
-  const feed = Array.isArray(state.liveFeed) ? state.liveFeed : [];
+  const feed = (Array.isArray(state.liveFeed) ? state.liveFeed : [])
+    .filter(i => !(typeof isSystemFeedItem === 'function' && isSystemFeedItem(i)));
   const seen = getFeedSeen();
   const newFeed = seen ? feed.filter(i => new Date(i.time) > seen) : feed;
   const feedLabel = newFeed.length + ' new feed item' + (newFeed.length === 1 ? '' : 's');

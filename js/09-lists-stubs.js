@@ -311,8 +311,8 @@ function openOpportunityModal(openingEvent = null) {
 }
 
 
-$('#saveBtn').addEventListener('click', async () => { await saveState(); showToast('Saved (cloud + local)', 'success'); });
-$('#syncBtn').addEventListener('click', () => { state.sync.lastSync = new Date().toISOString(); saveState(); renderToday(); showToast('Synced', 'success'); });
+$('#saveBtn').addEventListener('click', async () => { await saveState(); });
+$('#syncBtn').addEventListener('click', () => { state.sync.lastSync = new Date().toISOString(); saveState(); renderToday(); });
 
 $('#incomeAddBtn').addEventListener('click', openIncomeForm);
 $('#incomeSaveBtn').addEventListener('click', submitIncomeForm);

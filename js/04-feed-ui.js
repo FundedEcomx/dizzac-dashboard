@@ -49,20 +49,30 @@ function openModal(title, body, onConfirm, opts = {}) {
 }
 
 function addFeedItem(type, message, meta, sources, actions, oppId, extra = {}) {
-  state.liveFeed.unshift({
+  const system = SYSTEM_FEED_MESSAGES.some(re => re.test(String(message || '').trim()));
+  state.liveFeed.unshift(Object.assign({
     time: new Date().toISOString(),
     type,
     message,
     meta: meta || '',
     sources: sources || [],
     actions: actions || [],
-    oppId: oppId || null,
-    ...extra,
-  });
-  if (state.liveFeed.length > 100) state.liveFeed.pop();
+    oppId: oppId || null
+  }, system ? { system: true } : {}, extra));
+  if (state.liveFeed.length > 100) {
+    // Never let routine sync noise push out news, prices or real activity:
+    // drop the oldest hidden system row first, otherwise the oldest row.
+    let oldestSystem = -1;
+    for (let i = state.liveFeed.length - 1; i >= 0; i--) {
+      if (isSystemFeedItem(state.liveFeed[i])) { oldestSystem = i; break; }
+    }
+    if (oldestSystem >= 0) state.liveFeed.splice(oldestSystem, 1);
+    else state.liveFeed.pop();
+  }
   renderFeed();
   renderFeedBody();
   updateBadges();
+  if (system && typeof renderSystemSection === 'function') renderSystemSection();
 }
 
 // ---------- live data sources (real information, not just local clicks) ----------
@@ -138,6 +148,32 @@ function feedLink(item, sources) {
   return '';
 }
 
+// ---------- system messages: sync / save / load noise ----------
+// Routine sync, save and load messages are kept in state.liveFeed (nothing is
+// deleted) but they are hidden from the Home feed and collected in a collapsed
+// "System" section in the Activity pop-out, newest first, last 30.
+// Failures, offline and "newer data loaded" warnings are NOT system messages
+// and still appear in the feed and pop up as toasts.
+const SYSTEM_FEED_MESSAGES = [
+  /^Synced from cloud$/i,
+  /^Loaded from local cache$/i,
+  /^Fresh start \(defaults loaded\)$/i,
+  /^State saved to cloud$/i
+];
+
+function isSystemFeedItem(item) {
+  if (!item) return false;
+  if (item.system === true) return true;
+  const msg = String(item.message || item.headline || item.title || '').trim();
+  return SYSTEM_FEED_MESSAGES.some(re => re.test(msg));
+}
+
+// Newest first (state.liveFeed is unshifted, so index 0 is newest), max 30.
+function systemFeedItems() {
+  if (!Array.isArray(state.liveFeed)) return [];
+  return state.liveFeed.filter(isSystemFeedItem).slice(0, 30);
+}
+
 // Add a feed entry that carries links, so clicking it opens the source / detail.
 function feedEvent(type, message, meta, sources, actions, oppId, extra = {}) {
   addFeedItem(type, message, meta || '', sources || [], actions || [], oppId, extra);
@@ -151,7 +187,9 @@ function renderFeedBody() {
   // If that module is absent or the table is missing, this is the old local list.
   const items = (typeof window.getLiveFeedItems === 'function'
     ? window.getLiveFeedItems()
-    : state.liveFeed).slice(0, 60);
+    : state.liveFeed)
+    .filter(item => !isSystemFeedItem(item))
+    .slice(0, 60);
   const scrollTop = body.scrollTop || 0;
   if (!items.length) {
     body.innerHTML = '<div class="feed-empty">No stories yet</div>';
@@ -211,4 +249,30 @@ function renderFeedBody() {
       openOpportunity(Number(el.dataset.oppId));
     };
   });
+}
+
+// ---------- System section (Activity pop-out) ----------
+// Collapsed by default. Lists the hidden sync/save/load messages, newest first,
+// last 30. Nothing is deleted: these are the same rows kept out of the Home feed.
+function renderSystemSection() {
+  const list = $('#activitySystemList');
+  const count = $('#activitySystemCount');
+  if (!list) return;
+  const items = (typeof systemFeedItems === 'function') ? systemFeedItems() : [];
+  if (count) count.textContent = String(items.length);
+  if (!items.length) {
+    list.innerHTML = '<div class="activity-system-empty">No sync, save or load messages.</div>';
+    return;
+  }
+  list.innerHTML = items.map(e => {
+    const d = new Date(e.time || e.at || e.timestamp || '');
+    const valid = !isNaN(d.getTime());
+    const time = valid ? d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '—';
+    const type = String(e.type || 'sync').toUpperCase();
+    return '<div class="activity-system-row">' +
+      '<span class="activity-system-time">' + esc(time) + '</span>' +
+      '<span class="activity-system-type">' + esc(type) + '</span>' +
+      '<span class="activity-system-msg">' + esc(e.message || e.headline || '') + '</span>' +
+      '</div>';
+  }).join('');
 }
