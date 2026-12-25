@@ -3279,3 +3279,48 @@ body.layout-editing .layout-extra { display: flex; }
 .th-ember { background: linear-gradient(135deg, #a54824, #f2e0d6); }
 .th-sapphire { background: linear-gradient(135deg, #1d4ed8, #dce4fb); }
 .th-coral { background: linear-gradient(135deg, #b93b34, #f3ded8); }
+
+/* ============ motion / press states / feed arrivals (Stage 4) ============ */
+button, .btn, .tab-btn, .theme-card, .bottom-btn, .card, .feed-item {
+  transition: background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-base) var(--ease-standard);
+}
+button:active, .btn:active, .tab-btn:active, .theme-card:active, .bottom-btn:active {
+  transform: translateY(1px) scale(.99);
+}
+.card:hover { transform: translateY(-1px); }
+.feed-item.is-new { animation: feedIn var(--dur-base) var(--ease-standard) both; }
+@keyframes feedIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+.layout-dragging { opacity: .72; cursor: grabbing; box-shadow: var(--shadow-lg); }
+.layout-drag-handle { cursor: grab; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .feed-item.is-new { animation: none; }
+}
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  animation-duration: .001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important;
+  scroll-behavior: auto !important;
+}
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}

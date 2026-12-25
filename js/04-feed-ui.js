@@ -227,6 +227,15 @@ function renderFeedBody() {
   const PREVIEW = 10;
   const showAll = feedShowAll || items.length <= PREVIEW;
   const visible = showAll ? items : items.slice(0, PREVIEW);
+  // Mark only genuinely new rows for the feed-arrival animation; the first
+  // render is the initial load, not an arrival.
+  const prevKeys = window.__feedKeys || null;
+  const itemKeys = items.map(function (it) {
+    const raw = it.externalId || String(it.headline || '').replace(/[^a-z0-9]+/gi, '-').slice(0, 80) || 'row';
+    return String(raw);
+  });
+  const newKeys = prevKeys ? new Set(itemKeys.filter(function (k) { return !prevKeys.has(k); })) : new Set();
+  window.__feedKeys = new Set(itemKeys);
   const scrollTop = body.scrollTop || 0;
   if (!items.length) {
     body.innerHTML = '<div class="feed-empty">No stories yet</div>';
@@ -269,7 +278,7 @@ function renderFeedBody() {
       `<button onclick="${(a.onclick || '').replace(/"/g, '\\"')}">${esc(a.label)}</button>`
     ).join('')}</div>` : '';
     return `
-      <div class="ticker feed-item ${important ? 'type-important' : 'type-' + (item.type || 'sync')}" ${important ? 'data-important="1"' : ''} ${oppId ? `data-opp-id="${oppId}"` : ''} data-feed-key="${esc(key)}"${rowClick}>
+      <div class="ticker feed-item ${important ? 'type-important' : 'type-' + (item.type || 'sync')}${newKeys.has(key) ? ' is-new' : ''}" ${important ? 'data-important="1"' : ''} ${oppId ? `data-opp-id="${oppId}"` : ''} data-feed-key="${esc(key)}"${rowClick}>
         <div class="feed-headline-row">
           <span class="time">${time}</span>
           <span class="feed-type">${(item.type || 'sync').toUpperCase()}</span>
