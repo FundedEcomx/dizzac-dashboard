@@ -179,7 +179,36 @@ function feedEvent(type, message, meta, sources, actions, oppId, extra = {}) {
   addFeedItem(type, message, meta || '', sources || [], actions || [], oppId, extra);
 }
 
-// Render feed rows with headline, time, source, summary, safe story link and social links.
+// Feed expansion/preview state (memory only; never written to state or sync).
+var feedShowAll = false;
+var feedExpanded = Object.create(null);
+
+function feedImportance(item) {
+  const explicit = Number(item && item.importance);
+  if (Number.isFinite(explicit)) return explicit;
+  // Rows from the Edge Function carry the score in meta.importance; lift it so
+  // meta-only rows rank correctly even before 14-live-feed maps them.
+  const fromMeta = item && item.meta ? Number(item.meta.importance) : NaN;
+  if (Number.isFinite(fromMeta)) return fromMeta;
+  return item && item.type === 'important' ? 100 : 0;
+}
+
+function feedDetailHtml(item) {
+  const ai = item.aiSummary || '';
+  const sourceSummary = item.summary || '';
+  const names = Array.isArray(item.sourceNames) ? item.sourceNames : [];
+  const hasContent = !!(ai || sourceSummary || names.length > 1 || item.link);
+  if (!hasContent) return '';
+  let html = '';
+  if (ai) html += '<div class="feed-ai-summary"><strong>AI summary</strong><p>' + esc(ai) + '</p></div>';
+  else if (sourceSummary) html += '<div class="feed-source-summary"><strong>Source summary</strong><p>' + esc(sourceSummary) + '</p></div>';
+  if (names.length > 1) html += '<div class="feed-sources"><strong>Also reported by:</strong> ' + esc(names.slice(1).join(', ')) + '</div>';
+  if (item.link) html += '<a class="feed-link" href="' + esc(item.link) + '" target="_blank" rel="noopener noreferrer">Read full story <span aria-hidden="true">↗</span></a>';
+  return '<div class="feed-detail">' + html + '</div>';
+}
+
+// Render feed rows with headline, time, source, and a Details panel for the
+// summary, sources and links. Important stories first; "Show all" when capped.
 function renderFeedBody() {
   const body = $('#feedBody');
   if (!body) return;
@@ -190,58 +219,74 @@ function renderFeedBody() {
     : state.liveFeed)
     .filter(item => !isSystemFeedItem(item))
     .slice(0, 60);
+
+  // Important stories first; unscored rows (importance 0) stay in the list.
+  items.sort((a, b) => feedImportance(b) - feedImportance(a)
+    || new Date(b.time || 0).getTime() - new Date(a.time || 0).getTime());
+
+  const PREVIEW = 10;
+  const showAll = feedShowAll || items.length <= PREVIEW;
+  const visible = showAll ? items : items.slice(0, PREVIEW);
   const scrollTop = body.scrollTop || 0;
   if (!items.length) {
     body.innerHTML = '<div class="feed-empty">No stories yet</div>';
     return;
   }
-  body.innerHTML = items.map(item => {
+
+  if (typeof window !== 'undefined') {
+    window.feedToggleDetail = function (key) {
+      if (feedExpanded[key]) delete feedExpanded[key]; else feedExpanded[key] = true;
+      renderFeedBody();
+    };
+    window.feedShowAll = function () { feedShowAll = true; renderFeedBody(); };
+  }
+
+  const showAllButton = (!showAll && items.length > PREVIEW)
+    ? '<button type="button" class="feed-show-all" onclick="window.feedShowAll && window.feedShowAll()">Show all (' + items.length + ')</button>'
+    : '';
+
+  body.innerHTML = showAllButton + visible.map(item => {
     const d = new Date(item.time || item.at || item.timestamp || '');
     const time = !isNaN(d.getTime())
       ? d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
       : '—';
-    const important = item.type === 'important';
+    const important = feedImportance(item) > 0;
     const oppId = item.oppId || null;
     const actions = Array.isArray(item.actions) ? item.actions : [];
     const sources = feedSourcesList(item.sources);
     const headline = feedHeadline(item);
     const source = feedSourceName(item, sources);
-    const summary = feedSummary(item);
-    const url = feedLink(item, sources);
-    const socials = normalizeSocials(item.socials || item.socialLinks || item.social_links);
     const sourceHtml = source ? `<span class="feed-source">${esc(source)}</span>` : '';
-    const summaryHtml = summary ? `<div class="feed-summary">${esc(summary)}</div>` : '';
-    const linkHtml = url
-      ? `<a class="feed-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Read full story <span aria-hidden="true">↗</span></a>`
+    const rawKey = item.externalId || String(item.headline || '').replace(/[^a-z0-9]+/gi, '-').slice(0, 80) || 'row';
+    const key = String(rawKey).replace(/'/g, "\\'");
+    const expanded = !!feedExpanded[key];
+    const detail = feedDetailHtml(item);
+    const toggle = detail
+      ? `<button type="button" class="feed-toggle" onclick="event.stopPropagation(); window.feedToggleDetail && window.feedToggleDetail('${key}')">${expanded ? 'Hide details' : 'Details'}</button>`
       : '';
-    const socialHtml = socials.map(s => {
-      const safe = safeHttpUrl(s.url);
-      if (!safe) return '';
-      return `<a class="feed-social" href="${esc(safe)}" target="_blank" rel="noopener noreferrer">${esc(s.label || 'Social')}</a>`;
-    }).join('');
+    const rowClick = oppId ? '' : ` onclick="window.feedToggleDetail && window.feedToggleDetail('${key}')"`;
     const actionsHtml = actions.length ? `<div class="fi-actions">${actions.map(a =>
       `<button onclick="${(a.onclick || '').replace(/"/g, '\\"')}">${esc(a.label)}</button>`
     ).join('')}</div>` : '';
     return `
-      <div class="ticker feed-item ${important ? 'type-important' : 'type-' + (item.type || 'sync')}" ${important ? 'data-important="1"' : ''} ${oppId ? `data-opp-id="${oppId}"` : ''}>
+      <div class="ticker feed-item ${important ? 'type-important' : 'type-' + (item.type || 'sync')}" ${important ? 'data-important="1"' : ''} ${oppId ? `data-opp-id="${oppId}"` : ''} data-feed-key="${esc(key)}"${rowClick}>
         <div class="feed-headline-row">
           <span class="time">${time}</span>
           <span class="feed-type">${(item.type || 'sync').toUpperCase()}</span>
           ${sourceHtml}
+          ${toggle}
         </div>
         <div class="feed-headline">${esc(headline)}</div>
-        ${summaryHtml}
+        ${expanded ? detail : ''}
         <div class="feed-links">
-          ${linkHtml}
-          ${socialHtml ? `<span class="feed-socials">${socialHtml}</span>` : ''}
+          ${actionsHtml}
         </div>
-        ${actionsHtml}
       </div>`;
   }).join('');
 
   body.scrollTop = scrollTop;
 
-  // click a feed row for an opportunity -> open its detail card
+  // click an opportunity row -> open its detail card (unchanged behaviour)
   body.querySelectorAll('.ticker[data-opp-id]').forEach(el => {
     el.style.cursor = 'pointer';
     el.onclick = (e) => {
