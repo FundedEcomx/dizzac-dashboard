@@ -43,33 +43,8 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <nav class="drawer-nav" aria-label="Main">
-    <button class="drawer-item active" type="button" data-drawer-tab="home">
-      <span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15l5-5 4 4 7-8"/><path d="M4 19h16"/></svg></span>
-      <span class="drawer-label">Home</span>
-      <span class="badge-red" data-badge-for="summary" role="status" hidden>0</span>
-    </button>
-    <button class="drawer-item" type="button" data-drawer-tab="quests">
-      <span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
-      <span class="drawer-label">Goals</span>
-      <span class="badge-red" data-badge-for="goalOverdue" role="status" hidden>0</span>
-    </button>
-    <button class="drawer-item" type="button" data-drawer-tab="opportunities">
-      <span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
-      <span class="drawer-label">Opportunities</span>
-      <span class="badge-red" data-badge-for="oppExpiring" role="status" hidden>0</span>
-    </button>
-    <button class="drawer-item" type="button" data-drawer-tab="farms">
-      <span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M12 7V4M9 4h6M8 11h2M14 11h2M9 14h6"/></svg></span>
-      <span class="drawer-label">Automations</span>
-      <span class="count" id="drawerFarmCount">0</span>
-    </button>
-    
-    <button class="drawer-item" type="button" data-drawer-tab="more">
-      <span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>
-      <span class="drawer-label">Settings</span>
-      <span class="count" id="drawerSettingsCount">0</span>
-    </button>
+  <nav class="drawer-nav" aria-label="Utilities">
+    <p class="drawer-hint">Primary pages are in the tabs on computer or the bottom bar on phone. Theme and log out are below.</p>
   </nav>
   <div class="drawer-footer">
     <button id="drawerTheme" type="button" class="drawer-footer-btn">
@@ -140,11 +115,29 @@
     <span class="count" id="farmCount">0</span>
   </button>
   
-  <button class="tab-btn" role="tab" data-tab="more" hidden>
+  <button class="tab-btn" role="tab" data-tab="more">
     <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>
     <span class="tab-label">Settings</span>
   </button>
 </div>
+
+<nav class="bottom-bar" id="bottomBar" aria-label="Primary">
+  <button class="bottom-btn active" type="button" data-bottom-tab="home" aria-label="Home" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15l5-5 4 4 7-8"/><path d="M4 19h16"/></svg><span>Home</span>
+  </button>
+  <button class="bottom-btn" type="button" data-bottom-tab="quests" aria-label="Goals">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Goals</span>
+  </button>
+  <button class="bottom-btn" type="button" data-bottom-tab="opportunities" aria-label="Opportunities">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span>Opps</span>
+  </button>
+  <button class="bottom-btn" type="button" data-bottom-tab="farms" aria-label="Automations">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M12 7V4M9 4h6M8 11h2M14 11h2M9 14h6"/></svg><span>Auto</span>
+  </button>
+  <button class="bottom-btn" type="button" data-bottom-tab="more" aria-label="Settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>More</span>
+  </button>
+</nav>
 
 <main>
   <!-- ============ HOME ============ -->

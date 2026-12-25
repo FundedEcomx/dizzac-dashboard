@@ -391,6 +391,7 @@ if (streakGrid) streakGrid.addEventListener('keydown', e => {
 
 // tabs / dropdowns / activity slide-out
 $$('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+$$('.bottom-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.bottomTab)));
 
 $$('.dropdown-toggle').forEach(btn => btn.addEventListener('click', () => {
   btn.closest('.dropdown-section').classList.toggle('active');
