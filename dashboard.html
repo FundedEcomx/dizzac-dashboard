@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-(function(){try{var p=localStorage.getItem('dz_theme')||'system';var r=document.documentElement;if(p==='system'){r.removeAttribute('data-theme');}else if(p==='light'||p==='dark'){r.setAttribute('data-theme',p);}}catch(e){}})();
+(function(){try{var themes=['meadow','arctic','discord','ember','sapphire','coral'];var name=localStorage.getItem('dz_theme_name');if(themes.indexOf(name)===-1)name='meadow';var mode=localStorage.getItem('dz_theme');if(mode!=='light'&&mode!=='dark')mode=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';var r=document.documentElement;r.setAttribute('data-theme',name);r.setAttribute('data-mode',mode);}catch(e){}})();
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -486,6 +486,14 @@
       <div class="settings-card">
         <h3>Appearance</h3>
         <p class="hint">Choose how the dashboard looks. “System” follows your Mac.</p>
+  <div class="theme-picker" role="group" aria-label="Colour theme">
+    <button type="button" class="theme-card active" data-theme-name="meadow" aria-pressed="true"><span class="theme-swatch th-meadow"></span><span>Meadow</span></button>
+    <button type="button" class="theme-card" data-theme-name="arctic" aria-pressed="false"><span class="theme-swatch th-arctic"></span><span>Arctic</span></button>
+    <button type="button" class="theme-card" data-theme-name="discord" aria-pressed="false"><span class="theme-swatch th-discord"></span><span>Discord</span></button>
+    <button type="button" class="theme-card" data-theme-name="ember" aria-pressed="false"><span class="theme-swatch th-ember"></span><span>Ember</span></button>
+    <button type="button" class="theme-card" data-theme-name="sapphire" aria-pressed="false"><span class="theme-swatch th-sapphire"></span><span>Sapphire</span></button>
+    <button type="button" class="theme-card" data-theme-name="coral" aria-pressed="false"><span class="theme-swatch th-coral"></span><span>Coral</span></button>
+  </div>
         <div class="seg" role="group" aria-label="Theme preference">
           <button type="button" id="themeSegLight" data-theme-choice="light" class="active">Light</button>
           <button type="button" id="themeSegDark" data-theme-choice="dark">Dark</button>
