@@ -1527,6 +1527,16 @@ main { padding: 22px; max-width: 1440px; }
     font-weight: 750;
   }
 
+/* ============ design system tokens (Stage 1) ============ */
+:root{
+  --fs-2xs:11px; --fs-xs:12px; --fs-sm:14px; --fs-base:16px; --fs-lg:20px; --fs-xl:24px; --fs-2xl:32px; --fs-3xl:40px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
+  --r-sm:6px; --r-md:10px; --r-lg:16px; --r-full:999px;
+  --tap-min:44px; --layout-max:1440px; --feed-preview:10; --catchup-limit:5; --deadline-window-days:7;
+  --dur-fast:120ms; --dur-base:180ms; --dur-slow:280ms; --ease-standard:cubic-bezier(.2,.8,.2,1);
+  --card-pad:16px; --card-gap:16px; --focus-ring:0 0 0 3px var(--accent);
+}
+button, .btn, .button, input, select, textarea { min-height: var(--tap-min); }
 /* ============ 7B-3a theme tokens + one palette ============ */
 :root{
   --bg:#f4f6f2; --surface:#ffffff; --surface-2:#e8f0e8; --surface-3:#eef2ec;
