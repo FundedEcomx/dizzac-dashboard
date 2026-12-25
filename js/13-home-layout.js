@@ -1,350 +1,612 @@
-/* Home layout: move/resize the Home boxes.
-   Layouts are kept separately in this browser (desktop/phone) so the saved-state
-   shape and the existing widget state are untouched. */
+/* Universal box grid: move/resize every box on every tab.
+   Layouts are stored per tab and per breakpoint in this browser (localStorage),
+   so saved dashboard state, login and sync code are untouched.
+   Grid: 3 columns on computer, 1 column on phone. Spans 1/2/3. */
 (function () {
   'use strict';
 
-  if (window.__homeLayoutInitialized) return;
-  window.__homeLayoutInitialized = true;
+  if (window.__layoutEngineInitialized) return;
+  window.__layoutEngineInitialized = true;
 
-  var DESKTOP_KEY = 'dizzac-home-layout-desktop-v1';
-  var PHONE_KEY = 'dizzac-home-layout-phone-v1';
+  var TABS = ['home', 'quests', 'opportunities', 'farms', 'more'];
   var PHONE_QUERY = '(max-width: 700px)';
-  var BOX_IDS = ['homeTotals', 'homeToday', 'homeTodo', 'homeFeedCard', 'pomodoroCard', 'homeNextAction', 'homeWidgets'];
-  var MIN_WIDTH_PX = 240;
-  var MIN_HEIGHT_PX = 160;
-  var MAX_HEIGHT_PX = 2000;
-  var DEFAULT_DESKTOP_ORDER = ['homeTotals', 'homeToday', 'homeTodo', 'pomodoroCard', 'homeFeedCard', 'homeNextAction', 'homeWidgets'];
-  var DEFAULT_PHONE_ORDER = ['homeTotals', 'homeToday', 'homeTodo', 'homeFeedCard', 'pomodoroCard', 'homeNextAction', 'homeWidgets'];
-  var DEFAULT_WIDTHS = {
-    desktop: { homeTotals: 100, homeToday: 100, homeTodo: 50, homeFeedCard: 100, pomodoroCard: 50, homeNextAction: 100, homeWidgets: 100 },
-    phone: { homeTotals: 100, homeToday: 100, homeTodo: 100, homeFeedCard: 100, pomodoroCard: 100, homeNextAction: 100, homeWidgets: 100 }
-  };
-  var DEFAULT_HEIGHTS = {
-    desktop: { homeTotals: null, homeToday: null, homeTodo: null, homeFeedCard: 420, pomodoroCard: null, homeNextAction: null, homeWidgets: null },
-    phone: { homeTotals: null, homeToday: null, homeTodo: null, homeFeedCard: 420, pomodoroCard: null, homeNextAction: null, homeWidgets: null }
+  var MIN_HEIGHT = 140;
+  var MAX_HEIGHT = 2400;
+  var HEIGHT_PRESETS = [180, 300, 460];
+  var VERSION = 2;
+
+  var BOX_SELECTORS = {
+    home: '#tab-home [data-home-box]',
+    quests: '#tab-quests .goals-columns > .card',
+    opportunities: '#tab-opportunities > .card',
+    farms: '#tab-farms > .card',
+    more: '#tab-more .settings-card'
   };
 
-  var layouts = { desktop: null, phone: null };
-  var editing = false;
-  var drag = null;
-  var resize = null;
+  var BOX_IDS = {
+    home: ['homeTotals', 'homeToday', 'homeTodo', 'pomodoroCard', 'homeFeedCard', 'homeNextAction', 'homeWidgets'],
+    quests: ['questsMain', 'questsOngoing'],
+    opportunities: ['oppFeed'],
+    farms: ['farmsList', 'farmsDeploy'],
+    more: ['moreAppearance', 'moreFocus', 'moreData', 'moreAccount', 'moreDebug', 'moreAddons']
+  };
+
+  var DEFAULT_SPANS = {
+    home: { desktop: [3, 3, 2, 1, 3, 3, 3], phone: [1, 1, 1, 1, 1, 1, 1] },
+    quests: { desktop: [2, 1], phone: [1, 1] },
+    opportunities: { desktop: [3], phone: [1] },
+    farms: { desktop: [2, 1], phone: [1, 1] },
+    more: { desktop: [1, 1, 1, 1, 1, 1], phone: [1, 1, 1, 1, 1, 1] }
+  };
+
+  var DEFAULT_HEIGHTS = {
+    home: { desktop: { homeFeedCard: 420 }, phone: {} },
+    quests: { desktop: {}, phone: {} },
+    opportunities: { desktop: {}, phone: {} },
+    farms: { desktop: {}, phone: {} },
+    more: { desktop: {}, phone: {} }
+  };
+
+  var OLD_HOME_KEY = { desktop: 'dizzac-home-layout-desktop-v1', phone: 'dizzac-home-layout-phone-v1' };
+
+  var layouts = {};
+  var editingTab = null;
+  var selected = {};
+  var undoStack = {};
   var initialized = false;
   var resizeTimer = null;
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
-  function isPhone() { return window.matchMedia(PHONE_QUERY).matches; }
+  function isPhone() { return !!(window.matchMedia && window.matchMedia(PHONE_QUERY).matches); }
   function currentBp() { return isPhone() ? 'phone' : 'desktop'; }
-  function keyFor(bp) { return bp === 'phone' ? PHONE_KEY : DESKTOP_KEY; }
+  function key(tab, b) { return 'dizzac-layout-' + tab + '-' + b + '-v2'; }
+  function legacyKey(tab, b) { return tab === 'home' ? OLD_HOME_KEY[b] : null; }
 
-  function defaultLayout(bp) {
-    var order = bp === 'phone' ? DEFAULT_PHONE_ORDER : DEFAULT_DESKTOP_ORDER;
-    var widths = DEFAULT_WIDTHS[bp] || DEFAULT_WIDTHS.desktop;
-    var heights = DEFAULT_HEIGHTS[bp] || DEFAULT_HEIGHTS.desktop;
+  // ---------- defaults / normalisation ----------
+  function defaultLayout(tab, b) {
+    var ids = BOX_IDS[tab] || [];
+    var spans = (DEFAULT_SPANS[tab] && DEFAULT_SPANS[tab][b]) || [];
+    var fixed = (DEFAULT_HEIGHTS[tab] && DEFAULT_HEIGHTS[tab][b]) || {};
     var boxes = {};
-    order.forEach(function (id, i) {
-      boxes[id] = { order: i, width: widths[id], height: heights[id] || null };
+    ids.forEach(function (id, i) {
+      boxes[id] = {
+        order: i,
+        span: clamp(spans[i] || 1, 1, 3),
+        height: fixed[id] ? fixed[id] : null
+      };
     });
-    return { version: 1, boxes: boxes };
+    return { version: VERSION, boxes: boxes };
   }
 
-  function normalizeLayout(parsed, bp) {
-    var def = defaultLayout(bp);
-    var out = { version: 1, boxes: {} };
-    BOX_IDS.forEach(function (id) {
-      var src = parsed && parsed.boxes && parsed.boxes[id];
+  // Pack rows so no box leaves an empty cell before the next one (2+2 -> 2+1).
+  function packRows(boxes, ids) {
+    var used = 0;
+    ids.forEach(function (id) {
+      var b = boxes[id];
+      if (!b) return;
+      if (used >= 3) used = 0;
+      if (used + b.span > 3 && used > 0) b.span = 3 - used;
+      used += b.span;
+    });
+  }
+
+  function normalizeLayout(parsed, tab, b) {
+    var def = defaultLayout(tab, b);
+    var out = { version: VERSION, boxes: {} };
+    Object.keys(def.boxes).forEach(function (id) {
+      var src = parsed && parsed.boxes ? parsed.boxes[id] : null;
       var d = def.boxes[id];
       if (src && typeof src === 'object') {
-        var order = Number.isFinite(Number(src.order)) ? clamp(Math.round(Number(src.order)), 0, 100000) : d.order;
-        var width = Number.isFinite(Number(src.width)) ? clamp(Number(src.width), 20, 100) : d.width;
+        var order = Number.isFinite(Number(src.order)) ? clamp(Math.round(Number(src.order)), 0, 9999) : d.order;
+        var span = Number.isFinite(Number(src.span)) ? clamp(Math.round(Number(src.span)), 1, 3) : d.span;
         var height = (src.height === null || src.height === undefined || src.height === 'auto')
           ? null
-          : clamp(Math.round(Number(src.height)), MIN_HEIGHT_PX, MAX_HEIGHT_PX);
-        out.boxes[id] = { order: order, width: width, height: height };
+          : clamp(Math.round(Number(src.height)), MIN_HEIGHT, MAX_HEIGHT);
+        out.boxes[id] = { order: order, span: span, height: height };
       } else {
-        out.boxes[id] = { order: d.order, width: d.width, height: d.height };
+        out.boxes[id] = { order: d.order, span: d.span, height: d.height };
       }
     });
+    var ids = Object.keys(out.boxes).sort(function (a, c) { return out.boxes[a].order - out.boxes[c].order; });
+    ids.forEach(function (id, i) { out.boxes[id].order = i; });
+    // Pack rows so no box leaves an empty cell before the next one (2+2 -> 2+1).
+    packRows(out.boxes, ids);
     return out;
   }
 
-  function loadLayout(bp) {
+  function loadLayout(tab, b) {
+    var k = key(tab, b);
+    var raw = null;
+    try { raw = window.localStorage.getItem(k); } catch (e) { raw = null; }
+    if (raw) {
+      try { return normalizeLayout(JSON.parse(raw), tab, b); } catch (e) { return defaultLayout(tab, b); }
+    }
+    // one-time migration from the old single-tab Home layout (order/width/height)
+    var lk = legacyKey(tab, b);
+    if (lk) {
+      try {
+        var oldRaw = window.localStorage.getItem(lk);
+        if (oldRaw) {
+          var old = JSON.parse(oldRaw);
+          var boxes = {};
+          Object.keys(old.boxes || {}).forEach(function (id) {
+            var o = old.boxes[id];
+            if (!o) return;
+            var width = Number(o.width);
+            var span = width >= 100 ? 3 : (width >= 34 ? 2 : 1);
+            boxes[id] = {
+              order: Number.isFinite(Number(o.order)) ? Math.round(Number(o.order)) : 0,
+              span: clamp(span, 1, 3),
+              height: (o.height === null || o.height === undefined || o.height === 'auto')
+                ? null
+                : clamp(Math.round(Number(o.height)), MIN_HEIGHT, MAX_HEIGHT)
+            };
+          });
+          var migrated = { version: VERSION, boxes: boxes };
+          var def = defaultLayout(tab, b);
+          Object.keys(def.boxes).forEach(function (id) {
+            if (!migrated.boxes[id]) migrated.boxes[id] = def.boxes[id];
+          });
+          var ids = Object.keys(migrated.boxes).sort(function (a, c) { return migrated.boxes[a].order - migrated.boxes[c].order; });
+          ids.forEach(function (id, i) { migrated.boxes[id].order = i; });
+          packRows(migrated.boxes, ids);
+          try { window.localStorage.setItem(k, JSON.stringify(migrated)); } catch (e) {}
+          return migrated;
+        }
+      } catch (e) { /* fall through to defaults */ }
+    }
+    return defaultLayout(tab, b);
+  }
+
+  function saveLayout(tab, b, layout) {
+    layouts[tab + '|' + b] = layout;
+    try { window.localStorage.setItem(key(tab, b), JSON.stringify(layout)); } catch (e) {}
+  }
+
+  function getLayout(tab, b) {
+    var k = tab + '|' + b;
+    if (!layouts[k]) layouts[k] = loadLayout(tab, b);
+    return layouts[k];
+  }
+
+  function pushUndo(tab, b) {
+    var k = tab + '|' + b;
+    if (!undoStack[k]) undoStack[k] = [];
+    undoStack[k].push(JSON.stringify(getLayout(tab, b)));
+    if (undoStack[k].length > 50) undoStack[k].shift();
+  }
+
+  function undo(tab, b) {
+    var k = tab + '|' + b;
+    var stack = undoStack[k] || [];
+    if (!stack.length) return false;
     try {
-      var raw = window.localStorage.getItem(keyFor(bp));
-      if (!raw) return defaultLayout(bp);
-      return normalizeLayout(JSON.parse(raw), bp);
-    } catch (e) {
-      return defaultLayout(bp);
-    }
+      saveLayout(tab, b, normalizeLayout(JSON.parse(stack.pop()), tab, b));
+    } catch (e) { return false; }
+    applyLayout(b);
+    syncBar(tab);
+    return true;
   }
 
-  function saveLayout(bp, layout) {
-    try { window.localStorage.setItem(keyFor(bp), JSON.stringify(layout)); } catch (e) {}
+  function resetLayout(tab) {
+    pushUndo(tab, 'desktop');
+    pushUndo(tab, 'phone');
+    saveLayout(tab, 'desktop', defaultLayout(tab, 'desktop'));
+    saveLayout(tab, 'phone', defaultLayout(tab, 'phone'));
+    undoStack[tab + '|desktop'] = [];
+    undoStack[tab + '|phone'] = [];
+    applyLayout('desktop');
+    applyLayout('phone');
+    syncBar(tab);
   }
 
-  function getLayout(bp) {
-    if (!layouts[bp]) layouts[bp] = loadLayout(bp);
-    return layouts[bp];
+  // ---------- DOM helpers ----------
+  function panel(tab) { return $('#tab-' + tab); }
+
+  function boxes(tab) {
+    var p = panel(tab);
+    if (!p) return [];
+    return $$(BOX_SELECTORS[tab], p);
   }
 
-  function setLayout(bp, layout) {
-    layouts[bp] = layout;
-    saveLayout(bp, layout);
-  }
+  function boxIds(tab) { return BOX_IDS[tab] || []; }
 
-  function allCards() {
-    return $$('#tab-home [data-home-box]');
-  }
-
-  function sortedIds(bp) {
-    var layout = getLayout(bp);
-    return BOX_IDS.slice().sort(function (a, b) {
-      return layout.boxes[a].order - layout.boxes[b].order;
+  function applyLayout(b) {
+    TABS.forEach(function (tab) {
+      var els = boxes(tab);
+      var ids = boxIds(tab);
+      if (!els.length || els.length !== ids.length) return;
+      var layout = getLayout(tab, b);
+      els.forEach(function (el, i) {
+        var id = ids[i];
+        var box = layout.boxes[id];
+        if (!box) return;
+        el.setAttribute('data-layout-box', id);
+        el.style.order = String(box.order);
+        el.style.gridColumn = 'span ' + box.span;
+        if (box.height) {
+          el.style.height = box.height + 'px';
+          el.classList.add('layout-box-fixed');
+        } else {
+          el.style.height = '';
+          el.classList.remove('layout-box-fixed');
+        }
+        el.classList.toggle('layout-editing-box', editingTab === tab);
+      });
     });
   }
 
-  function applyLayout(bp) {
-    var layout = getLayout(bp);
-    allCards().forEach(function (card) {
-      var id = card.getAttribute('data-home-box');
-      if (!id || !layout.boxes[id]) return;
-      var box = layout.boxes[id];
-      card.style.order = String(box.order);
-      card.style.flex = '0 1 ' + box.width + '%';
-      card.style.width = box.width + '%';
-      if (box.height) {
-        card.style.height = box.height + 'px';
-        card.classList.add('home-box-fixed');
-      } else {
-        card.style.height = '';
-        card.classList.remove('home-box-fixed');
+  function syncSelection(tab) {
+    var ids = boxIds(tab);
+    if (!ids.length) { selected[tab] = null; return; }
+    if (!selected[tab] || ids.indexOf(selected[tab]) === -1) selected[tab] = ids[0];
+  }
+
+  // ---------- edit bar (injected per tab) ----------
+  function ensureBar(tab) {
+    var p = panel(tab);
+    if (!p) return null;
+    var bar = $(':scope > .layout-bar', p);
+    if (bar) return bar;
+    bar = document.createElement('div');
+    bar.className = 'layout-bar';
+    bar.setAttribute('role', 'toolbar');
+    bar.setAttribute('aria-label', 'Layout controls for ' + tab);
+    bar.innerHTML =
+      '<span class="layout-bar-title">Layout · ' + tab + '</span>' +
+      '<button type="button" data-layout-toggle class="primary">✏️ Edit layout</button>' +
+      '<span class="layout-extra">' +
+        '<span class="layout-selected" data-layout-selected></span>' +
+        '<span class="layout-widths">' +
+          '<button type="button" data-layout-span="1" aria-label="Width 1 column">1</button>' +
+          '<button type="button" data-layout-span="2" aria-label="Width 2 columns">2</button>' +
+          '<button type="button" data-layout-span="3" aria-label="Width 3 columns">3</button>' +
+        '</span>' +
+        '<label class="layout-height-label">Height' +
+          '<select data-layout-height aria-label="Height">' +
+            '<option value="auto">Auto</option>' +
+            HEIGHT_PRESETS.map(function (h) { return '<option value="' + h + '">' + h + 'px</option>'; }).join('') +
+          '</select>' +
+        '</label>' +
+        '<button type="button" data-layout-move="up" aria-label="Move up">↑</button>' +
+        '<button type="button" data-layout-move="down" aria-label="Move down">↓</button>' +
+        '<button type="button" data-layout-undo>Undo</button>' +
+        '<button type="button" data-layout-reset>Reset</button>' +
+      '</span>';
+    p.insertBefore(bar, p.firstChild);
+
+    bar.querySelector('[data-layout-toggle]').addEventListener('click', function () {
+      setEditing(tab, editingTab !== tab);
+    });
+    bar.querySelector('[data-layout-undo]').addEventListener('click', function () { undo(tab, currentBp()); });
+    bar.querySelector('[data-layout-reset]').addEventListener('click', function () { resetLayout(tab); });
+    bar.querySelector('[data-layout-move="up"]').addEventListener('click', function () { moveBox(tab, -1); });
+    bar.querySelector('[data-layout-move="down"]').addEventListener('click', function () { moveBox(tab, 1); });
+    $$('[data-layout-span]', bar).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!editingTab) return;
+        var id = selected[tab];
+        if (!id) return;
+        pushUndo(tab, currentBp());
+        var layout = getLayout(tab, currentBp());
+        if (layout.boxes[id]) layout.boxes[id].span = clamp(Number(btn.getAttribute('data-layout-span')), 1, 3);
+        saveLayout(tab, currentBp(), layout);
+        applyLayout(currentBp());
+        syncBar(tab);
+      });
+    });
+    bar.querySelector('[data-layout-height]').addEventListener('change', function () {
+      if (!editingTab) return;
+      var id = selected[tab];
+      if (!id) return;
+      pushUndo(tab, currentBp());
+      var layout = getLayout(tab, currentBp());
+      if (layout.boxes[id]) {
+        var v = heightSelValue(bar);
+        layout.boxes[id].height = v === 'auto' ? null : clamp(Number(v), MIN_HEIGHT, MAX_HEIGHT);
       }
-      card.classList.add('home-box');
-      card.classList.toggle('layout-editing', editing);
+      saveLayout(tab, currentBp(), layout);
+      applyLayout(currentBp());
+      syncBar(tab);
     });
+    return bar;
   }
 
-  function syncControls(bp) {
-    bp = bp || currentBp();
-    var layout = getLayout(bp);
-    var ids = sortedIds(bp);
-    allCards().forEach(function (card) {
-      var id = card.getAttribute('data-home-box');
-      if (!id || !layout.boxes[id]) return;
-      var box = layout.boxes[id];
-      var sel = card.querySelector('[data-layout-height]');
-      if (sel) sel.value = box.height ? String(box.height) : 'auto';
-      var idx = ids.indexOf(id);
-      $$('[data-layout-move="up"]', card).forEach(function (btn) { btn.disabled = idx <= 0; });
-      $$('[data-layout-move="down"]', card).forEach(function (btn) { btn.disabled = idx >= ids.length - 1; });
+  function heightSelValue(bar) {
+    var sel = bar.querySelector('[data-layout-height]');
+    return sel ? sel.value : 'auto';
+  }
+
+  function syncBar(tab) {
+    var bar = ensureBar(tab);
+    if (!bar) return;
+    syncSelection(tab);
+    var b = currentBp();
+    var layout = getLayout(tab, b);
+    var box = selected[tab] ? layout.boxes[selected[tab]] : null;
+    var selEl = bar.querySelector('[data-layout-selected]');
+    if (selEl) selEl.textContent = box ? labelFor(tab, selected[tab]) : 'None';
+
+    $$('[data-layout-span]', bar).forEach(function (btn) {
+      btn.classList.toggle('active', !!box && box.span === Number(btn.getAttribute('data-layout-span')));
+      btn.disabled = !editingTab || isPhone();
     });
-  }
 
-  function setEditing(on) {
-    editing = !!on;
-    document.body.classList.toggle('layout-editing', editing);
-    var btn = $('#editLayoutBtn');
-    if (btn) {
-      btn.textContent = editing ? '✅ Done editing' : '✏️ Edit layout';
-      btn.setAttribute('aria-pressed', editing ? 'true' : 'false');
+    var heightSel = bar.querySelector('[data-layout-height]');
+    if (heightSel) {
+      // keep a custom height available as an option
+      var options = heightSel.options || [];
+      var existing = Array.prototype.some.call(options, function (o) {
+        return Number(o.value) === (box && box.height);
+      });
+      if (box && box.height && !existing) {
+        var opt = document.createElement('option');
+        opt.value = String(box.height);
+        opt.textContent = box.height + 'px';
+        heightSel.appendChild(opt);
+      }
+      heightSel.value = (box && box.height) ? String(box.height) : 'auto';
     }
-    var hint = $('#layoutHint');
-    if (hint) {
-      hint.textContent = editing
-        ? 'Drag the handle to move; drag the corner to resize.'
-        : 'Drag boxes to move; drag a corner to resize.';
+
+    var ids = boxIds(tab).slice().sort(function (a, c) { return layout.boxes[a].order - layout.boxes[c].order; });
+    var idx = ids.indexOf(selected[tab]);
+    var up = bar.querySelector('[data-layout-move="up"]');
+    var down = bar.querySelector('[data-layout-move="down"]');
+    if (up) up.disabled = !editingTab || idx <= 0;
+    if (down) down.disabled = !editingTab || idx >= ids.length - 1;
+
+    var undoBtn = bar.querySelector('[data-layout-undo]');
+    if (undoBtn) undoBtn.disabled = !editingTab || !((undoStack[tab + '|' + b] || []).length);
+    var resetBtn = bar.querySelector('[data-layout-reset]');
+    if (resetBtn) resetBtn.disabled = !editingTab;
+
+    var toggle = bar.querySelector('[data-layout-toggle]');
+    if (toggle) {
+      toggle.textContent = editingTab === tab ? '✅ Done' : '✏️ Edit layout';
+      toggle.classList.toggle('primary', editingTab !== tab);
     }
-    applyLayout(currentBp());
-    syncControls(currentBp());
   }
 
-  function resetLayout() {
-    setLayout('desktop', defaultLayout('desktop'));
-    setLayout('phone', defaultLayout('phone'));
-    applyLayout(currentBp());
-    syncControls(currentBp());
+  function labelFor(tab, id) {
+    var els = boxes(tab);
+    var ids = boxIds(tab);
+    var el = null;
+    for (var i = 0; i < els.length; i++) if (ids[i] === id) { el = els[i]; break; }
+    if (!el) return id;
+    var h = el.querySelector('.card-title, h3');
+    var text = h ? (h.textContent || '').trim() : (el.getAttribute('aria-label') || id);
+    return text.length > 28 ? text.slice(0, 28) + '…' : text;
   }
 
-  function moveRelative(card, dir) {
-    var bp = currentBp();
-    var layout = getLayout(bp);
-    var ids = sortedIds(bp);
-    var id = card.getAttribute('data-home-box');
-    var from = ids.indexOf(id);
-    var to = clamp(from + dir, 0, ids.length - 1);
-    if (to === from) return;
-    var moved = ids.splice(from, 1)[0];
+  // ---------- edit mode ----------
+  function setEditing(tab, on) {
+    if (on && !tab) return;
+    editingTab = on ? tab : null;
+    document.body.classList.toggle('layout-editing', editingTab !== null);
+    TABS.forEach(function (t) {
+      var p = panel(t);
+      if (p) p.classList.toggle('layout-editing', editingTab === t);
+      syncBar(t);
+    });
+    if (editingTab) {
+      syncSelection(editingTab);
+      applyLayout(currentBp());
+    }
+  }
+
+  function moveBox(tab, dir) {
+    if (!editingTab || editingTab !== tab) return;
+    var b = currentBp();
+    var layout = getLayout(tab, b);
+    var ids = boxIds(tab).slice().sort(function (a, c) { return layout.boxes[a].order - layout.boxes[c].order; });
+    var idx = ids.indexOf(selected[tab]);
+    var to = clamp(idx + dir, 0, ids.length - 1);
+    if (to === idx) return;
+    pushUndo(tab, b);
+    var moved = ids.splice(idx, 1)[0];
     ids.splice(to, 0, moved);
     ids.forEach(function (cid, i) { layout.boxes[cid].order = i; });
-    setLayout(bp, layout);
-    applyLayout(bp);
-    syncControls(bp);
+    saveLayout(tab, b, layout);
+    applyLayout(b);
+    syncBar(tab);
   }
 
-  function startDrag(card, e) {
-    if (!editing) return;
-    if (e && e.button !== undefined && e.button !== 0) return;
-    if (e && e.preventDefault) e.preventDefault();
-    var bp = currentBp();
-    var layout = getLayout(bp);
-    var id = card.getAttribute('data-home-box');
-    var startX = e && e.clientX != null ? e.clientX : 0;
-    var startY = e && e.clientY != null ? e.clientY : 0;
+  // ---------- pointer interaction ----------
+  function isInteractive(target) {
+    return !!(target.closest && target.closest('button, input, select, textarea, a, label'));
+  }
+
+  function isCorner(e, el) {
+    var r = el.getBoundingClientRect();
+    return (e.clientX - r.left) >= r.width - 36 && (e.clientY - r.top) >= r.height - 36;
+  }
+
+  function isHeader(e, el) {
+    if (isInteractive(e.target)) return false;
+    if (e.target.closest && e.target.closest('.card-title, h3')) return true;
+    var r = el.getBoundingClientRect();
+    return (e.clientY - r.top) < 56;
+  }
+
+  function startDrag(tab, el, e) {
+    if (editingTab !== tab) return;
+    if (e.button !== undefined && e.button !== 0) return;
+    e.preventDefault();
+    var b = currentBp();
+    var layout = getLayout(tab, b);
+    var els = boxes(tab);
+    var ids = boxIds(tab);
+    var id = el.getAttribute('data-layout-box');
+    var from = ids.indexOf(id);
+    if (from < 0) return;
+    var indexByEl = {};
+    els.forEach(function (n, i) { indexByEl[n] = ids[i]; });
+
+    var startX = e.clientX, startY = e.clientY;
     var moved = false;
+    var undoPushed = false;
 
     function onMove(ev) {
-      if (!drag) return;
       if (!moved) {
         if (Math.abs((ev.clientX || 0) - startX) + Math.abs((ev.clientY || 0) - startY) < 4) return;
         moved = true;
+        if (!undoPushed) { pushUndo(tab, b); undoPushed = true; }
       }
-      var ids = sortedIds(bp);
-      var from = ids.indexOf(id);
-      var rects = ids.filter(function (cid) { return cid !== id; }).map(function (cid) {
-        var el = document.getElementById(cid);
-        var rect = el ? el.getBoundingClientRect() : null;
-        return rect ? { id: cid, rect: rect } : null;
-      }).filter(Boolean);
-      if (!rects.length) return;
-      var before = null;
-      var after = null;
-      rects.forEach(function (x) {
-        if (ev.clientY < x.rect.top + x.rect.height / 2) {
-          if (!before || x.rect.top < before.rect.top) before = x;
-        } else {
-          if (!after || x.rect.top > after.rect.top) after = x;
+      var insertAt = ids.length;
+      for (var i = 0; i < els.length; i++) {
+        if (els[i] === el) continue;
+        var r = els[i].getBoundingClientRect();
+        if (ev.clientY < r.top + r.height / 2) {
+          var candidate = indexByEl[els[i]];
+          var pos = ids.indexOf(candidate);
+          if (pos > -1) insertAt = pos;
+          break;
         }
-      });
-      var target;
-      if (before && after) target = ids.indexOf(after.id);
-      else if (before) target = ids.indexOf(before.id) + 1;
-      else target = 0;
-      if (target !== from) {
-        var movedId = ids.splice(from, 1)[0];
-        ids.splice(target, 0, movedId);
-        ids.forEach(function (cid, i) { layout.boxes[cid].order = i; });
-        applyLayout(bp);
       }
+      var next = ids.slice();
+      next.splice(from, 1);
+      next.splice(insertAt, 0, id);
+      next.forEach(function (cid, i) { layout.boxes[cid].order = i; });
+      applyLayout(b);
     }
 
     function onUp() {
       document.removeEventListener('pointermove', onMove);
       document.removeEventListener('pointerup', onUp);
       document.removeEventListener('pointercancel', onUp);
-      if (moved) {
-        saveLayout(bp, layout);
-        applyLayout(bp);
-      }
+      el.classList.remove('layout-dragging');
+      if (moved) saveLayout(tab, b, layout);
       drag = null;
+      applyLayout(b);
+      syncBar(tab);
     }
 
-    drag = { card: card, id: id, layout: layout, moved: false };
+    el.classList.add('layout-dragging');
     document.addEventListener('pointermove', onMove);
     document.addEventListener('pointerup', onUp);
     document.addEventListener('pointercancel', onUp);
   }
 
-  function startResize(card, e) {
-    if (!editing) return;
-    if (e && e.button !== undefined && e.button !== 0) return;
-    if (e && e.preventDefault) e.preventDefault();
-    var bp = currentBp();
-    var layout = getLayout(bp);
-    var id = card.getAttribute('data-home-box');
+  function startResize(tab, el, e) {
+    if (editingTab !== tab) return;
+    if (e.button !== undefined && e.button !== 0) return;
+    e.preventDefault();
+    var b = currentBp();
+    var layout = getLayout(tab, b);
+    var id = el.getAttribute('data-layout-box');
     var box = layout.boxes[id];
     if (!box) return;
-    var startX = e && e.clientX != null ? e.clientX : 0;
-    var startY = e && e.clientY != null ? e.clientY : 0;
-    var startW = card.getBoundingClientRect().width;
-    var startH = card.getBoundingClientRect().height;
-    var container = $('#tab-home');
-    var containerW = container && container.clientWidth ? container.clientWidth : window.innerWidth;
+    var startX = e.clientX, startY = e.clientY;
+    var startSpan = box.span;
+    var startH = el.getBoundingClientRect().height;
+    var moved = false;
+    var undoPushed = false;
 
     function onMove(ev) {
-      var widthPct = clamp(((startW + (ev.clientX - startX)) / Math.max(1, containerW)) * 100, 20, 100);
-      var height = clamp(startH + (ev.clientY - startY), MIN_HEIGHT_PX, MAX_HEIGHT_PX);
-      box.width = Math.round(widthPct);
-      box.height = Math.round(height);
-      applyLayout(bp);
+      if (!moved) {
+        if (Math.abs((ev.clientX || 0) - startX) + Math.abs((ev.clientY || 0) - startY) < 4) return;
+        moved = true;
+        if (!undoPushed) { pushUndo(tab, b); undoPushed = true; }
+      }
+      var dx = ev.clientX - startX;
+      var dy = ev.clientY - startY;
+      if (dx > 40 && startSpan < 3) box.span = startSpan + 1;
+      else if (dx < -40 && startSpan > 1) box.span = startSpan - 1;
+      box.height = clamp(Math.round(startH + dy), MIN_HEIGHT, MAX_HEIGHT);
+      applyLayout(b);
     }
 
     function onUp() {
       document.removeEventListener('pointermove', onMove);
       document.removeEventListener('pointerup', onUp);
       document.removeEventListener('pointercancel', onUp);
-      saveLayout(bp, layout);
-      applyLayout(bp);
+      if (moved) saveLayout(tab, b, layout);
       resize = null;
+      applyLayout(b);
+      syncBar(tab);
     }
 
-    resize = { card: card, id: id, layout: layout };
+    el.classList.add('layout-resizing');
     document.addEventListener('pointermove', onMove);
     document.addEventListener('pointerup', onUp);
     document.addEventListener('pointercancel', onUp);
   }
 
-  function bind() {
-    var edit = $('#editLayoutBtn');
-    if (edit) edit.addEventListener('click', function () { setEditing(!editing); });
+  function onPanelPointerDown(tab, e) {
+    if (editingTab !== tab) return;
+    var el = e.target.closest ? e.target.closest('[data-layout-box]') : null;
+    if (!el) return;
+    if (isInteractive(e.target)) return;
+    if (isCorner(e, el)) { startResize(tab, el, e); return; }
+    if (isHeader(e, el)) { startDrag(tab, el, e); return; }
+  }
 
-    var reset = $('#resetLayoutBtn');
-    if (reset) reset.addEventListener('click', resetLayout);
-
-    allCards().forEach(function (card) {
-      var dragBtn = card.querySelector('[data-home-drag]');
-      if (dragBtn) dragBtn.addEventListener('pointerdown', function (e) { startDrag(card, e); });
-
-      var resizeBtn = card.querySelector('[data-home-resize]');
-      if (resizeBtn) resizeBtn.addEventListener('pointerdown', function (e) { startResize(card, e); });
-
-      $$('[data-layout-move]', card).forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          moveRelative(card, btn.getAttribute('data-layout-move') === 'up' ? -1 : 1);
-        });
-      });
-
-      var heightSel = card.querySelector('[data-layout-height]');
-      if (heightSel) heightSel.addEventListener('change', function () {
-        var bp = currentBp();
-        var layout = getLayout(bp);
-        var id = card.getAttribute('data-home-box');
-        var box = layout.boxes[id];
-        if (!box) return;
-        var v = heightSel.value;
-        box.height = v === 'auto' ? null : clamp(Number(v), MIN_HEIGHT_PX, MAX_HEIGHT_PX);
-        setLayout(bp, layout);
-        applyLayout(bp);
-        syncControls(bp);
-      });
+  function bindPanel(tab) {
+    var p = panel(tab);
+    if (!p) return;
+    ensureBar(tab);
+    p.addEventListener('pointerdown', function (e) { onPanelPointerDown(tab, e); });
+    p.addEventListener('click', function (e) {
+      if (!editingTab || editingTab !== tab) return;
+      var el = e.target.closest ? e.target.closest('[data-layout-box]') : null;
+      if (!el) return;
+      var id = el.getAttribute('data-layout-box');
+      if (!id) return;
+      selected[tab] = id;
+      syncBar(tab);
     });
   }
 
+  // ---------- breakpoint ----------
   function onBreakpoint() {
     applyLayout(currentBp());
-    syncControls(currentBp());
+    TABS.forEach(syncBar);
   }
 
   function init() {
     if (initialized) return;
     initialized = true;
-    layouts.desktop = loadLayout('desktop');
-    layouts.phone = loadLayout('phone');
-    bind();
-    applyLayout(currentBp());
-    syncControls(currentBp());
-
+    TABS.forEach(function (tab) {
+      var p = panel(tab);
+      if (p) p.classList.add('layout-root');
+      bindPanel(tab);
+      applyLayout(currentBp());
+    });
     var mq = window.matchMedia(PHONE_QUERY);
     if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
     else if (mq.addListener) mq.addListener(onBreakpoint);
-
     window.addEventListener('resize', function () {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(onBreakpoint, 150);
+    });
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.tab-btn') : null;
+      if (btn && editingTab) setEditing(null, false);
     });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  // test/debug surface
+  window.__layoutEngine = {
+    TABS: TABS,
+    BOX_IDS: BOX_IDS,
+    DEFAULT_SPANS: DEFAULT_SPANS,
+    defaultLayout: defaultLayout,
+    normalizeLayout: normalizeLayout,
+    loadLayout: loadLayout,
+    saveLayout: saveLayout,
+    getLayout: getLayout,
+    applyLayout: applyLayout,
+    setEditing: setEditing,
+    undo: undo,
+    resetLayout: resetLayout,
+    moveBox: moveBox,
+    init: init,
+    isEditing: function () { return editingTab; },
+    selected: function (tab) { syncSelection(tab); return selected[tab]; }
+  };
 })();
