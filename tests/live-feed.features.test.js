@@ -23,7 +23,7 @@ function response(body, status = 200) {
 function writeModule() {
   const index = fs.readFileSync(INDEX, 'utf8');
   fs.mkdirSync(SCRATCH, { recursive: true });
-  const file = path.join(SCRATCH, 'live-feed-features-module.ts');
+  const file = path.join(SCRATCH, 'live-feed-features-module-' + process.pid + '-' + Date.now() + '.ts');
   fs.writeFileSync(file, index);
   return file;
 }
@@ -88,18 +88,57 @@ const PRICES = {
   solana: { gbp: 120, gbp_24h_change: 7.5 },
 };
 
+function getHeader(headers, name) {
+  const key = Object.keys(headers || {}).find(k => k.toLowerCase() === name.toLowerCase());
+  return key ? headers[key] : undefined;
+}
+
 function makeMock({ existing = [], ai = null, aiFail = false } = {}) {
-  const calls = { inserts: [], deletes: 0, feeds: 0, ai: 0 };
+  const calls = { inserts: [], patches: [], deletes: 0, feeds: 0, ai: 0, requests: [] };
+  const rows = existing.map(r => ({ ...r, meta: r.meta || {} }));
   const impl = async (url, options = {}) => {
     const u = String(url);
     const method = options.method || 'GET';
+    calls.requests.push({ method, url: u, headers: options.headers || {}, body: options.body });
 
     if (u.includes('coingecko.com')) return response(PRICES);
     if (u.includes('/rest/v1/live_feed_events')) {
       if (method === 'DELETE') { calls.deletes++; return response([]); }
-      if (method === 'GET') return response(existing);
-      calls.inserts.push(JSON.parse(options.body));
-      return response(calls.inserts[calls.inserts.length - 1]);
+      if (method === 'GET') {
+        const filtered = u.includes('meta->>ai_summary=is.null')
+          ? rows.filter(r => !r.meta || !r.meta.ai_summary)
+          : rows;
+        return response(filtered);
+      }
+      if (method === 'PATCH') {
+        const body = JSON.parse(options.body);
+        const updates = Array.isArray(body) ? body : [body];
+        for (const update of updates) {
+          const row = rows.find(r => Number(r.id) === Number(update.id));
+          if (row) Object.assign(row, update);
+        }
+        calls.patches.push(...updates);
+        return response(updates.map(u => rows.find(r => Number(r.id) === Number(u.id))).filter(Boolean));
+      }
+      const body = typeof options.body === 'string' ? JSON.parse(options.body) : options.body;
+      const incoming = Array.isArray(body) ? body : [body];
+      // Upsert by source+external_id; preserve an existing AI summary so a
+      // re-fetched summarised story is not inserted as a fresh candidate.
+      for (const row of incoming) {
+        const existing = rows.find(r => r.source === row.source && r.external_id === row.external_id);
+        if (existing) {
+          if (existing.meta && existing.meta.ai_summary) {
+            const { meta, ...rest } = row;
+            Object.assign(existing, rest);
+          } else {
+            Object.assign(existing, row);
+          }
+        } else {
+          rows.push(row);
+        }
+      }
+      calls.inserts.push(incoming);
+      return response(incoming);
     }
     if (u.includes('openrouter.ai') || u.includes('api.nvidia.com')) {
       calls.ai++;
@@ -127,7 +166,7 @@ function makeMock({ existing = [], ai = null, aiFail = false } = {}) {
     }
     return response({}, 404);
   };
-  return { impl, calls };
+  return { impl, calls, rows };
 }
 
 const AI_OK_X = JSON.stringify({ summaries: { x: 'Sentence one. Sentence two.' } });
@@ -291,35 +330,86 @@ test('selectSummaryCandidates keeps important, unseen stories and caps at 10', a
   assert.ok(!withExisting.some(p => p.externalId === 'e0'));
 });
 
-test('maxApiRequestsPerDay stays under 40', async () => {
+// ---------------------------------------------------------------------------
+// Budget
+// ---------------------------------------------------------------------------
+
+test('daily budgets match 12 eligible runs x 2 providers and 84 plain runs', async () => {
   const { mod } = await loadModule(async () => response(''));
-  assert.ok(mod.maxApiRequestsPerDay() < 40);
+  assert.equal(mod.maxAiRequestsPerDay(), 24);
+  assert.equal(mod.maxApiRequestsPerDay(), 12 * 15 + 84 * 11);
 });
 
 // ---------------------------------------------------------------------------
-// End-to-end: merge, score, summarize, never redo
+// End-to-end: merge, score, summarize via meta-only update, never redo
 // ---------------------------------------------------------------------------
 
-test('end-to-end: duplicate story merges, scores important, gets an AI summary once', async () => {
-  const { impl, calls } = makeMock({ ai: AI_OK_NVIDIA });
-  const { handler } = await loadModule(impl, { OPENROUTER_API_KEY: 'test-openrouter' });
+const FIXED_AI_TIME = new Date('2026-12-29T02:00:00Z');
+const TEST_ROW = {
+  id: 1,
+  user_id: OWNER,
+  event_type: 'news',
+  source: 'Test Source',
+  external_id: 'test-ai-1',
+  headline: 'Test important story',
+  summary: 'Source summary.',
+  link: 'https://example.com/1',
+  socials: {},
+  published_at: '2026-12-29T01:00:00Z',
+  meta: { importance: 100 },
+};
+const TEST_SUMMARY = 'Sentence one. Sentence two.';
+const TEST_AI = JSON.stringify({ summaries: { 'test-ai-1': TEST_SUMMARY } });
+const NVIDIA_ROW = {
+  id: 98,
+  user_id: OWNER,
+  event_type: 'news',
+  source: 'BBC World',
+  external_id: 'bbc-nvidia',
+  headline: 'Nvidia announces breakthrough AI chip',
+  summary: 'A longer summary about the Nvidia chip announcement.',
+  link: 'https://bbc.example/1',
+  socials: {},
+  published_at: '2026-12-24T22:30:00Z',
+  meta: { importance: 55, merged: true, source_count: 2 },
+};
 
-  const res = await handler(new Request('https://fn/', {
+async function runAI(now = FIXED_AI_TIME, existing = [TEST_ROW], ai = TEST_AI) {
+  const { impl, calls, rows } = makeMock({ existing, ai });
+  const { mod } = await loadModule(impl, { OPENROUTER_API_KEY: 'test-openrouter' });
+  const res = await mod.handleLiveFeed(new Request('https://fn/', {
     method: 'POST',
     headers: { 'x-live-feed-token': SHARED_SECRET },
-  }));
+  }), now);
+  return { res, body: await res.json(), calls, rows };
+}
+
+test('end-to-end: duplicate story merges, scores important, gets an AI summary once', async () => {
+  const { impl, calls, rows } = makeMock({ existing: [NVIDIA_ROW], ai: AI_OK_NVIDIA });
+  const { mod } = await loadModule(impl, { OPENROUTER_API_KEY: 'test-openrouter' });
+
+  const res = await mod.handleLiveFeed(new Request('https://fn/', {
+    method: 'POST',
+    headers: { 'x-live-feed-token': SHARED_SECRET },
+  }), FIXED_AI_TIME);
   const body = await res.json();
   assert.equal(res.status, 200);
-  assert.equal(body.summarized, 1);
+  assert.equal(body.updated, 1);
 
   const inserted = calls.inserts[0];
   const nvidia = inserted.find(r => r.meta.source_count === 2);
   assert.ok(nvidia, 'merged rows: ' + JSON.stringify(inserted.map(r => ({ s: r.source, id: r.external_id, sc: r.meta.source_count, imp: r.meta.importance }))));
   assert.equal(nvidia.meta.importance, 55);
   assert.equal(nvidia.meta.merged, true);
-  assert.equal(nvidia.meta.ai_summary, JSON.parse(AI_OK_NVIDIA).summaries['bbc-nvidia']);
-  assert.equal(nvidia.source, 'BBC World');
+  // The insert is source-faithful; the summary is a meta-only patch.
+  assert.equal(nvidia.meta.ai_summary, undefined);
   assert.equal(calls.ai, 1);
+
+  const patch = calls.patches.find(p => p.meta && p.meta.ai_summary);
+  assert.ok(patch, 'meta patch made');
+  assert.equal(patch.meta.ai_summary, JSON.parse(AI_OK_NVIDIA).summaries['bbc-nvidia']);
+  assert.deepEqual(Object.keys(patch).sort(), ['id', 'meta']);
+  assert.equal(rows.find(r => r.external_id === 'bbc-nvidia').meta.ai_summary, JSON.parse(AI_OK_NVIDIA).summaries['bbc-nvidia']);
 
   const neutral = inserted.find(r => r.external_id === 'hn-normal');
   assert.ok(neutral);
@@ -328,37 +418,102 @@ test('end-to-end: duplicate story merges, scores important, gets an AI summary o
 });
 
 test('end-to-end: already-summarised stories are not sent to AI again', async () => {
-  const { impl, calls } = makeMock({ existing: [{ external_id: 'bbc-nvidia' }], ai: AI_OK_NVIDIA });
-  const { handler } = await loadModule(impl, { OPENROUTER_API_KEY: 'test-openrouter' });
+  const summarised = {
+    id: 99,
+    user_id: OWNER,
+    event_type: 'news',
+    source: 'BBC World',
+    external_id: 'bbc-nvidia',
+    headline: 'Nvidia announces breakthrough AI chip',
+    summary: 'A longer summary about the Nvidia chip announcement.',
+    link: 'https://bbc.example/1',
+    socials: {},
+    published_at: '2026-12-24T22:30:00Z',
+    meta: { importance: 55, ai_summary: 'Old summary.' },
+  };
+  const { impl, calls, rows } = makeMock({ existing: [summarised], ai: AI_OK_NVIDIA });
+  const { mod } = await loadModule(impl, { OPENROUTER_API_KEY: 'test-openrouter' });
 
-  const res = await handler(new Request('https://fn/', {
+  const res = await mod.handleLiveFeed(new Request('https://fn/', {
     method: 'POST',
     headers: { 'x-live-feed-token': SHARED_SECRET },
-  }));
+  }), FIXED_AI_TIME);
+  const body = await res.json();
   assert.equal(res.status, 200);
-  assert.equal((await res.json()).summarized, 0);
+  assert.equal(body.updated, 0);
   assert.equal(calls.ai, 0);
-
-  const inserted = calls.inserts[0];
-  const nvidia = inserted.find(r => r.meta.source_count === 2);
-  assert.ok(nvidia);
-  assert.equal(nvidia.meta.ai_summary, undefined);
+  assert.equal(calls.patches.length, 0);
+  const stored = rows.find(r => r.external_id === 'bbc-nvidia');
+  assert.ok(stored);
+  assert.equal(stored.meta.ai_summary, 'Old summary.');
 });
 
 test('end-to-end: AI failure keeps the source summary and sets no ai_summary', async () => {
-  const { impl, calls } = makeMock({ aiFail: true });
-  const { handler } = await loadModule(impl, { OPENROUTER_API_KEY: 'test-openrouter' });
+  const { impl, calls, rows } = makeMock({ existing: [TEST_ROW], aiFail: true });
+  const { mod } = await loadModule(impl, { OPENROUTER_API_KEY: 'test-openrouter' });
 
-  const res = await handler(new Request('https://fn/', {
+  const res = await mod.handleLiveFeed(new Request('https://fn/', {
     method: 'POST',
     headers: { 'x-live-feed-token': SHARED_SECRET },
-  }));
+  }), FIXED_AI_TIME);
+  const body = await res.json();
   assert.equal(res.status, 200);
-  assert.equal((await res.json()).summarized, 0);
+  assert.equal(body.updated, 0);
+  assert.equal(calls.ai, 1);
+  assert.equal(calls.patches.length, 0);
 
   const inserted = calls.inserts[0];
   const nvidia = inserted.find(r => r.meta.source_count === 2);
   assert.ok(nvidia);
   assert.equal(nvidia.meta.ai_summary, undefined);
   assert.equal(nvidia.summary, 'A longer summary about the Nvidia chip announcement.');
+  assert.ok(rows.every(r => !r.meta || !r.meta.ai_summary));
+});
+
+// ---------------------------------------------------------------------------
+// Headers and the even-hour/first-15-minutes gate
+// ---------------------------------------------------------------------------
+
+test('headers carry the passed-in fake key (apikey and Authorization)', async () => {
+  const FAKE_KEY='fake-db-key-123';
+  const { impl, calls } = makeMock({ existing: [TEST_ROW], ai: TEST_AI });
+  const { mod } = await loadModule(impl, {
+    OPENROUTER_API_KEY: 'test-openrouter',
+    SUPABASE_SECRET_KEYS: JSON.stringify({ default: FAKE_KEY }),
+  });
+  const res = await mod.handleLiveFeed(new Request('https://fn/', {
+    method: 'POST',
+    headers: { 'x-live-feed-token': SHARED_SECRET },
+  }), FIXED_AI_TIME);
+  const body = await res.json();
+  assert.equal(res.status, 200);
+  assert.equal(body.updated, 1);
+
+  // PostgREST encodes ->> and = in the query string; decode before matching.
+  const storedGet = calls.requests.find(r => r.method === 'GET'
+    && decodeURIComponent(r.url).includes('meta->>ai_summary=is.null'));
+  assert.ok(storedGet, 'stored-rows GET made');
+  assert.equal(getHeader(storedGet.headers, 'apikey'), FAKE_KEY);
+  assert.equal(getHeader(storedGet.headers, 'authorization'), 'Bearer ' + FAKE_KEY);
+
+  const patch = calls.requests.find(r => r.method === 'PATCH');
+  assert.ok(patch, 'meta PATCH made');
+  assert.equal(getHeader(patch.headers, 'apikey'), FAKE_KEY);
+  assert.equal(getHeader(patch.headers, 'authorization'), 'Bearer ' + FAKE_KEY);
+});
+
+test('AI runs only in even UTC hours before minute 15', async () => {
+  const cases = [
+    { now: new Date('2026-12-29T00:00:00Z'), runs: true },
+    { now: new Date('2026-12-29T02:14:59Z'), runs: true },
+    { now: new Date('2026-12-29T02:15:00Z'), runs: false },
+    { now: new Date('2026-12-29T03:00:00Z'), runs: false },
+    { now: new Date('2026-12-29T22:00:00Z'), runs: true },
+  ];
+  for (const c of cases) {
+    const { body, calls } = await runAI(c.now);
+    assert.equal(calls.ai, c.runs ? 1 : 0, 'AI calls for ' + c.now.toISOString());
+    assert.equal(body.updated, c.runs ? 1 : 0, 'updated for ' + c.now.toISOString());
+    if (!c.runs) assert.equal(calls.patches.length, 0, 'no meta PATCH outside the window');
+  }
 });

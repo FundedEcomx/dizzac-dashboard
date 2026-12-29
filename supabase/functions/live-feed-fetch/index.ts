@@ -22,16 +22,20 @@
  * WATCHLIST. One price snapshot per UK slot (morning/midday/evening) plus one
  * row per coin at 5%+ 24h change, once per coin per day (no repeats).
  *
- * AI (optional): when OPENROUTER_API_KEY or NVIDIA_API_KEY is set, up to 10
- * important NEW stories per run get a 2-sentence summary written from the
- * source text only, stored in meta.ai_summary, and never redone (already
- * seen ids are skipped). OpenRouter ":free" model first, NVIDIA free tier as
+ * AI (optional): when OPENROUTER_API_KEY or NVIDIA_API_KEY is set, AI is only
+ * called in the first 15 minutes of an even UTC hour. On those runs, up to 10
+ * important stored rows that lack meta.ai_summary get a 2-sentence summary
+ * written from the source text only. The update writes only meta.ai_summary
+ * and meta.ai_summary_at, so headline/summary/source/link/socials/external_id
+ * are never touched. OpenRouter ":free" model first, NVIDIA free tier as
  * fallback, one attempt each, no retry loops. On any AI failure the row keeps
  * its source summary and meta.ai_summary stays empty.
  *
- * Request budget: 8 feeds + 1 price + 1 existing-ids read + 1 insert + 1
- * purge + 1 AI = 13 per run; at the 3 UK slots a day that is 39 requests,
- * under the 40/day cap (see maxApiRequestsPerDay()).
+ * Request budget: 8 feeds + 1 price + 1 stored-rows read + 1 insert + 1 meta
+ * update + 1 purge + up to 2 provider attempts = 15 on an AI-eligible run;
+ * 11 otherwise (no read/update/providers). 12 AI-eligible and 84 plain
+ * quarter-hours a day is 1104 requests, of which 24 are AI calls (12 x 2).
+ * See maxApiRequestsPerDay()/maxAiRequestsPerDay().
  */
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -57,38 +61,11 @@ const MAJOR_WORDS = [
 const IMPORTANCE_THRESHOLD = 50;
 const MAX_AI_STORIES = 10;
 const AI_TIMEOUT_MS = 20000;
-const RUNS_PER_DAY_ASSUMED = 3;
 
-// Daily AI request counter (stored in scratch file, reset on new day)
-// Track AI requests per day to stay under 40/day cap
-const AI_DAILY_COUNTER_PATH = '/Users/dylanos/.hermes/cache/scratch/daily_ai_counter.json';
-let dailyAiRequestCount = 0;
-try {
-  const fs = require('fs');
-  const content = fs.readFileSync(AI_DAILY_COUNTER_PATH, 'utf8');
-  const data = JSON.parse(content);
-  const lastDay = data.lastDay;
-  const today = new Date().toISOString().slice(0, 10);
-  if (lastDay !== today) {
-    // New day - reset counter
-    dailyAiRequestCount = 0;
-  } else {
-    dailyAiRequestCount = data.count || 0;
-  }
-} catch (e) {
-  dailyAiRequestCount = 0;
-}
-
-// Increment counter after AI request
-function incrementDailyAiCounter() {
-  dailyAiRequestCount++;
-  try {
-    const fs = require('fs');
-    const data = { lastDay: new Date().toISOString().slice(0, 10), count: dailyAiRequestCount };
-    fs.writeFileSync(AI_DAILY_COUNTER_PATH, JSON.stringify(data));
-  } catch (e) {
-    // ignore write errors
-  }
+// AI runs only in the first 15 minutes of an even UTC hour. The scheduler
+// runs every 15 minutes, so this picks the :00 run at 00:00, 02:00, ... UTC.
+export function aiWindowAllowed(now: Date = new Date()): boolean {
+  return now.getUTCHours() % 2 === 0 && now.getUTCMinutes() < 15;
 }
 
 // OpenRouter ":free" models (confirm exact slugs at openrouter.ai/models?filter=free).
@@ -665,14 +642,25 @@ export function selectSummaryCandidates(
     }));
 }
 
-// Read the external ids already stored as news so summaries are never redone.
-async function fetchExistingNewsIds(key: string, ownerId: string): Promise<Set<string>> {
+export interface StoredNewsRow extends FeedRow {
+  id: number;
+}
+
+// Read stored news rows that still need a summary. Returns full rows (not just
+// ids) so the update can touch meta only and the same rows feed the AI prompt.
+export async function fetchStoredNewsRows(
+  key: string,
+  ownerId: string,
+  max: number = MAX_AI_STORIES,
+): Promise<StoredNewsRow[]> {
   const supabaseUrl = (Deno.env.get('SUPABASE_URL') || '').replace(/\/+$/, '');
   const params = new URLSearchParams();
-  params.set('select', 'external_id');
+  params.set('select', 'id,user_id,event_type,headline,summary,link,socials,source,external_id,published_at,meta');
   params.set('user_id', 'eq.' + ownerId);
   params.set('event_type', 'eq.news');
-  params.set('limit', '1000');
+  params.set('meta->>ai_summary', 'is.null');
+  params.set('order', 'published_at.desc');
+  params.set('limit', String(Math.max(max, 100)));
   const res = await fetch(
     supabaseUrl + '/rest/v1/live_feed_events?' + params.toString(),
     {
@@ -684,23 +672,70 @@ async function fetchExistingNewsIds(key: string, ownerId: string): Promise<Set<s
       },
     }
   );
-  if (!res.ok) throw new Error('existing ids HTTP ' + res.status);
+  if (!res.ok) throw new Error('stored rows HTTP ' + res.status);
   const data = await res.json().catch(() => []);
-  const set = new Set<string>();
-  if (Array.isArray(data)) {
-    for (const row of data) if (row && row.external_id) set.add(String(row.external_id));
+  if (!Array.isArray(data)) return [];
+  return data
+    .filter((r): r is StoredNewsRow => !!r && r.event_type === 'news' && !!r.external_id && typeof r.id === 'number')
+    .filter(r => !r.meta || !r.meta.ai_summary)
+    .filter(r => isImportant(Number((r.meta && r.meta.importance) || 0)))
+    .sort((a, b) => Number((b.meta && b.meta.importance) || 0) - Number((a.meta && a.meta.importance) || 0)
+      || new Date(b.published_at || 0).getTime() - new Date(a.published_at || 0).getTime())
+    .slice(0, max);
+}
+
+// Update only meta for the rows that got a summary. The PATCH body contains
+// nothing but meta, so no other column can change.
+export async function updateMetaSummaries(
+  key: string,
+  updates: Array<{ id: number; meta: Record<string, unknown> }>,
+): Promise<number> {
+  if (!updates.length) return 0;
+  const supabaseUrl = (Deno.env.get('SUPABASE_URL') || '').replace(/\/+$/, '');
+  const ids = updates.map(u => u.id).join(',');
+  const res = await fetch(
+    supabaseUrl + '/rest/v1/live_feed_events?id=in.(' + ids + ')',
+    {
+      method: 'PATCH',
+      headers: {
+        apikey: key,
+        Authorization: 'Bearer ' + key,
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Prefer: 'return=representation',
+      },
+      body: JSON.stringify(updates.map(u => ({ id: u.id, meta: u.meta }))),
+    }
+  );
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '');
+    throw new Error('meta update failed HTTP ' + res.status + ': ' + detail.slice(0, 300));
   }
-  return set;
+  const data = await res.json().catch(() => []);
+  return Array.isArray(data) ? data.length : 0;
 }
 
 // ---------------------------------------------------------------------------
-// Request budget: 8 feeds + price + existing ids + insert + purge + one AI
-// request, at the 3 UK slots a day, stays under 40 requests/day.
+// Request budget: 8 feeds + price + stored-rows read + insert + meta update
+// + purge + up to 2 provider attempts = 15 on an AI-eligible run; 11 plain.
+// 12 AI-eligible + 84 plain quarter-hours/day = 1104 requests, 24 AI calls.
 // ---------------------------------------------------------------------------
 
+const AI_ELIGIBLE_RUNS_PER_DAY = 12; // even UTC hours, the :00 slot
+const MAX_PROVIDERS_PER_AI_RUN = 2; // OpenRouter first, NVIDIA fallback
+
+export function maxAiRequestsPerDay(): number {
+  return AI_ELIGIBLE_RUNS_PER_DAY * MAX_PROVIDERS_PER_AI_RUN;
+}
+
 export function maxApiRequestsPerDay(): number {
-  const perRun = FEEDS.length + 1 + 1 + 1 + 1 + 1; // feeds, price, ids, insert, purge, AI
-  return perRun * RUNS_PER_DAY_ASSUMED;
+  // AI-eligible run: feeds + price + stored-rows read + insert + meta update
+  // + purge + up to 2 provider attempts. Plain run: feeds + price + insert
+  // + purge. 12 AI-eligible and 84 plain quarter-hours per day.
+  const aiRun = FEEDS.length + 1 + 1 + 1 + 1 + 1 + MAX_PROVIDERS_PER_AI_RUN;
+  const plainRun = FEEDS.length + 1 + 1 + 1;
+  const plainRunsPerDay = 96 - AI_ELIGIBLE_RUNS_PER_DAY;
+  return AI_ELIGIBLE_RUNS_PER_DAY * aiRun + plainRunsPerDay * plainRun;
 }
 
 // ---------------------------------------------------------------------------
@@ -860,7 +895,7 @@ async function purgeOld(key: string): Promise<void> {
   if (!res.ok) throw new Error('purge failed HTTP ' + res.status);
 }
 
-Deno.serve(async (req) => {
+export async function handleLiveFeed(req: Request, now: Date = new Date()): Promise<Response> {
   if (req.method !== 'POST') return json(405, { error: 'method not allowed' });
 
   const denied = await onlyScheduler(req);
@@ -888,7 +923,6 @@ Deno.serve(async (req) => {
 
     if (priceResult.status === 'fulfilled') {
       const prices = priceResult.value;
-      const now = new Date();
       const day = ukDay(now);
       const slot = ukSlot(now);
       priceRows.push(buildDailyPriceRow(prices, day, ownerId, slot));
@@ -900,61 +934,64 @@ Deno.serve(async (req) => {
       console.warn('price fetch failed:', priceResult.reason);
     }
 
-    // AI summaries for up to 10 important NEW stories, one batched request.
-    // Skipped entirely when no key is configured; on failure the source
-    // summary stays and meta.ai_summary is not set.
-    let summaries: Record<string, string> = {};
-    const openrouterKey = Deno.env.get('OPENROUTER_API_KEY') || '';
-    const nvidiaKey = Deno.env.get('NVIDIA_API_KEY') || '';
-    if (newsOk && (openrouterKey || nvidiaKey)) {
-      // Daily AI request cap: skip if already at 40 per day limit
-      if (dailyAiRequestCount >= 40) {
-        console.log('AI daily cap reached, skipping summary');
-      } else {
-        try {
-          const existing = await fetchExistingNewsIds(key, ownerId);
-          const candidates = selectSummaryCandidates(newsRows, existing, MAX_AI_STORIES);
-          if (candidates.length) {
-            summaries = await summarizeStories(candidates, {
-              fetchImpl: fetch,
-              openrouterKey: openrouterKey || undefined,
-              nvidiaKey: nvidiaKey || undefined,
-            });
-            incrementDailyAiCounter();
-          }
-        } catch (err) {
-          console.warn('ai summary skipped:', err);
-        }
-      }
-    }
-
-    // Attach summaries without redoing anything; on failure the source summary stays.
-    const rowsWithSummary = newsRows.map(row => {
-      const summary = summaries[row.external_id];
-      if (!summary) return row;
-      return Object.assign({}, row, {
-        summary,
-        meta: Object.assign({}, row.meta, { ai_summary: summary, ai_summary_at: new Date().toISOString() }),
-      });
-    });
-
-    // Cap news separately so the daily/move price rows are never cut off.
+    // Insert source-faithfully first. AI summaries are applied by the separate
+    // meta-only update below, never by rewriting the inserted rows.
     const unique = [
-      ...dedupeBySourceAndId(rowsWithSummary).slice(0, MAX_NEWS_ROWS),
+      ...dedupeBySourceAndId(newsRows).slice(0, MAX_NEWS_ROWS),
       ...dedupeBySourceAndId(priceRows),
     ];
     const inserted = await insertRows(unique, key);
     await purgeOld(key).catch(err => console.warn('purge failed:', err));
+
+    // AI: only in the first 15 minutes of an even UTC hour. On those runs,
+    // summarise up to 10 important stored rows that lack meta.ai_summary and
+    // update only meta. Newly inserted rows are included because they are
+    // stored by then; on any other run no AI call and no meta update happen.
+    let updated = 0;
+    const openrouterKey = Deno.env.get('OPENROUTER_API_KEY') || '';
+    const nvidiaKey = Deno.env.get('NVIDIA_API_KEY') || '';
+    if (newsOk && (openrouterKey || nvidiaKey) && aiWindowAllowed(now)) {
+      try {
+        const stored = await fetchStoredNewsRows(key, ownerId, MAX_AI_STORIES);
+        const candidates = selectSummaryCandidates(stored, new Set(), MAX_AI_STORIES);
+        if (candidates.length) {
+          const summaries = await summarizeStories(candidates, {
+            fetchImpl: fetch,
+            openrouterKey: openrouterKey || undefined,
+            nvidiaKey: nvidiaKey || undefined,
+          });
+          const patches = candidates
+            .filter(c => summaries[c.externalId])
+            .map(c => {
+              const row = stored.find(r => r.external_id === c.externalId);
+              if (!row) return null;
+              return {
+                id: row.id,
+                meta: Object.assign({}, row.meta, {
+                  ai_summary: summaries[c.externalId],
+                  ai_summary_at: new Date().toISOString(),
+                }),
+              };
+            })
+            .filter((p): p is { id: number; meta: Record<string, unknown> } => p !== null);
+          if (patches.length) updated = await updateMetaSummaries(key, patches);
+        }
+      } catch (err) {
+        console.warn('ai summary skipped:', err);
+      }
+    }
 
     return json(200, {
       ok: newsOk && !priceError,
       inserted,
       considered: unique.length,
       priceError,
-      summarized: Object.keys(summaries).length,
+      updated,
     });
   } catch (err) {
     console.error('live-feed-fetch failed:', err);
     return json(500, { error: String((err && (err as Error).message) || err) });
   }
-});
+}
+
+Deno.serve((req) => handleLiveFeed(req));
