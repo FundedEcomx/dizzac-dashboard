@@ -15,7 +15,7 @@ test('the settings card exposes motion, density, topics, watchlist and quiet hou
     assert.match(html, new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   }
   for (const sel of ['.pref-block', '.topic-picker', '.topic-chip', '#watchlistInput', '.pref-row']) {
-    assert.match(css, sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    assert.match(css, new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
   }
 });
 
