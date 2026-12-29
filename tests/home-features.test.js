@@ -101,7 +101,7 @@ test('Deals list is build-only (removed: sources are legal feeds, not deals)', (
 });
 
 test('feature card styles exist for catch-up and deadlines', () => {
-  for (const sel of ['.feature-card', '.catchup-headline', '.catchup-controls', '.deadline-row']) {
+  for (const sel of ['.feature-card', '.catchup-headline', '.catchup-controls', '.deadline-row', '.feature-row[hidden]']) {
     assert.match(css, new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   }
 });

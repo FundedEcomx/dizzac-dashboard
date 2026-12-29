@@ -3330,6 +3330,9 @@ button:active, .btn:active, .tab-btn:active, .theme-card:active, .bottom-btn:act
 
 /* ============ catch-up / deadlines / Deals cards (Stage 5) ============ */
 .feature-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin: 16px 0; }
+/* The row is a plain child of the Home grid, so it must span all three columns. */
+#tab-home > .feature-row { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin: 16px 0; }
+.feature-row[hidden] { display: none; }
 .feature-card { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 16px; box-shadow: var(--shadow-sm); }
 .feature-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
 .feature-head .card-title { margin: 0; }

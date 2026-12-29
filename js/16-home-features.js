@@ -128,6 +128,15 @@ function renderCatchUp() {
   const next = card.querySelector('[data-catchup-action="next"]');
   if (prev) prev.disabled = items.length <= 1;
   if (next) next.disabled = items.length <= 1;
+  syncFeatureRow();
+}
+function syncFeatureRow() {
+  const row = document.getElementById('homeFeatureRow');
+  if (!row) return;
+  const a = document.getElementById('catchUpCard');
+  const b = document.getElementById('deadlinesCard');
+  const any = (a && !a.hidden) || (b && !b.hidden);
+  row.hidden = !any;
 }
 function renderDeadlines() {
   const row = document.getElementById('homeFeatureRow');
@@ -148,6 +157,7 @@ function renderDeadlines() {
   if (!rows.length) {
     card.hidden = true;
     if (count) count.textContent = '0';
+    syncFeatureRow();
     return;
   }
   card.hidden = false;
@@ -160,11 +170,13 @@ function renderDeadlines() {
         '</button>';
     }).join('');
   }
+  syncFeatureRow();
 }
 function renderHomeFeatures() {
   ensureContainers();
   renderCatchUp();
   renderDeadlines();
+  syncFeatureRow();
 }
 function setupCatchUpEvents() {
   const card = document.getElementById('catchUpCard');
