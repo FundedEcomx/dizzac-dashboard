@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-(function(){try{var p=localStorage.getItem('dz_theme')||'system';var r=document.documentElement;if(p==='system'){r.removeAttribute('data-theme');}else if(p==='light'||p==='dark'){r.setAttribute('data-theme',p);}}catch(e){}})();
+(function(){try{var themes=['meadow','arctic','discord','ember','sapphire','coral'];var name=localStorage.getItem('dz_theme_name');if(themes.indexOf(name)===-1)name='meadow';var mode=localStorage.getItem('dz_theme');if(mode!=='light'&&mode!=='dark')mode=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';var r=document.documentElement;r.setAttribute('data-theme',name);r.setAttribute('data-mode',mode);}catch(e){}})();
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23707070%22/><rect x=%2220%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22%23a8a8a8%22/><rect x=%2260%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22%23373737%22/><rect x=%2220%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22%23373737%22/><rect x=%2260%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22%235ee1e6%22/></svg>">
-<link rel="stylesheet" href="styles.css?v=ux8">
+<link rel="stylesheet" href="styles.css?v=ux12">
 </head>
 <body>
 <div id="app">
@@ -43,33 +43,8 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <nav class="drawer-nav" aria-label="Main">
-    <button class="drawer-item active" type="button" data-drawer-tab="home">
-      <span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15l5-5 4 4 7-8"/><path d="M4 19h16"/></svg></span>
-      <span class="drawer-label">Home</span>
-      <span class="badge-red" data-badge-for="summary" role="status" hidden>0</span>
-    </button>
-    <button class="drawer-item" type="button" data-drawer-tab="quests">
-      <span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
-      <span class="drawer-label">Goals</span>
-      <span class="badge-red" data-badge-for="goalOverdue" role="status" hidden>0</span>
-    </button>
-    <button class="drawer-item" type="button" data-drawer-tab="opportunities">
-      <span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
-      <span class="drawer-label">Opportunities</span>
-      <span class="badge-red" data-badge-for="oppExpiring" role="status" hidden>0</span>
-    </button>
-    <button class="drawer-item" type="button" data-drawer-tab="farms">
-      <span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M12 7V4M9 4h6M8 11h2M14 11h2M9 14h6"/></svg></span>
-      <span class="drawer-label">Automations</span>
-      <span class="count" id="drawerFarmCount">0</span>
-    </button>
-    
-    <button class="drawer-item" type="button" data-drawer-tab="more">
-      <span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>
-      <span class="drawer-label">Settings</span>
-      <span class="count" id="drawerSettingsCount">0</span>
-    </button>
+  <nav class="drawer-nav" aria-label="Utilities">
+    <p class="drawer-hint">Primary pages are in the tabs on computer or the bottom bar on phone. Theme and log out are below.</p>
   </nav>
   <div class="drawer-footer">
     <button id="drawerTheme" type="button" class="drawer-footer-btn">
@@ -140,11 +115,29 @@
     <span class="count" id="farmCount">0</span>
   </button>
   
-  <button class="tab-btn" role="tab" data-tab="more" hidden>
+  <button class="tab-btn" role="tab" data-tab="more">
     <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>
     <span class="tab-label">Settings</span>
   </button>
 </div>
+
+<nav class="bottom-bar" id="bottomBar" aria-label="Primary">
+  <button class="bottom-btn active" type="button" data-bottom-tab="home" aria-label="Home" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15l5-5 4 4 7-8"/><path d="M4 19h16"/></svg><span>Home</span>
+  </button>
+  <button class="bottom-btn" type="button" data-bottom-tab="quests" aria-label="Goals">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Goals</span>
+  </button>
+  <button class="bottom-btn" type="button" data-bottom-tab="opportunities" aria-label="Opportunities">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span>Opps</span>
+  </button>
+  <button class="bottom-btn" type="button" data-bottom-tab="farms" aria-label="Automations">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M12 7V4M9 4h6M8 11h2M14 11h2M9 14h6"/></svg><span>Auto</span>
+  </button>
+  <button class="bottom-btn" type="button" data-bottom-tab="more" aria-label="Settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>More</span>
+  </button>
+</nav>
 
 <main>
   <!-- ============ HOME ============ -->
@@ -493,12 +486,63 @@
       <div class="settings-card">
         <h3>Appearance</h3>
         <p class="hint">Choose how the dashboard looks. “System” follows your Mac.</p>
+  <div class="theme-picker" role="group" aria-label="Colour theme">
+    <button type="button" class="theme-card active" data-theme-name="meadow" aria-pressed="true"><span class="theme-swatch th-meadow"></span><span>Meadow</span></button>
+    <button type="button" class="theme-card" data-theme-name="arctic" aria-pressed="false"><span class="theme-swatch th-arctic"></span><span>Arctic</span></button>
+    <button type="button" class="theme-card" data-theme-name="discord" aria-pressed="false"><span class="theme-swatch th-discord"></span><span>Discord</span></button>
+    <button type="button" class="theme-card" data-theme-name="ember" aria-pressed="false"><span class="theme-swatch th-ember"></span><span>Ember</span></button>
+    <button type="button" class="theme-card" data-theme-name="sapphire" aria-pressed="false"><span class="theme-swatch th-sapphire"></span><span>Sapphire</span></button>
+    <button type="button" class="theme-card" data-theme-name="coral" aria-pressed="false"><span class="theme-swatch th-coral"></span><span>Coral</span></button>
+  </div>
         <div class="seg" role="group" aria-label="Theme preference">
           <button type="button" id="themeSegLight" data-theme-choice="light" class="active">Light</button>
           <button type="button" id="themeSegDark" data-theme-choice="dark">Dark</button>
           <button type="button" id="themeSegSystem" data-theme-choice="system">System</button>
         </div>
         <p class="theme-current" id="themeCurrentlyShowing">Currently showing: Light</p>
+      </div>
+      <div class="settings-card">
+        <h3>Feed &amp; preferences</h3>
+        <p class="hint">Motion, density, topics, watchlist and quiet hours. Stored in this browser.</p>
+        <div class="pref-block">
+          <div class="pref-label">Motion</div>
+          <div class="seg" role="group" aria-label="Motion level">
+            <button type="button" data-motion-choice="full" class="active">Full</button>
+            <button type="button" data-motion-choice="reduced">Reduced</button>
+            <button type="button" data-motion-choice="off">Off</button>
+          </div>
+        </div>
+        <div class="pref-block">
+          <div class="pref-label">Density</div>
+          <div class="seg" role="group" aria-label="Density">
+            <button type="button" data-density-choice="compact">Compact</button>
+            <button type="button" data-density-choice="comfortable" class="active">Comfortable</button>
+            <button type="button" data-density-choice="spacious">Spacious</button>
+          </div>
+        </div>
+        <div class="pref-block">
+          <div class="pref-label">Feed topics</div>
+          <div class="topic-picker" role="group" aria-label="Feed topics">
+            <button type="button" class="topic-chip active" data-topic="AI">AI</button>
+            <button type="button" class="topic-chip active" data-topic="Crypto">Crypto</button>
+            <button type="button" class="topic-chip active" data-topic="Companies">Companies</button>
+            <button type="button" class="topic-chip" data-topic="Video">Video</button>
+            <button type="button" class="topic-chip" data-topic="Bluesky">Bluesky</button>
+          </div>
+          <p class="pref-note">Topics filter the catch-up box when a subset is selected. All selected means all catch-up stories.</p>
+        </div>
+        <div class="pref-block">
+          <label for="watchlistInput" class="pref-label">Watchlist (keywords or sources)</label>
+          <input id="watchlistInput" type="text" maxlength="200" placeholder="e.g. Nvidia, Companies House" autocomplete="off">
+          <p class="pref-note">Catch-up stories matching these get a Watching mark.</p>
+        </div>
+        <div class="pref-row">
+          <label for="quietStart">Quiet hours start</label>
+          <input id="quietStart" type="time">
+          <label for="quietEnd">end</label>
+          <input id="quietEnd" type="time">
+        </div>
+        <p class="pref-note" id="prefNote" role="status">Preferences save as you change them.</p>
       </div>
       <div class="settings-card">
         <h3>Focus timer</h3>
@@ -595,6 +639,9 @@
 
 
 
-<script src="js/01-core.js?v=ux8"></script><script src="js/02-focus-income.js?v=ux8"></script><script src="js/03-streak.js?v=ux8"></script><script src="js/04-feed-ui.js?v=ux8"></script><script src="js/05-auth.js?v=ux8"></script><script src="js/06-render-shell.js?v=ux8"></script><script src="js/07-todo-totals.js?v=ux8"></script><script src="js/08-widgets-quests-opps.js?v=ux8"></script><script src="js/09-lists-stubs.js?v=ux8"></script><script src="js/10-drawer-tray.js?v=ux8"></script><script src="js/11-pomodoro.js?v=ux8"></script><script src="js/12-theme-settings.js?v=ux8"></script><script src="js/13-home-layout.js?v=ux8"></script><script src="js/14-live-feed.js?v=ux8"></script>
+<script src="js/01-core.js?v=ux12"></script><script src="js/02-focus-income.js?v=ux12"></script><script src="js/03-streak.js?v=ux12"></script><script src="js/04-feed-ui.js?v=ux12"></script><script src="js/05-auth.js?v=ux12"></script><script src="js/06-render-shell.js?v=ux12"></script><script src="js/07-todo-totals.js?v=ux12"></script><script src="js/08-widgets-quests-opps.js?v=ux12"></script><script src="js/09-lists-stubs.js?v=ux12"></script><script src="js/10-drawer-tray.js?v=ux12"></script><script src="js/11-pomodoro.js?v=ux12"></script><script src="js/12-theme-settings.js?v=ux12"></script><script src="js/13-home-layout.js?v=ux12"></script><script src="js/14-live-feed.js?v=ux12"></script>
+<script src="js/15-motion.js?v=ux12"></script>
+<script src="js/17-settings-prefs.js?v=ux12"></script>
+<script src="js/16-home-features.js?v=ux12"></script>
 </body>
 </html>

@@ -32,6 +32,8 @@
   }
 
   function toView(row) {
+    const meta = row.meta || {};
+    const extraSources = Array.isArray(meta.sources) ? meta.sources : [];
     return {
       time: row.created_at,
       type: row.event_type === 'price' ? 'price' : (row.event_type === 'news' ? 'news' : 'system'),
@@ -43,7 +45,12 @@
       socials: Array.isArray(row.socials) ? row.socials : [],
       source: row.source || 'Live feed',
       externalId: row.external_id || null,
-      remoteId: row.id !== null && row.id !== undefined ? row.id : null
+      remoteId: row.id !== null && row.id !== undefined ? row.id : null,
+      importance: Number(meta.importance || 0),
+      aiSummary: meta.ai_summary || '',
+      sourceNames: extraSources,
+      sourceCount: Number(meta.source_count || 1),
+      merged: !!meta.merged
     };
   }
 
@@ -63,7 +70,8 @@
     });
 
     return remote.concat(localOnly)
-      .sort((a, b) => new Date(b.time || 0).getTime() - new Date(a.time || 0).getTime())
+      .sort((a, b) => (Number(b.importance || 0) - Number(a.importance || 0))
+        || new Date(b.time || 0).getTime() - new Date(a.time || 0).getTime())
       .slice(0, MAX_ROWS);
   }
 

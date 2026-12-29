@@ -204,7 +204,16 @@ function switchTab(name) {
   btn.classList.add('active');
   const panel = $('#tab-' + name);
   if (panel) panel.classList.add('active');
+  // Keep the phone bottom bar in sync with the same state as the top tabs.
+  $$('.bottom-btn').forEach(b => {
+    const on = b.dataset.bottomTab === name;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
   $$('.drawer-item').forEach(b => b.classList.toggle('active', b.dataset.drawerTab === name));
+  // The drawer is utilities-only; leave it when a primary page is chosen.
+  const drawer = $('#navDrawer');
+  if (drawer && !drawer.hidden && typeof closeDrawer === 'function') closeDrawer();
   if (name === 'home') renderHomeTodo();
   updateCounts();
 }

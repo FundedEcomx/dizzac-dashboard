@@ -96,7 +96,8 @@ test('builds one daily price snapshot with all three coins', () => {
 
   assert.equal(row.event_type, 'price');
   assert.equal(row.source, 'CoinGecko');
-  assert.equal(row.external_id, 'daily:2026-12-24');
+  assert.equal(row.external_id, 'daily:morning:2026-12-24');
+  assert.equal(row.meta.slot, 'morning');
   assert.match(row.summary, /BTC/);
   assert.match(row.summary, /ETH/);
   assert.match(row.summary, /SOL/);

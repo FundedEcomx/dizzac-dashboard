@@ -57,7 +57,7 @@ function writeModule() {
   // The deployable function is a single file with no imports.
   const index = fs.readFileSync(INDEX, 'utf8');
   fs.mkdirSync(SCRATCH, { recursive: true });
-  const file = path.join(SCRATCH, 'live-feed-module.ts');
+  const file = path.join(SCRATCH, 'live-feed-module-' + process.pid + '-' + Date.now() + '.ts');
   fs.writeFileSync(file, index);
   return file;
 }
